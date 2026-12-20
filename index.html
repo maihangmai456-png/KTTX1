@@ -28,7 +28,7 @@
       display: none !important;
     }
     .container {
-      max-width: 960px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 12px 14px 90px 14px;
       width: 100%;
@@ -279,7 +279,7 @@
       color: #0369a1;
     }
 
-    /* 2 Exam Cards Grid */
+    /* 3 Exam Cards Grid */
     .exam-cards-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -288,7 +288,7 @@
     }
     @media (min-width: 768px) {
       .exam-cards-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
       }
     }
     .exam-set-card {
@@ -303,12 +303,27 @@
       transition: all 0.2s;
     }
     .exam-set-card.card-exam-1 {
+      border-color: #c7d2fe;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+    }
+    .exam-set-card.card-exam-2 {
       border-color: #bfdbfe;
       background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
     }
-    .exam-set-card.card-exam-2 {
+    .exam-set-card.card-exam-3 {
       border-color: #a7f3d0;
       background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%);
+    }
+    .btn-indigo {
+      background: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.3);
+    }
+    .btn-indigo:hover {
+      background: #4338ca;
+    }
+    .btn-indigo:active {
+      transform: scale(0.98);
     }
 
     /* Proctor Bar */
@@ -671,6 +686,253 @@
       color: #e11d48;
     }
 
+    /* Teacher Portal: Scores & Statistics */
+    .gv-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .gv-status-box {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      color: #0369a1;
+      flex: 1 1 260px;
+      line-height: 1.4;
+    }
+    .gv-status-box.success {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .gv-status-box.warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .gv-status-box.error {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #9f1239;
+    }
+    .gv-filter-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .gv-filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .gv-filter-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .gv-filter-field .input-control {
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+    .gv-custom-score-wrap {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 12px;
+    }
+    .gv-custom-score-wrap .input-control {
+      width: auto;
+      padding: 6px 8px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .gv-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .gv-kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .gv-kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+    .gv-kpi-value {
+      font-size: 18px;
+      font-weight: 900;
+      color: #0369a1;
+      line-height: 1.2;
+    }
+    .gv-kpi-sub {
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .gv-table-wrap {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: auto;
+      max-height: 46vh;
+      background: #ffffff;
+    }
+    .gv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 720px;
+    }
+    .gv-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f0f9ff;
+      color: #0369a1;
+      font-weight: 800;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #bae6fd;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .gv-table thead th.sortable {
+      cursor: pointer;
+    }
+    .gv-table thead th.sortable:hover {
+      background: #e0f2fe;
+    }
+    .gv-table tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+    .gv-table tbody tr:hover {
+      background: #f8fafc;
+    }
+    .score-pill {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      font-weight: 800;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .score-pill.excellent {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+    .score-pill.good {
+      background: #e0f2fe;
+      color: #075985;
+      border-color: #7dd3fc;
+    }
+    .score-pill.pass {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .score-pill.fail {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-color: #fda4af;
+    }
+    .gv-set-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .gv-set-badge.bo1 { background: #e0f2fe; color: #0369a1; }
+    .gv-set-badge.bo2 { background: #ede9fe; color: #5b21b6; }
+    .gv-set-badge.bo3 { background: #fef3c7; color: #92400e; }
+    .gv-set-badge.other { background: #f1f5f9; color: #475569; }
+    .gv-chart-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    #gv-stats-canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      background: #ffffff;
+    }
+    .gv-cmp-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .gv-cmp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 9px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .gv-cmp-chip input {
+      margin: 0;
+      accent-color: #0284c7;
+    }
+    .gv-table-foot {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    @media (max-width: 640px) {
+      #gv-stats-canvas { height: 300px; }
+    }
+
     /* Print styling */
     @media print {
       header, .mobile-bar, .sim-dock, .btn, .header-actions {
@@ -685,7 +947,7 @@
       }
     }
   </style>
-<script src="/_aistudio-iframe.js?v=1f94f900"></script></head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
 
   <!-- HEADER -->
@@ -696,7 +958,7 @@
         <div>
           <div style="display:flex; align-items:center;">
             <span class="brand-title">EduSecure</span>
-            <span class="badge-offline">Bản Offline 2 Bộ Đề</span>
+            <span class="badge-offline">Bản Offline 3 Bộ Đề</span>
           </div>
           <div style="font-size:10px; color:#64748b;">Hệ thống thi trắc nghiệm chống gian lận & thoát tab</div>
         </div>
@@ -720,7 +982,7 @@
     <div id="view-login">
       <div class="hero">
         <h1>Phòng Khảo Thí Trắc Nghiệm Công Nghệ 10</h1>
-        <p>Hệ thống hỗ trợ 2 bộ đề thi riêng biệt: <strong>Đề 1 (KTTX 9 câu • 10 phút • 10.0đ)</strong> và <strong>Đề 2 (Test Nhanh 5 câu • 5 phút • 5.0đ)</strong>.</p>
+        <p>Hệ thống hỗ trợ 3 bộ đề thi riêng biệt: <strong>Đề 1 (Test Nhanh Bài 3 • 10 câu • 10 phút • 10.0đ)</strong>, <strong>Đề 2 (KTTX 9 câu • 10 phút • 10.0đ)</strong> và <strong>Đề 3 (Test Nhanh 5 câu • 5 phút • 5.0đ)</strong>.</p>
 
         <div class="rules-grid">
           <div class="rule-box">
@@ -769,10 +1031,10 @@
         <div class="input-group">
           <label>1. Chọn Lớp học:</label>
           <select id="select-class" class="input-control" style="background:#f0f9ff; font-weight:700;">
-            <option value="10C05">Lớp 10C05 (46 học sinh)</option>
-            <option value="10C06">Lớp 10C06 (48 học sinh)</option>
-            <option value="10C07">Lớp 10C07 (48 học sinh)</option>
-            <option value="10C08">Lớp 10C08 (47 học sinh)</option>
+            <option value="10C05">Lớp 10C05 (45 học sinh)</option>
+            <option value="10C06">Lớp 10C06 (47 học sinh)</option>
+            <option value="10C07">Lớp 10C07 (46 học sinh)</option>
+            <option value="10C08">Lớp 10C08 (45 học sinh)</option>
           </select>
         </div>
 
@@ -831,24 +1093,65 @@
       <div id="room-status-banner" class="room-status-bar both-open">
         <span id="room-status-indicator" style="width:10px; height:10px; border-radius:999px; background:#10b981; flex-shrink:0;"></span>
         <div id="room-status-text">
-          <strong>Cả 2 bộ đề đang mở:</strong> Giáo viên đã mở quyền vào thi cho cả 2 đề. Học sinh chọn bộ đề bên dưới để bắt đầu.
+          <strong>Cả 3 bộ đề đang mở:</strong> Giáo viên đã mở quyền vào thi cho cả 3 đề. Học sinh chọn bộ đề bên dưới để bắt đầu.
         </div>
       </div>
 
-      <!-- 2 Dedicated Exam Selection Cards -->
+      <!-- 3 Dedicated Exam Selection Cards -->
       <div style="margin-top:14px;">
         <h3 style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
-          <span>📋</span> Danh Sách 2 Bộ Đề Thi Trực Tuyến
+          <span>📋</span> Danh Sách 3 Bộ Đề Thi Trực Tuyến
         </h3>
 
         <div class="exam-cards-grid">
-          
-          <!-- BỘ ĐỀ 1 -->
+
+          <!-- BỘ ĐỀ 1 (MỚI: TEST NHANH BÀI 3 - 10 CÂU TỪ BỘ 100 CÂU) -->
           <div class="exam-set-card card-exam-1">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:10px; font-weight:900; text-transform:uppercase; background:#4f46e5; color:#ffffff; padding:2px 8px; border-radius:999px;">
+                  Bộ Đề Số 1 • Bài 3
+                </span>
+                <span id="exam-b3-badge-status" style="font-size:10px; font-weight:800; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:#dcfce7; color:#15803d; border:1px solid #86efac;">
+                  Đang Mở
+                </span>
+              </div>
+              <h4 style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:4px;">
+                Test Nhanh Bài 3 (10 Câu)
+              </h4>
+              <p style="font-size:12px; color:#475569; margin-bottom:10px; line-height:1.4;">
+                Đề kiểm tra nhanh 10 câu trắc nghiệm lấy ngẫu nhiên từ ngân hàng 100 câu Bài 3 (Công nghệ phổ biến): 4 câu Biết, 3 câu Hiểu, 3 câu Vận dụng.
+              </p>
+
+              <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:11px; margin-bottom:12px;">
+                <span style="background:#ffffff; border:1px solid #c7d2fe; padding:3px 8px; border-radius:8px; font-weight:700; color:#4338ca;">
+                  ⏱️ 10 phút
+                </span>
+                <span style="background:#ffffff; border:1px solid #c7d2fe; padding:3px 8px; border-radius:8px; font-weight:700; color:#059669;">
+                  🎯 Thang 10.0đ
+                </span>
+                <span style="background:#ffffff; border:1px solid #c7d2fe; padding:3px 8px; border-radius:8px; font-weight:700; color:#4f46e5;">
+                  🎲 10/100 câu
+                </span>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;">
+              <div id="exam-b3-closed-alert" class="hidden" style="font-size:11px; color:#b91c1c; background:#fee2e2; border:1px solid #fecaca; padding:6px 10px; border-radius:8px; margin-bottom:8px; font-weight:600;">
+                ⚠️ Giáo viên hiện đang tạm khóa Đề 1. Vui lòng chờ giáo viên mở phòng thi!
+              </div>
+              <button id="btn-start-exam-b3" class="btn btn-indigo" style="padding:12px; font-weight:800;">
+                🎯 Vào Thi Đề 1 (Test Nhanh Bài 3)
+              </button>
+            </div>
+          </div>
+          
+          <!-- BỘ ĐỀ 2 (KTTX BÀI 3 & 4 - 9 CÂU) -->
+          <div class="exam-set-card card-exam-2">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <span style="font-size:10px; font-weight:900; text-transform:uppercase; background:#0284c7; color:#ffffff; padding:2px 8px; border-radius:999px;">
-                  Bộ Đề Số 1
+                  Bộ Đề Số 2
                 </span>
                 <span id="exam1-badge-status" style="font-size:10px; font-weight:800; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:#dcfce7; color:#15803d; border:1px solid #86efac;">
                   Đang Mở
@@ -876,20 +1179,20 @@
 
             <div style="margin-top:8px;">
               <div id="exam1-closed-alert" class="hidden" style="font-size:11px; color:#b91c1c; background:#fee2e2; border:1px solid #fecaca; padding:6px 10px; border-radius:8px; margin-bottom:8px; font-weight:600;">
-                ⚠️ Giáo viên hiện đang tạm khóa Đề 1. Vui lòng chờ giáo viên mở phòng thi!
+                ⚠️ Giáo viên hiện đang tạm khóa Đề 2. Vui lòng chờ giáo viên mở phòng thi!
               </div>
               <button id="btn-start-exam-1" class="btn btn-primary" style="padding:12px; font-weight:800;">
-                🚀 Vào Thi Đề 1 (9 Câu Ngẫu Nhiên)
+                🚀 Vào Thi Đề 2 (9 Câu Ngẫu Nhiên)
               </button>
             </div>
           </div>
 
-          <!-- BỘ ĐỀ 2 -->
-          <div class="exam-set-card card-exam-2">
+          <!-- BỘ ĐỀ 3 (TEST NHANH 5 CÂU - CÓ MẬT KHẨU) -->
+          <div class="exam-set-card card-exam-3">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <span style="font-size:10px; font-weight:900; text-transform:uppercase; background:#059669; color:#ffffff; padding:2px 8px; border-radius:999px;">
-                  Bộ Đề Số 2 • Test Nhanh
+                  Bộ Đề Số 3 • Test Nhanh
                 </span>
                 <span id="exam2-badge-status" style="font-size:10px; font-weight:800; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:#dcfce7; color:#15803d; border:1px solid #86efac;">
                   Đang Mở
@@ -917,10 +1220,10 @@
 
             <div style="margin-top:8px;">
               <div id="exam2-closed-alert" class="hidden" style="font-size:11px; color:#b91c1c; background:#fee2e2; border:1px solid #fecaca; padding:6px 10px; border-radius:8px; margin-bottom:8px; font-weight:600;">
-                ⚠️ Giáo viên hiện đang tạm khóa Đề 2. Vui lòng chờ giáo viên mở phòng thi!
+                ⚠️ Giáo viên hiện đang tạm khóa Đề 3. Vui lòng chờ giáo viên mở phòng thi!
               </div>
               <button id="btn-start-exam-2" class="btn btn-emerald" style="padding:12px; font-weight:800;">
-                ⚡ Vào Thi Đề 2 (Test Nhanh 5 Câu)
+                ⚡ Vào Thi Đề 3 (Test Nhanh 5 Câu)
               </button>
             </div>
           </div>
@@ -1005,7 +1308,7 @@
         <span id="result-status-tag" style="display:inline-block; font-size:11px; font-weight:800; padding:4px 12px; border-radius:999px; margin-bottom:6px;">
           HOÀN THÀNH BÀI THI
         </span>
-        <h2 id="result-name" style="font-size:18px; font-weight:800; color:#0f172a;">Nguyễn Văn An</h2>
+        <h2 id="result-name" style="font-size:18px; font-weight:800; color:#0f172a;">Lớp 10C05 -01</h2>
         <div id="result-meta" style="font-size:12px; color:#64748b;">SBD: 15 • Lớp 10C05 • Đề 1</div>
 
         <div id="result-score-box" class="result-score-badge">0.0/10</div>
@@ -1028,18 +1331,18 @@
         <!-- Google Sheets Sync Row Box -->
         <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:12px; margin-top:14px; text-align:left;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="color:#065f46; font-size:12px;">📊 Bảng Điểm Sheet DANH SACH HS & KET QUA TX</strong>
+            <strong id="result-sheet-title" style="color:#065f46; font-size:12px;">📊 Bảng Điểm Sheet BỘ 1 & KET QUA KIEM TRA TX</strong>
             <span style="font-size:10px; font-family:monospace; background:#ffffff; border:1px solid #6ee7b7; padding:2px 6px; border-radius:6px; color:#047857;">ID: 1DTIBxYMavsb...</span>
           </div>
-          <p style="font-size:11px; color:#064e3b; margin-bottom:8px;">
-            Dữ liệu bài thi đã sẵn sàng để dán trực tiếp vào sheet <strong>DANH SACH HS</strong> hoặc <strong>KET QUA KIEM TRA TX</strong>.
+          <p id="result-sheet-desc" style="font-size:11px; color:#064e3b; margin-bottom:8px;">
+            Kết quả bài thi tự động gửi về sheet <strong>BỘ 1</strong> (cập nhật từ cột C theo STT & Lớp) và <strong>KET QUA KIEM TRA TX</strong>.
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="btn-copy-sheet-row" class="btn btn-secondary" style="font-size:11px; padding:6px 12px; background:#ffffff; width:auto;">
               📋 Sao Chép Dòng Điểm Vào Sheet
             </button>
             <a href="https://docs.google.com/spreadsheets/d/1DTIBxYMavsb2tF56hJLPeT4n3n7YTBKB6ckpjDzSrOs" target="_blank" class="btn btn-primary" style="font-size:11px; padding:6px 12px; text-decoration:none; display:inline-flex; align-items:center; width:auto;">
-              ↗ Mở Google Sheet DANH SACH HS
+              ↗ Mở Google Sheet Kết Quả
             </a>
           </div>
         </div>
@@ -1064,15 +1367,15 @@
     <button id="m-btn-submit" class="btn btn-danger" style="flex:1.2; display:none;">Nộp bài</button>
   </div>
 
-  <!-- FLOATING SIMULATION DOCK FOR PROCTOR TESTING (PHÍA BÊN TRÁI TRÊN CÙNG) -->
-  <div id="sim-dock" class="sim-dock hidden">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+  <!-- FLOATING SIMULATION DOCK FOR PROCTOR TESTING (PHÍA BÊN TRÁI TRÊN CÙNG - MẶC ĐỊNH RÚT GỌN) -->
+  <div id="sim-dock" class="sim-dock sim-dock-minimized hidden">
+    <div id="sim-dock-header" style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:0;">
       <div style="font-weight:800; color:#0369a1; font-size:11px; display:flex; align-items:center; gap:4px;">
-        <span>🧪</span> TEST GIÁM SÁT:
+        <span>🧪</span> TEST GIÁM SÁT
       </div>
-      <button id="btn-toggle-sim" title="Thu gọn / Mở rộng" style="background:none; border:none; color:#64748b; font-size:12px; font-weight:700; cursor:pointer; padding:0 3px; line-height:1;">−</button>
+      <button id="btn-toggle-sim" title="Thu gọn / Mở rộng" style="background:none; border:none; color:#64748b; font-size:13px; font-weight:700; cursor:pointer; padding:0 3px; line-height:1;">+</button>
     </div>
-    <div id="sim-dock-body" style="display:flex; flex-direction:column; gap:6px;">
+    <div id="sim-dock-body" style="display:none; flex-direction:column; gap:6px;">
       <button id="btn-sim-exit" style="background:#ffe4e6; border:1px solid #fecdd3; color:#9f1239; padding:6px 8px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; transition:transform 0.1s;">
         <span>🚨</span> Test: Thoát App
       </button>
@@ -1120,15 +1423,15 @@
     </div>
   </div>
 
-  <!-- EXAM 2 PASSWORD MODAL -->
+  <!-- EXAM 3 PASSWORD MODAL (TEST NHANH 5 CÂU) -->
   <div id="exam2-password-modal" class="modal-overlay hidden">
     <div class="modal-card" style="max-width:380px; text-align:center;">
       <div style="font-size:32px; margin-bottom:8px;">🔒</div>
       <h3 style="font-size:16px; font-weight:800; color:#0f172a; margin-bottom:4px;">
-        Mật Khẩu Vào Thi Đề 2
+        Mật Khẩu Vào Thi Đề 3
       </h3>
       <p style="font-size:12px; color:#475569; margin-bottom:14px; line-height:1.4;">
-        Vui lòng nhập mật khẩu để mở quyền làm bài kiểm tra nhanh Đề 2:
+        Vui lòng nhập mật khẩu để mở quyền làm bài kiểm tra nhanh Đề 3:
       </p>
 
       <div class="input-group" style="text-align:left; margin-bottom:6px;">
@@ -1142,7 +1445,7 @@
           Hủy bỏ
         </button>
         <button id="btn-confirm-exam2-pwd" class="btn btn-emerald" style="flex:1.2;">
-          Vào Thi Đề 2
+          Vào Thi Đề 3
         </button>
       </div>
     </div>
@@ -1150,7 +1453,7 @@
 
   <!-- GIAO VIEN PORTAL MODAL (MAI HANG) -->
   <div id="gv-portal-modal" class="modal-overlay hidden">
-    <div class="modal-card" style="max-width:860px; width:95%; max-height:90vh; overflow-y:auto; padding:20px;">
+    <div class="modal-card" style="max-width:1040px; width:96%; max-height:92vh; overflow-y:auto; padding:20px;">
       
       <!-- Top header bar -->
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #bae6fd; padding-bottom:10px;">
@@ -1171,7 +1474,7 @@
             <div style="font-size:36px; margin-bottom:4px;">🔐</div>
             <strong style="font-size:15px; color:#0f172a;">Đăng Nhập Cổng Giáo Viên</strong>
             <p style="font-size:11px; color:#64748b; margin-top:4px;">
-              Vui lòng nhập tài khoản giáo viên để xem toàn bộ ngân hàng đề thi, mã Apps Script và tệp HTML:
+              Vui lòng nhập tài khoản giáo viên để xem điểm học sinh, thống kê biểu đồ, mã Apps Script và tệp HTML:
             </p>
           </div>
 
@@ -1197,7 +1500,7 @@
       <div id="gv-panel-content" class="hidden">
         
         <!-- Teacher Profile & Logout -->
-        <div style="display:flex; justify-content:space-between; align-items:center; background:linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border:1px solid #bae6fd; border-radius:14px; padding:10px 14px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border:1px solid #bae6fd; border-radius:14px; padding:10px 14px; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="font-size:20px;">✨</span>
             <div>
@@ -1212,25 +1515,273 @@
 
         <!-- TABS NAVIGATION -->
         <div style="display:flex; gap:6px; overflow-x:auto; margin-bottom:14px; padding-bottom:4px; border-bottom:1px solid #e2e8f0;">
-          <button id="tab-btn-apps" class="btn btn-primary" style="width:auto; padding:8px 16px; font-size:12px;">
+          <button id="tab-btn-scores" class="btn btn-primary" style="width:auto; padding:8px 14px; font-size:12px; white-space:nowrap;">
+            📋 Điểm Học Sinh
+          </button>
+          <button id="tab-btn-stats" class="btn btn-secondary" style="width:auto; padding:8px 14px; font-size:12px; white-space:nowrap;">
+            📈 Thống Kê Điểm
+          </button>
+          <button id="tab-btn-apps" class="btn btn-secondary" style="width:auto; padding:8px 14px; font-size:12px; white-space:nowrap;">
             📊 Mã Google Apps Script
           </button>
-          <button id="tab-btn-html" class="btn btn-secondary" style="width:auto; padding:8px 16px; font-size:12px;">
+          <button id="tab-btn-html" class="btn btn-secondary" style="width:auto; padding:8px 14px; font-size:12px; white-space:nowrap;">
             💾 Tệp HTML Offline
           </button>
         </div>
 
-        <!-- TAB 1: MÃ GOOGLE APPS SCRIPT -->
-        <div id="tab-pane-apps">
+        <!-- TAB 1: ĐIỂM HỌC SINH -->
+        <div id="tab-pane-scores">
+          <div class="gv-toolbar">
+            <div id="gv-scores-status" class="gv-status-box">
+              Đang chờ tải dữ liệu điểm từ Google Sheets...
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btn-gv-refresh-scores" class="btn btn-primary" style="width:auto; padding:7px 12px; font-size:11px;">
+                🔄 Cập nhật điểm
+              </button>
+              <button id="btn-gv-export-csv" class="btn btn-emerald" style="width:auto; padding:7px 12px; font-size:11px;">
+                📥 Tải CSV
+              </button>
+              <a href="https://docs.google.com/spreadsheets/d/1DTIBxYMavsb2tF56hJLPeT4n3n7YTBKB6ckpjDzSrOs" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:auto; padding:7px 12px; font-size:11px; text-decoration:none; display:inline-flex; align-items:center;">
+                ↗ Mở Sheet
+              </a>
+            </div>
+          </div>
+
+          <div class="gv-filter-panel">
+            <div class="gv-filter-grid">
+              <div class="gv-filter-field">
+                <label for="gv-filter-source">Nguồn dữ liệu</label>
+                <select id="gv-filter-source" class="input-control">
+                  <option value="tx">KET QUA KIEM TRA TX (chi tiết)</option>
+                  <option value="bo">Sheet BỘ 1 / BỘ 2 / BỘ 3 (lần 1)</option>
+                </select>
+              </div>
+              <div class="gv-filter-field">
+                <label for="gv-filter-exam">Bộ đề</label>
+                <select id="gv-filter-exam" class="input-control">
+                  <option value="ALL">Tất cả bộ đề</option>
+                  <option value="BỘ 1">BỘ 1 — Bài 3 (10 câu)</option>
+                  <option value="BỘ 2">BỘ 2 — KTTX Bài 3 & 4</option>
+                  <option value="BỘ 3">BỘ 3 — Test nhanh 5 câu</option>
+                </select>
+              </div>
+              <div class="gv-filter-field">
+                <label for="gv-filter-class">Lớp</label>
+                <select id="gv-filter-class" class="input-control">
+                  <option value="ALL">Tất cả lớp</option>
+                  <option value="10C05">Lớp 10C05</option>
+                  <option value="10C06">Lớp 10C06</option>
+                  <option value="10C07">Lớp 10C07</option>
+                  <option value="10C08">Lớp 10C08</option>
+                </select>
+              </div>
+              <div class="gv-filter-field">
+                <label for="gv-filter-score-mode">Lọc theo điểm</label>
+                <select id="gv-filter-score-mode" class="input-control">
+                  <option value="ALL">Tất cả điểm</option>
+                  <option value="GTE5">Từ 5 trở lên (≥ 5)</option>
+                  <option value="GT5">Trên 5 (&gt; 5)</option>
+                  <option value="LT5">Dưới 5 (&lt; 5)</option>
+                  <option value="CUSTOM">Điểm do GV nhập...</option>
+                </select>
+              </div>
+              <div class="gv-filter-field">
+                <label for="gv-filter-search">Tìm kiếm</label>
+                <input type="text" id="gv-filter-search" class="input-control" placeholder="STT, lớp hoặc tên...">
+              </div>
+            </div>
+
+            <div id="gv-custom-score-wrap" class="gv-custom-score-wrap hidden">
+              <strong style="color:#0369a1;">Điều kiện điểm:</strong>
+              <select id="gv-filter-score-op" class="input-control">
+                <option value=">=">≥ Lớn hơn hoặc bằng</option>
+                <option value=">">&gt; Lớn hơn</option>
+                <option value="<=">≤ Nhỏ hơn hoặc bằng</option>
+                <option value="<">&lt; Nhỏ hơn</option>
+                <option value="=">= Bằng đúng</option>
+                <option value="range">Trong khoảng [a ; b]</option>
+              </select>
+              <input type="number" id="gv-filter-score-val1" class="input-control" step="0.1" min="0" max="10" placeholder="Ví dụ: 7" style="width:92px;">
+              <span id="gv-filter-score-sep" class="hidden" style="color:#475569; font-weight:700;">đến</span>
+              <input type="number" id="gv-filter-score-val2" class="input-control hidden" step="0.1" min="0" max="10" placeholder="Ví dụ: 9" style="width:92px;">
+              <button id="btn-gv-reset-filters" class="btn btn-secondary" style="width:auto; padding:5px 10px; font-size:11px; margin-left:auto;">
+                Đặt lại bộ lọc
+              </button>
+            </div>
+            <div id="gv-reset-inline-wrap" style="display:flex; justify-content:flex-end; margin-top:8px;">
+              <button id="btn-gv-reset-filters-inline" class="btn btn-secondary" style="width:auto; padding:4px 10px; font-size:11px;">
+                Đặt lại bộ lọc
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI STRIP -->
+          <div class="gv-kpi-grid" id="gv-scores-kpi">
+            <div class="gv-kpi-card">
+              <div class="gv-kpi-label">Số bài khớp lọc</div>
+              <div class="gv-kpi-value" id="gv-kpi-count">0</div>
+              <div class="gv-kpi-sub" id="gv-kpi-count-sub">Tổng tải: 0</div>
+            </div>
+            <div class="gv-kpi-card">
+              <div class="gv-kpi-label">Điểm trung bình</div>
+              <div class="gv-kpi-value" id="gv-kpi-avg">—</div>
+              <div class="gv-kpi-sub" id="gv-kpi-median">Trung vị: —</div>
+            </div>
+            <div class="gv-kpi-card">
+              <div class="gv-kpi-label">Cao nhất / Thấp nhất</div>
+              <div class="gv-kpi-value" id="gv-kpi-minmax">— / —</div>
+              <div class="gv-kpi-sub" id="gv-kpi-range-sub">Chênh lệch: —</div>
+            </div>
+            <div class="gv-kpi-card">
+              <div class="gv-kpi-label">Tỷ lệ ≥ 5 / &lt; 5</div>
+              <div class="gv-kpi-value" id="gv-kpi-pass" style="color:#047857;">—</div>
+              <div class="gv-kpi-sub" id="gv-kpi-fail-sub">Dưới 5: —</div>
+            </div>
+          </div>
+
+          <!-- SCORES TABLE -->
+          <div class="gv-table-wrap">
+            <table class="gv-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="stt">STT <span class="gv-sort-arrow"></span></th>
+                  <th class="sortable" data-sort="className">Lớp <span class="gv-sort-arrow"></span></th>
+                  <th class="sortable" data-sort="fullName">Họ và tên <span class="gv-sort-arrow"></span></th>
+                  <th class="sortable" data-sort="examSet">Bộ đề <span class="gv-sort-arrow"></span></th>
+                  <th class="sortable" data-sort="score">Điểm <span class="gv-sort-arrow"></span></th>
+                  <th class="sortable" data-sort="finishTime">Thời gian nộp <span class="gv-sort-arrow"></span></th>
+                  <th>Thời gian làm</th>
+                  <th class="sortable" data-sort="violationsCount">Vi phạm <span class="gv-sort-arrow"></span></th>
+                  <th>Chi tiết / Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody id="gv-scores-table-body">
+                <tr>
+                  <td colspan="9" style="text-align:center; padding:24px; color:#64748b;">Chưa có dữ liệu. Nhấn <strong>Cập nhật điểm</strong> để tải từ Google Sheets.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gv-table-foot">
+            <span id="gv-table-summary-text">Đang hiển thị 0 bài thi</span>
+            <span>Nhấp vào tiêu đề cột có mũi tên để sắp xếp tăng/giảm.</span>
+          </div>
+        </div>
+
+        <!-- TAB 2: THỐNG KÊ ĐIỂM -->
+        <div id="tab-pane-stats" class="hidden">
+          <div class="gv-filter-panel">
+            <div class="gv-filter-grid">
+              <div class="gv-filter-field">
+                <label for="gv-stats-chart-mode">Loại biểu đồ</label>
+                <select id="gv-stats-chart-mode" class="input-control">
+                  <option value="dist_10">Phổ điểm (0 → 10)</option>
+                  <option value="dist_tier">Xếp loại (Giỏi / Khá / Đạt / Dưới 5)</option>
+                  <option value="cmp_sets">So sánh theo Bộ đề (BỘ 1 / 2 / 3)</option>
+                  <option value="cmp_classes">So sánh theo Lớp (10C05–10C08)</option>
+                  <option value="cmp_metrics">So sánh các cột thống kê điểm</option>
+                </select>
+              </div>
+              <div class="gv-filter-field" id="gv-stats-scale-field">
+                <label for="gv-stats-scale">Chỉ số so sánh</label>
+                <select id="gv-stats-scale" class="input-control">
+                  <option value="score">Điểm số (thang 0–10)</option>
+                  <option value="ratio">Tỷ lệ % (≥5 / &lt;5 / ≥8)</option>
+                  <option value="count">Số lượng bài thi</option>
+                </select>
+              </div>
+              <div class="gv-filter-field">
+                <label for="gv-stats-source-mirror">Nguồn dữ liệu</label>
+                <select id="gv-stats-source-mirror" class="input-control">
+                  <option value="tx">KET QUA KIEM TRA TX</option>
+                  <option value="bo">Sheet BỘ 1 / BỘ 2 / BỘ 3</option>
+                </select>
+              </div>
+              <div class="gv-filter-field">
+                <label for="gv-stats-exam-mirror">Bộ đề</label>
+                <select id="gv-stats-exam-mirror" class="input-control">
+                  <option value="ALL">Tất cả bộ đề</option>
+                  <option value="BỘ 1">BỘ 1</option>
+                  <option value="BỘ 2">BỘ 2</option>
+                  <option value="BỘ 3">BỘ 3</option>
+                </select>
+              </div>
+              <div class="gv-filter-field">
+                <label for="gv-stats-class-mirror">Lớp</label>
+                <select id="gv-stats-class-mirror" class="input-control">
+                  <option value="ALL">Tất cả lớp</option>
+                  <option value="10C05">10C05</option>
+                  <option value="10C06">10C06</option>
+                  <option value="10C07">10C07</option>
+                  <option value="10C08">10C08</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="gv-cmp-cols-wrap" class="gv-cmp-checks hidden">
+              <strong style="font-size:11px; color:#0369a1; margin-right:2px;">Cột điểm so sánh:</strong>
+              <label class="gv-cmp-chip" data-scale="score"><input type="checkbox" class="gv-cmp-col" value="avg" checked> Điểm TB</label>
+              <label class="gv-cmp-chip" data-scale="score"><input type="checkbox" class="gv-cmp-col" value="median"> Trung vị</label>
+              <label class="gv-cmp-chip" data-scale="score"><input type="checkbox" class="gv-cmp-col" value="max" checked> Cao nhất</label>
+              <label class="gv-cmp-chip" data-scale="score"><input type="checkbox" class="gv-cmp-col" value="min" checked> Thấp nhất</label>
+              <label class="gv-cmp-chip hidden" data-scale="ratio"><input type="checkbox" class="gv-cmp-col" value="pctGood" checked> Giỏi ≥ 8 (%)</label>
+              <label class="gv-cmp-chip hidden" data-scale="ratio"><input type="checkbox" class="gv-cmp-col" value="pctPass" checked> Đạt ≥ 5 (%)</label>
+              <label class="gv-cmp-chip hidden" data-scale="ratio"><input type="checkbox" class="gv-cmp-col" value="pctFail" checked> Dưới 5 (%)</label>
+              <label class="gv-cmp-chip hidden" data-scale="count"><input type="checkbox" class="gv-cmp-col" value="count" checked> Tổng số bài</label>
+              <label class="gv-cmp-chip hidden" data-scale="count"><input type="checkbox" class="gv-cmp-col" value="cntPass" checked> Bài ≥ 5</label>
+              <label class="gv-cmp-chip hidden" data-scale="count"><input type="checkbox" class="gv-cmp-col" value="cntFail" checked> Bài &lt; 5</label>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid #e2e8f0;">
+              <div id="gv-stats-active-filter" style="font-size:11px; color:#475569; font-weight:600;"></div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button id="btn-gv-refresh-stats" class="btn btn-secondary" style="width:auto; padding:6px 12px; font-size:11px;">
+                  🔄 Cập nhật dữ liệu
+                </button>
+                <button id="btn-gv-download-chart" class="btn btn-primary" style="width:auto; padding:6px 14px; font-size:11px;">
+                  🖼️ Tải Biểu Đồ (PNG)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gv-chart-box">
+            <canvas id="gv-stats-canvas" width="960" height="380"></canvas>
+          </div>
+
+          <div class="gv-table-wrap" style="max-height:300px;">
+            <table class="gv-table" id="gv-stats-summary-table">
+              <thead id="gv-stats-summary-head">
+                <tr>
+                  <th>Nhóm</th>
+                  <th>Số bài</th>
+                  <th>Điểm TB</th>
+                  <th>Trung vị</th>
+                  <th>Cao nhất</th>
+                  <th>Thấp nhất</th>
+                  <th>≥ 5 (SL / %)</th>
+                  <th>&lt; 5 (SL / %)</th>
+                </tr>
+              </thead>
+              <tbody id="gv-stats-summary-body">
+                <tr><td colspan="8" style="text-align:center; padding:18px; color:#64748b;">Chưa có dữ liệu thống kê.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: MÃ GOOGLE APPS SCRIPT -->
+        <div id="tab-pane-apps" class="hidden">
           <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:12px; margin-bottom:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
               <strong style="color:#065f46; font-size:13px;">📋 Mã Google Apps Script Tích Hợp Google Sheets</strong>
               <button id="btn-copy-apps-script" class="btn btn-emerald" style="width:auto; padding:6px 12px; font-size:11px;">
                 📋 Sao Chép Mã Apps Script
               </button>
             </div>
             <p style="font-size:11px; color:#064e3b; line-height:1.4;">
-              Mã này dùng để dán vào <strong>Tiện ích mở rộng &gt; Apps Script</strong> trong Google Sheets. Mã tự động tạo 2 sheet: <strong>DANH SACH HS</strong> (lưu thí sinh đăng nhập) và <strong>KET QUA KIEM TRA TX</strong> (lưu 14 cột điểm và kết quả bài làm).
+              Mã này dùng để dán vào <strong>Tiện ích mở rộng &gt; Apps Script</strong> trong Google Sheets. Khi học sinh thi bộ nào, mã tự động tìm đúng sheet <strong>BỘ 1</strong>, <strong>BỘ 2</strong>, <strong>BỘ 3</strong>... theo <strong>STT & Lớp</strong> rồi ghi từ cột C trở đi (<em>Họ và tên, Thời gian đăng nhập, Hoàn thành bài thi lần 1, Điểm thi lần 1</em>), đồng thời giữ nguyên sheet <strong>KET QUA KIEM TRA TX</strong> (14 cột chuẩn). Phiên bản này cũng có sẵn hàm <code>doGet(e)</code> để Cổng Giáo Viên tự động tải điểm về.
             </p>
           </div>
           <pre id="gv-apps-script-code" style="background:#0f172a; color:#f8fafc; padding:14px; border-radius:12px; font-family:monospace; font-size:11px; overflow-x:auto; max-height:48vh; line-height:1.5;"></pre>
@@ -1243,7 +1794,7 @@
               💾 Tệp HTML EduSecure Offline Đầy Đủ
             </h4>
             <p style="font-size:11px; color:#475569; margin-bottom:12px; line-height:1.5;">
-              Tệp HTML này bao gồm toàn bộ CSS, HTML, JavaScript, cơ chế giám sát gian lận, danh sách 4 lớp và 2 bộ đề. Có thể chép vào USB, máy tính phòng máy hoặc máy học sinh để chạy offline hoàn toàn không cần kết nối mạng.
+              Tệp HTML này bao gồm toàn bộ CSS, HTML, JavaScript, cơ chế giám sát gian lận, danh sách 4 lớp và 3 bộ đề. Có thể chép vào USB, máy tính phòng máy hoặc máy học sinh để chạy offline hoàn toàn không cần kết nối mạng.
             </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button id="btn-download-html" class="btn btn-primary" style="width:auto; padding:8px 16px; font-size:12px;">
@@ -1502,6 +2053,118 @@
       { id: 'tn-72', l: 'van_dung', q: 'Chi tiết CNC có lỗ thiết kế quá nhỏ. Cần tăng kích thước lỗ cho loạt mới. Nên thực hiện theo thứ tự nào?', opts: ['Sửa CAD, cập nhật CAM và chương trình phù hợp, rồi chạy CNC.', 'Chạy chương trình cũ rồi mới sửa mô hình.', 'Giữ thiết kế và chương trình cũ, chỉ đổi tên tệp.', 'Bỏ dữ liệu thiết kế và tăng tốc tùy ý.'], exp: 'Quy trình chuẩn trong gia công số là: Hiệu chỉnh mô hình CAD -> Cập nhật đường chạy dao trong phần mềm CAM -> Xuất G-code chương trình máy -> Chạy gia công trên máy CNC.' }
     ];
 
+    // =========================================================================
+    // 2B. NGÂN HÀNG 100 CÂU TRẮC NGHIỆM BÀI 3: CÔNG NGHỆ PHỔ BIẾN
+    // (Cơ cấu: 40 Biết [1-40] – 30 Hiểu [41-70] – 30 Vận dụng [71-100])
+    // =========================================================================
+    const BAI3_100_BANK = [
+      // I. CÂU HỎI MỨC BIẾT (40 câu: 1–40)
+      { id: 1, l: 'nhan_biet', q: 'Công nghệ luyện kim là công nghệ', opts: ['chế tạo sản phẩm kim loại bằng cách rót kim loại lỏng vào khuôn.', 'điều chế kim loại, hợp kim từ quặng hoặc các nguyên liệu khác.', 'nối các chi tiết kim loại thành một khối.', 'làm biến dạng kim loại bằng ngoại lực.'], ans: 1, exp: 'Công nghệ luyện kim là công nghệ điều chế kim loại, hợp kim từ quặng hoặc các nguyên liệu khác.' },
+      { id: 2, l: 'nhan_biet', q: 'Công nghệ luyện kim đen tạo ra sản phẩm chủ yếu là', opts: ['nhôm và đồng.', 'vàng và kẽm.', 'gang và thép.', 'thép và đồng.'], ans: 2, exp: 'Luyện kim đen tạo ra các kim loại chứa sắt chủ yếu là gang và thép.' },
+      { id: 3, l: 'nhan_biet', q: 'Công nghệ luyện kim màu tạo ra các kim loại như', opts: ['gang và thép.', 'nhôm, đồng, vàng, chì, kẽm.', 'gang và nhôm.', 'thép và đồng.'], ans: 1, exp: 'Luyện kim màu tạo ra các kim loại không chứa sắt như nhôm, đồng, vàng, chì, kẽm.' },
+      { id: 4, l: 'nhan_biet', q: 'Công nghệ đúc kim loại là công nghệ', opts: ['lấy đi một phần kim loại của phôi để tạo chi tiết.', 'kéo dài phôi qua lỗ khuôn.', 'nấu kim loại thành trạng thái lỏng rồi rót vào khuôn.', 'nối các chi tiết bằng kim loại.'], ans: 2, exp: 'Đúc kim loại là công nghệ nấu kim loại thành trạng thái lỏng rồi rót vào khuôn.' },
+      { id: 5, l: 'nhan_biet', q: 'Sau khi kim loại lỏng trong khuôn đông đặc, sản phẩm thu được gọi là', opts: ['phôi cán.', 'vật đúc.', 'phoi.', 'mối hàn.'], ans: 1, exp: 'Sản phẩm thu được sau khi kim loại lỏng đông đặc trong khuôn gọi là vật đúc.' },
+      { id: 6, l: 'nhan_biet', q: 'Công nghệ gia công cắt gọt thực hiện việc', opts: ['lấy đi một phần kim loại của phôi dưới dạng phoi.', 'làm nóng chảy toàn bộ phôi.', 'nối các chi tiết bằng kim loại.', 'kéo phôi qua khuôn.'], ans: 0, exp: 'Gia công cắt gọt thực hiện việc lấy đi một phần kim loại của phôi dưới dạng phoi.' },
+      { id: 7, l: 'nhan_biet', q: 'Sản phẩm của công nghệ gia công cắt gọt thường có', opts: ['độ chính xác và độ nhẵn bề mặt cao.', 'kích thước luôn rất lớn.', 'độ chính xác thấp.', 'dạng kim loại lỏng.'], ans: 0, exp: 'Gia công cắt gọt tạo ra chi tiết có độ chính xác và độ nhẵn bề mặt cao.' },
+      { id: 8, l: 'nhan_biet', q: 'Công nghệ nào sau đây thuộc gia công cắt gọt?', opts: ['Cán.', 'Rèn.', 'Tiện.', 'Hàn.'], ans: 2, exp: 'Tiện là phương pháp thuộc nhóm gia công cắt gọt (cán, rèn thuộc gia công áp lực).' },
+      { id: 9, l: 'nhan_biet', q: 'Công nghệ gia công áp lực dựa chủ yếu vào', opts: ['tính dẫn điện của kim loại.', 'tính dẻo của kim loại.', 'tính từ của kim loại.', 'tính phát sáng của kim loại.'], ans: 1, exp: 'Gia công áp lực dựa chủ yếu vào tính dẻo của kim loại khi chịu ngoại lực.' },
+      { id: 10, l: 'nhan_biet', q: 'Công nghệ nào sau đây thuộc gia công áp lực?', opts: ['Tiện.', 'Phay.', 'Cán.', 'Hàn.'], ans: 2, exp: 'Cán là phương pháp thuộc nhóm gia công áp lực.' },
+      { id: 11, l: 'nhan_biet', q: 'Công nghệ cán thực hiện bằng cách', opts: ['cho phôi đi qua khe hở giữa hai trục cán quay ngược chiều.', 'rót kim loại lỏng vào khuôn.', 'kéo phôi qua lỗ khuôn.', 'nung nóng chỗ nối đến trạng thái dẻo.'], ans: 0, exp: 'Công nghệ cán thực hiện bằng cách cho phôi đi qua khe hở giữa hai trục cán quay ngược chiều.' },
+      { id: 12, l: 'nhan_biet', q: 'Công nghệ kéo kim loại dùng để chế tạo các sản phẩm dạng', opts: ['tấm và khối.', 'thỏi hoặc ống có chiều dài không hạn chế.', 'bánh răng và trục.', 'khuôn đúc.'], ans: 1, exp: 'Công nghệ kéo kim loại dùng để chế tạo sản phẩm dạng thỏi hoặc ống có chiều dài không hạn chế.' },
+      { id: 13, l: 'nhan_biet', q: 'Công nghệ hàn là công nghệ', opts: ['nối các chi tiết kim loại thành một khối không thể tháo rời bằng cách thông thường.', 'tạo sản phẩm bằng cách cắt bỏ phoi.', 'biến đổi điện năng thành cơ năng.', 'biến đổi điện năng thành quang năng.'], ans: 0, exp: 'Công nghệ hàn nối các chi tiết kim loại thành một khối không thể tháo rời bằng cách thông thường.' },
+      { id: 14, l: 'nhan_biet', q: 'Căn cứ vào trạng thái kim loại mối hàn khi nung nóng, công nghệ hàn được chia thành', opts: ['hàn điện và hàn cơ.', 'hàn nóng chảy và hàn áp lực.', 'hàn thủ công và hàn tự động.', 'hàn kim loại đen và hàn kim loại màu.'], ans: 1, exp: 'Căn cứ vào trạng thái kim loại mối hàn khi nung nóng, hàn gồm hàn nóng chảy và hàn áp lực.' },
+      { id: 15, l: 'nhan_biet', q: 'Công nghệ sản xuất điện năng là công nghệ', opts: ['biến đổi điện năng thành cơ năng.', 'biến đổi điện năng thành quang năng.', 'biến đổi các dạng năng lượng khác thành điện năng.', 'truyền tải điện năng đến nơi tiêu thụ.'], ans: 2, exp: 'Công nghệ sản xuất điện năng biến đổi các dạng năng lượng khác thành điện năng.' },
+      { id: 16, l: 'nhan_biet', q: 'Điện được sản xuất từ năng lượng nước được gọi là', opts: ['điện gió.', 'điện mặt trời.', 'thủy điện.', 'nhiệt điện.'], ans: 2, exp: 'Điện được sản xuất từ năng lượng nước được gọi là thủy điện.' },
+      { id: 17, l: 'nhan_biet', q: 'Công nghệ điện – quang là công nghệ', opts: ['biến đổi điện năng thành quang năng.', 'biến đổi điện năng thành cơ năng.', 'biến đổi quang năng thành điện năng.', 'truyền tải điện năng.'], ans: 0, exp: 'Công nghệ điện – quang biến đổi điện năng thành quang năng (ánh sáng).' },
+      { id: 18, l: 'nhan_biet', q: 'Đèn LED hoạt động dựa trên nguyên lí', opts: ['điện năng chuyển thành nhiệt năng rồi thành quang năng.', 'điện năng chuyển thành quang năng khi dòng điện một chiều chạy qua diode.', 'điện năng tạo ra chuyển động quay.', 'điện năng tạo ra chuyển động tịnh tiến.'], ans: 1, exp: 'Đèn LED biến đổi điện năng thành quang năng khi có dòng điện một chiều chạy qua diode.' },
+      { id: 19, l: 'nhan_biet', q: 'Công nghệ điện – cơ là công nghệ', opts: ['biến đổi điện năng thành cơ năng.', 'biến đổi cơ năng thành điện năng.', 'biến đổi điện năng thành quang năng.', 'biến đổi nhiệt năng thành điện năng.'], ans: 0, exp: 'Công nghệ điện – cơ là công nghệ biến đổi điện năng thành cơ năng.' },
+      { id: 20, l: 'nhan_biet', q: 'Công nghệ điện – cơ được chia thành hai nhóm theo', opts: ['nguồn điện sử dụng.', 'công suất thiết bị.', 'dạng chuyển động đầu ra.', 'vật liệu chế tạo.'], ans: 2, exp: 'Công nghệ điện – cơ được chia thành hai nhóm theo dạng chuyển động đầu ra (quay và tịnh tiến).' },
+      { id: 21, l: 'nhan_biet', q: 'Công nghệ điều khiển và tự động hóa nhằm mục đích', opts: ['tự động hóa các quá trình sản xuất.', 'tạo ra kim loại từ quặng.', 'tạo ra các sản phẩm đúc.', 'truyền thông tin không dây.'], ans: 0, exp: 'Công nghệ điều khiển và tự động hóa nhằm tự động hóa các quá trình sản xuất.' },
+      { id: 22, l: 'nhan_biet', q: 'Một sản phẩm tiêu biểu của công nghệ điều khiển và tự động hóa là', opts: ['dây chuyền sản xuất tự động.', 'khuôn cát.', 'phôi cán.', 'đèn sợi đốt.'], ans: 0, exp: 'Dây chuyền sản xuất tự động là sản phẩm tiêu biểu của công nghệ điều khiển và tự động hóa.' },
+      { id: 23, l: 'nhan_biet', q: 'Công nghệ truyền thông không dây cho phép', opts: ['truyền tải thông tin không cần dây dẫn làm môi trường truyền.', 'truyền tải điện năng không cần dây dẫn.', 'chế tạo kim loại không cần quặng.', 'điều khiển động cơ không cần điện.'], ans: 0, exp: 'Công nghệ truyền thông không dây cho phép truyền tải thông tin không cần dây dẫn.' },
+      { id: 24, l: 'nhan_biet', q: 'Công nghệ nào sau đây là công nghệ truyền thông không dây?', opts: ['Tiện.', 'Bluetooth.', 'Đúc áp lực.', 'Hàn áp lực.'], ans: 1, exp: 'Bluetooth là công nghệ truyền thông không dây tầm ngắn.' },
+      { id: 25, l: 'nhan_biet', q: 'Các loại công nghệ truyền thông không dây được nêu trong bài gồm', opts: ['Wi-Fi, Bluetooth, mạng di động.', 'Wi-Fi, Ethernet, cáp quang.', 'Bluetooth, cáp đồng, mạng LAN.', 'Wi-Fi, USB, cáp quang.'], ans: 0, exp: 'Các công nghệ truyền thông không dây gồm Wi-Fi, Bluetooth và mạng di động.' },
+      { id: 26, l: 'nhan_biet', q: 'Công nghệ luyện kim đen chủ yếu liên quan đến việc sản xuất', opts: ['nhôm.', 'đồng.', 'gang và thép.', 'kẽm.'], ans: 2, exp: 'Luyện kim đen chủ yếu liên quan đến việc sản xuất gang và thép.' },
+      { id: 27, l: 'nhan_biet', q: 'Công nghệ luyện kim màu được sử dụng để sản xuất', opts: ['gang.', 'thép.', 'nhôm và đồng.', 'gang và thép.'], ans: 2, exp: 'Luyện kim màu được sử dụng để sản xuất các kim loại màu như nhôm và đồng.' },
+      { id: 28, l: 'nhan_biet', q: 'Trong công nghệ đúc, bộ phận dùng để tạo hình sản phẩm là', opts: ['khuôn.', 'dao tiện.', 'mũi khoan.', 'trục cán.'], ans: 0, exp: 'Trong công nghệ đúc, khuôn là bộ phận dùng để tạo hình sản phẩm.' },
+      { id: 29, l: 'nhan_biet', q: 'Trong gia công cắt gọt, phần vật liệu bị tách khỏi phôi được gọi là', opts: ['vật đúc.', 'phoi.', 'mối hàn.', 'phôi cán.'], ans: 1, exp: 'Phần vật liệu bị tách ra khỏi phôi trong gia công cắt gọt gọi là phoi.' },
+      { id: 30, l: 'nhan_biet', q: 'Tiện là một phương pháp thuộc nhóm công nghệ', opts: ['luyện kim.', 'gia công cắt gọt.', 'hàn.', 'truyền thông không dây.'], ans: 1, exp: 'Tiện là một phương pháp gia công cắt gọt phổ biến.' },
+      { id: 31, l: 'nhan_biet', q: 'Phay là phương pháp thuộc nhóm', opts: ['gia công cắt gọt.', 'gia công áp lực.', 'đúc.', 'luyện kim.'], ans: 0, exp: 'Phay thuộc nhóm công nghệ gia công cắt gọt.' },
+      { id: 32, l: 'nhan_biet', q: 'Một phương pháp gia công áp lực là', opts: ['tiện.', 'phay.', 'rèn.', 'khoan.'], ans: 2, exp: 'Rèn là một phương pháp thuộc gia công áp lực.' },
+      { id: 33, l: 'nhan_biet', q: 'Một phương pháp gia công áp lực khác là', opts: ['dập.', 'tiện.', 'phay.', 'hàn nóng chảy.'], ans: 0, exp: 'Dập là phương pháp thuộc nhóm gia công áp lực.' },
+      { id: 34, l: 'nhan_biet', q: 'Trong hàn nóng chảy, kim loại tại vùng hàn được đưa đến', opts: ['trạng thái nóng chảy.', 'trạng thái khí hoàn toàn.', 'trạng thái nguội hoàn toàn.', 'trạng thái không biến dạng.'], ans: 0, exp: 'Trong hàn nóng chảy, kim loại tại vùng hàn được nung đến trạng thái nóng chảy.' },
+      { id: 35, l: 'nhan_biet', q: 'Trong hàn áp lực, mối nối được tạo ra nhờ', opts: ['ngoại lực ép các bề mặt cần nối.', 'rót kim loại lỏng vào khuôn.', 'cắt bỏ phoi.', 'truyền dữ liệu không dây.'], ans: 0, exp: 'Hàn áp lực tạo mối nối nhờ nung nóng đến trạng thái dẻo và dùng ngoại lực ép lại.' },
+      { id: 36, l: 'nhan_biet', q: 'Năng lượng mặt trời có thể được sử dụng để sản xuất', opts: ['điện năng.', 'phoi.', 'mối hàn.', 'vật đúc.'], ans: 0, exp: 'Năng lượng mặt trời được sử dụng để sản xuất điện năng (điện mặt trời).' },
+      { id: 37, l: 'nhan_biet', q: 'Điện – cơ là công nghệ biến đổi chủ yếu', opts: ['điện năng thành cơ năng.', 'điện năng thành quang năng.', 'quang năng thành nhiệt năng.', 'cơ năng thành quang năng.'], ans: 0, exp: 'Công nghệ điện – cơ biến đổi điện năng thành cơ năng.' },
+      { id: 38, l: 'nhan_biet', q: 'Một ví dụ về thiết bị điện – cơ là', opts: ['động cơ điện.', 'đèn LED.', 'khuôn đúc.', 'máy cán.'], ans: 0, exp: 'Động cơ điện là ví dụ điển hình của thiết bị điện – cơ.' },
+      { id: 39, l: 'nhan_biet', q: 'Một hệ thống có khả năng tự thực hiện quá trình sản xuất theo chương trình thuộc lĩnh vực', opts: ['điều khiển và tự động hóa.', 'luyện kim màu.', 'đúc.', 'gia công áp lực.'], ans: 0, exp: 'Hệ thống tự thực hiện sản xuất theo chương trình thuộc lĩnh vực điều khiển và tự động hóa.' },
+      { id: 40, l: 'nhan_biet', q: 'Một phương thức truyền thông không dây phổ biến là', opts: ['Wi-Fi.', 'cáp đồng.', 'cáp quang.', 'USB.'], ans: 0, exp: 'Wi-Fi là phương thức truyền thông không dây rất phổ biến.' },
+
+      // II. CÂU HỎI MỨC HIỂU (30 câu: 41–70)
+      { id: 41, l: 'thong_hieu', q: 'Một sản phẩm đúc sau khi tạo hình vẫn cần gia công cơ khí để nâng độ chính xác kích thước và độ bóng bề mặt. Sản phẩm đó được gọi là', opts: ['chi tiết đúc.', 'phôi đúc.', 'phoi.', 'mối hàn.'], ans: 1, exp: 'Sản phẩm đúc còn phải qua gia công cơ khí để hoàn thiện được gọi là phôi đúc.' },
+      { id: 42, l: 'thong_hieu', q: 'Điểm khác biệt cơ bản giữa công nghệ đúc và công nghệ gia công cắt gọt là', opts: ['đúc sử dụng kim loại lỏng tạo hình, còn cắt gọt lấy đi một phần kim loại của phôi.', 'đúc chỉ dùng cho kim loại màu, còn cắt gọt chỉ dùng cho kim loại đen.', 'đúc luôn tạo sản phẩm chính xác hơn cắt gọt.', 'cắt gọt không tạo ra sản phẩm kim loại.'], ans: 0, exp: 'Đúc tạo hình từ kim loại lỏng trong khuôn; cắt gọt lấy bớt kim loại của phôi rắn thành phoi.' },
+      { id: 43, l: 'thong_hieu', q: 'Một chi tiết có hình dạng phức tạp như thân máy công cụ hoặc vỏ động cơ có thể được tạo ra bằng công nghệ đúc vì', opts: ['công nghệ đúc có khả năng tạo các chi tiết có hình dạng phức tạp.', 'công nghệ đúc luôn không cần khuôn.', 'công nghệ đúc không cần kim loại.', 'công nghệ đúc chỉ tạo được sản phẩm dạng tấm.'], ans: 0, exp: 'Công nghệ đúc dễ dàng tạo được các chi tiết có hình dạng phức tạp mà phương pháp khác khó làm.' },
+      { id: 44, l: 'thong_hieu', q: 'Khi cho phôi đi qua khe hở giữa hai trục cán quay ngược chiều nhau, chiều dày phôi giảm và chiều dài tăng. Đây là nguyên lí của', opts: ['kéo kim loại.', 'cán kim loại.', 'hàn áp lực.', 'đúc áp lực.'], ans: 1, exp: 'Đây chính là nguyên lí hoạt động của công nghệ cán kim loại.' },
+      { id: 45, l: 'thong_hieu', q: 'Cán và kéo đều thuộc gia công áp lực nhưng khác nhau chủ yếu ở', opts: ['phương thức tác động lên phôi.', 'việc có sử dụng kim loại hay không.', 'việc có tạo ra sản phẩm hay không.', 'việc có sử dụng lực hay không.'], ans: 0, exp: 'Cán ép phôi qua khe hai trục quay, còn kéo đưa phôi qua lỗ khuôn kéo.' },
+      { id: 46, l: 'thong_hieu', q: 'Trong hàn nóng chảy, chỗ hàn và que hàn bổ sung được', opts: ['làm nguội đến trạng thái rắn.', 'nung đến trạng thái nóng chảy.', 'kéo qua khuôn.', 'ép giữa hai trục cán.'], ans: 1, exp: 'Trong hàn nóng chảy, kim loại tại chỗ hàn và que hàn bổ sung được nung tới trạng thái nóng chảy.' },
+      { id: 47, l: 'thong_hieu', q: 'Trong hàn áp lực, chỗ nối được nung nóng đến trạng thái dẻo và phải dùng ngoại lực ép lại. Mục đích của việc ép là', opts: ['tạo nên mối hàn bền vững.', 'làm tăng chiều dài chi tiết.', 'tạo phoi.', 'làm kim loại chuyển sang trạng thái lỏng.'], ans: 0, exp: 'Dùng ngoại lực ép hai bề mặt ở trạng thái dẻo giúp các phần tử liên kết tạo mối hàn bền vững.' },
+      { id: 48, l: 'thong_hieu', q: 'Một nhà máy sử dụng năng lượng gió để tạo ra điện. Công nghệ được sử dụng thuộc nhóm', opts: ['công nghệ sản xuất điện năng.', 'công nghệ điện – quang.', 'công nghệ điện – cơ.', 'công nghệ truyền thông không dây.'], ans: 0, exp: 'Khai thác năng lượng gió để phát điện thuộc nhóm công nghệ sản xuất điện năng.' },
+      { id: 49, l: 'thong_hieu', q: 'Đèn sợi đốt biến đổi điện năng thành quang năng theo chuỗi', opts: ['điện năng → cơ năng → quang năng.', 'điện năng → nhiệt năng → quang năng.', 'điện năng → hóa năng → quang năng.', 'điện năng → quang năng trực tiếp qua diode.'], ans: 1, exp: 'Đèn sợi đốt nung nóng dây tóc phát sáng theo chuỗi: điện năng → nhiệt năng → quang năng.' },
+      { id: 50, l: 'thong_hieu', q: 'Điểm khác nhau cơ bản giữa đèn LED và đèn sợi đốt theo nội dung bài học là', opts: ['LED dựa trên dòng điện một chiều chạy qua diode, còn đèn sợi đốt chuyển điện năng thành nhiệt năng rồi thành quang năng.', 'LED biến đổi điện năng thành cơ năng.', 'đèn sợi đốt không sử dụng điện năng.', 'cả hai đều hoạt động bằng nguyên lí giống nhau.'], ans: 0, exp: 'Đèn LED phát sáng trực tiếp nhờ dòng điện một chiều qua diode, khác với đèn sợi đốt qua trung gian nhiệt năng.' },
+      { id: 51, l: 'thong_hieu', q: 'Quạt điện thuộc nhóm sản phẩm điện – cơ dạng quay vì', opts: ['điện năng được biến đổi thành chuyển động quay.', 'điện năng được biến đổi thành ánh sáng.', 'điện năng được biến đổi thành chuyển động tịnh tiến.', 'điện năng được biến đổi thành nhiệt năng.'], ans: 0, exp: 'Quạt điện dùng động cơ biến đổi điện năng thành chuyển động quay của cánh quạt.' },
+      { id: 52, l: 'thong_hieu', q: 'Van điện từ và relay được xếp vào nhóm sản phẩm điện – cơ dạng tịnh tiến vì', opts: ['chúng tạo ra chuyển động tịnh tiến.', 'chúng phát sáng.', 'chúng tạo ra chuyển động quay liên tục.', 'chúng sản xuất điện năng.'], ans: 0, exp: 'Van điện từ và relay có đầu ra là chuyển động tịnh tiến.' },
+      { id: 53, l: 'thong_hieu', q: 'Tự động hóa trong dây chuyền sản xuất giúp', opts: ['tăng năng suất, giảm nhân công, thời gian và chi phí.', 'tăng số lượng thao tác thủ công.', 'làm tăng thời gian sản xuất.', 'loại bỏ hoàn toàn máy móc.'], ans: 0, exp: 'Tự động hóa giúp nâng cao năng suất, giảm nhân công, rút ngắn thời gian và tiết kiệm chi phí.' },
+      { id: 54, l: 'thong_hieu', q: 'Một thiết bị kết nối với Internet mà không cần dây dẫn có thể sử dụng', opts: ['công nghệ truyền thông không dây.', 'công nghệ luyện kim đen.', 'công nghệ đúc.', 'công nghệ gia công áp lực.'], ans: 0, exp: 'Kết nối Internet không dây sử dụng công nghệ truyền thông không dây (Wi-Fi, mạng di động).' },
+      { id: 55, l: 'thong_hieu', q: 'Wi-Fi, Bluetooth và mạng di động đều được xếp vào công nghệ truyền thông không dây vì', opts: ['đều truyền thông tin qua không gian bằng sóng điện từ.', 'đều sử dụng dây dẫn làm môi trường truyền.', 'đều là công nghệ sản xuất điện năng.', 'đều biến đổi điện năng thành cơ năng.'], ans: 0, exp: 'Chúng đều truyền tải dữ liệu qua không gian bằng sóng điện từ mà không cần dây dẫn.' },
+      { id: 56, l: 'thong_hieu', q: 'Một chi tiết có hình dạng phức tạp thường thuận lợi khi tạo phôi bằng đúc vì', opts: ['kim loại lỏng có thể điền đầy lòng khuôn.', 'đúc không cần khuôn.', 'đúc luôn không cần gia công sau đó.', 'đúc chỉ dùng cho sản phẩm dạng dây.'], ans: 0, exp: 'Kim loại ở trạng thái lỏng dễ chảy và điền đầy mọi ngóc ngách phức tạp trong lòng khuôn.' },
+      { id: 57, l: 'thong_hieu', q: 'Gia công cắt gọt thường được lựa chọn ở công đoạn hoàn thiện vì', opts: ['có thể đạt độ chính xác kích thước và độ nhẵn bề mặt cao.', 'không tạo ra phoi.', 'không cần máy móc.', 'luôn tạo ra kim loại lỏng.'], ans: 0, exp: 'Cắt gọt giúp đạt độ chính xác kích thước và chất lượng bề mặt cao ở giai đoạn hoàn thiện.' },
+      { id: 58, l: 'thong_hieu', q: 'Cán thuộc gia công áp lực vì', opts: ['phôi bị biến dạng dưới tác dụng của lực.', 'phôi bị cắt thành phoi.', 'phôi được nối bằng mối hàn.', 'phôi được truyền dữ liệu.'], ans: 0, exp: 'Trong cán kim loại, phôi bị biến dạng dẻo dưới tác dụng của lực ép từ hai trục cán.' },
+      { id: 59, l: 'thong_hieu', q: 'Kéo kim loại khác cán chủ yếu ở chỗ', opts: ['phôi được kéo qua lỗ khuôn để giảm tiết diện và tăng chiều dài.', 'phôi luôn được rót vào khuôn.', 'phôi luôn bị cắt thành phoi.', 'phôi được nung thành kim loại lỏng.'], ans: 0, exp: 'Kéo kim loại dùng lực kéo đưa phôi qua lỗ khuôn kéo nhằm giảm tiết diện và tăng chiều dài.' },
+      { id: 60, l: 'thong_hieu', q: 'Hàn được dùng để nối các chi tiết thay vì đúc lại toàn bộ vì', opts: ['có thể tạo mối nối giữa các chi tiết riêng biệt.', 'không cần vật liệu.', 'không cần năng lượng.', 'không tạo ra liên kết giữa các chi tiết.'], ans: 0, exp: 'Hàn cho phép ghép nối các chi tiết rời thành một khối bền vững nhanh chóng và tiết kiệm.' },
+      { id: 61, l: 'thong_hieu', q: 'Hàn nóng chảy và hàn áp lực khác nhau cơ bản ở', opts: ['trạng thái và phương thức tạo mối nối.', 'màu sắc của sản phẩm.', 'chiều dài của phôi.', 'việc có sử dụng kim loại hay không.'], ans: 0, exp: 'Khác nhau ở trạng thái kim loại vùng hàn (nóng chảy hay dẻo) và có ép ngoại lực hay không.' },
+      { id: 62, l: 'thong_hieu', q: 'Điện – quang khác điện – cơ ở chỗ', opts: ['đầu ra chủ yếu là quang năng thay vì cơ năng.', 'đều không sử dụng điện.', 'đều tạo ra mối hàn.', 'đều dùng để luyện kim.'], ans: 0, exp: 'Điện – quang chuyển điện thành quang năng (ánh sáng), còn điện – cơ chuyển điện thành cơ năng.' },
+      { id: 63, l: 'thong_hieu', q: 'Đèn LED thuộc điện – quang vì', opts: ['điện năng được biến đổi thành quang năng.', 'điện năng tạo chuyển động quay.', 'điện năng tạo chuyển động tịnh tiến.', 'điện năng tạo ra kim loại.'], ans: 0, exp: 'Đèn LED thực hiện biến đổi điện năng thành ánh sáng (quang năng).' },
+      { id: 64, l: 'thong_hieu', q: 'Quạt điện thuộc điện – cơ dạng quay vì', opts: ['động cơ tạo chuyển động quay cho cánh quạt.', 'quạt tạo ánh sáng.', 'quạt tạo kim loại.', 'quạt truyền dữ liệu không dây.'], ans: 0, exp: 'Động cơ điện trong quạt tạo chuyển động quay cho cánh quạt.' },
+      { id: 65, l: 'thong_hieu', q: 'Thiết bị tạo chuyển động tịnh tiến bằng điện thuộc điện – cơ dạng tịnh tiến vì', opts: ['đầu ra của thiết bị là chuyển động tịnh tiến.', 'đầu ra là ánh sáng.', 'đầu ra là kim loại lỏng.', 'đầu ra là dữ liệu.'], ans: 0, exp: 'Nhóm điện – cơ dạng tịnh tiến có đầu ra là chuyển động thẳng/tịnh tiến.' },
+      { id: 66, l: 'thong_hieu', q: 'Tự động hóa giúp giảm thao tác thủ công vì', opts: ['máy móc và hệ thống điều khiển có thể thực hiện các thao tác theo chương trình.', 'mọi công việc đều phải làm thủ công.', 'máy móc không thể hoạt động theo chương trình.', 'chỉ sử dụng lao động thủ công.'], ans: 0, exp: 'Hệ thống điều khiển và máy móc tự động thực hiện các quy trình lặp lại theo chương trình đặt sẵn.' },
+      { id: 67, l: 'thong_hieu', q: 'Truyền thông không dây thuận lợi trong trường hợp', opts: ['thiết bị cần trao đổi thông tin mà không muốn dùng dây dẫn.', 'cần luyện kim.', 'cần đúc chi tiết.', 'cần cán phôi.'], ans: 0, exp: 'Truyền thông không dây đặc biệt thuận lợi khi cần kết nối linh hoạt mà không kéo dây dẫn.' },
+      { id: 68, l: 'thong_hieu', q: 'Wi-Fi và Bluetooth đều là truyền thông không dây nhưng thường được dùng trong', opts: ['kết nối và trao đổi dữ liệu giữa các thiết bị.', 'nấu chảy kim loại.', 'cán kim loại.', 'tạo mối hàn.'], ans: 0, exp: 'Wi-Fi và Bluetooth đều dùng để kết nối, truyền và trao đổi dữ liệu không dây giữa các thiết bị.' },
+      { id: 69, l: 'thong_hieu', q: 'Mạng di động thuộc truyền thông không dây vì', opts: ['trao đổi thông tin thông qua hệ thống liên lạc vô tuyến.', 'sử dụng dao cắt để tạo phoi.', 'sử dụng khuôn để đúc.', 'sử dụng trục cán.'], ans: 0, exp: 'Mạng di động truyền nhận thông tin qua sóng vô tuyến không cần dây dẫn.' },
+      { id: 70, l: 'thong_hieu', q: 'Khi lựa chọn giữa đúc và cắt gọt để tạo một chi tiết phức tạp từ kim loại, đặc điểm cần xem xét trước hết là', opts: ['hình dạng, yêu cầu tạo phôi và độ chính xác của sản phẩm.', 'khả năng truyền Wi-Fi.', 'khả năng phát sáng của kim loại.', 'màu sắc của dây dẫn.'], ans: 0, exp: 'Cần căn cứ vào độ phức tạp hình dạng, yêu cầu tạo phôi và độ chính xác bề mặt để chọn phương pháp phù hợp.' },
+
+      // III. CÂU HỎI MỨC VẬN DỤNG (30 câu: 71–100)
+      { id: 71, l: 'van_dung', q: 'Một xưởng cơ khí cần chế tạo một chi tiết có kích thước chính xác và bề mặt nhẵn từ một phôi kim loại. Công nghệ phù hợp nhất là', opts: ['gia công cắt gọt.', 'luyện kim.', 'truyền thông không dây.', 'sản xuất điện năng.'], ans: 0, exp: 'Để đạt độ chính xác kích thước và độ nhẵn bề mặt cao từ phôi kim loại, cần dùng gia công cắt gọt.' },
+      { id: 72, l: 'van_dung', q: 'Một cơ sở cần chế tạo hàng loạt các chi tiết có hình dạng phức tạp như vỏ động cơ. Công nghệ phù hợp nhất là', opts: ['đúc.', 'kéo.', 'truyền thông không dây.', 'điện – quang.'], ans: 0, exp: 'Đúc là công nghệ phù hợp nhất để sản xuất hàng loạt các chi tiết phức tạp như vỏ động cơ.' },
+      { id: 73, l: 'van_dung', q: 'Một nhà máy muốn chế tạo sản phẩm kim loại dạng thỏi hoặc ống có chiều dài lớn. Công nghệ phù hợp là', opts: ['hàn.', 'kéo kim loại.', 'đúc ly tâm.', 'gia công cắt gọt.'], ans: 1, exp: 'Kéo kim loại dùng để chế tạo các sản phẩm dạng thỏi, dây hoặc ống có chiều dài không hạn chế.' },
+      { id: 74, l: 'van_dung', q: 'Một phôi kim loại cần giảm chiều dày đồng thời tăng chiều dài bằng cách cho đi qua khe giữa hai trục quay ngược. Công nghệ cần lựa chọn là', opts: ['kéo.', 'cán.', 'tiện.', 'hàn.'], ans: 1, exp: 'Cho phôi đi qua khe giữa hai trục quay ngược chiều để giảm chiều dày là công nghệ cán.' },
+      { id: 75, l: 'van_dung', q: 'Hai chi tiết bằng kim loại cần được nối thành một khối cố định, không tháo rời được bằng cách thông thường. Công nghệ thích hợp là', opts: ['hàn.', 'kéo.', 'cán.', 'truyền thông không dây.'], ans: 0, exp: 'Hàn tạo ra mối liên kết cố định, không thể tháo rời bằng cách thông thường.' },
+      { id: 76, l: 'van_dung', q: 'Một cơ sở cần nối các chi tiết kim loại, trong đó kim loại tại vị trí nối được nung đến trạng thái dẻo rồi dùng ngoại lực ép lại. Đây là', opts: ['hàn nóng chảy.', 'hàn áp lực.', 'đúc áp lực.', 'gia công áp lực.'], ans: 1, exp: 'Nung vị trí nối đến trạng thái dẻo rồi dùng ngoại lực ép lại chính là hàn áp lực.' },
+      { id: 77, l: 'van_dung', q: 'Một địa phương có nguồn nước lớn và muốn khai thác nguồn năng lượng này để sản xuất điện. Công nghệ phù hợp nhất là', opts: ['điện gió.', 'điện mặt trời.', 'thủy điện.', 'điện – quang.'], ans: 2, exp: 'Khai thác năng lượng dòng nước để phát điện là công nghệ thủy điện.' },
+      { id: 78, l: 'van_dung', q: 'Một gia đình muốn sử dụng thiết bị chiếu sáng dựa trên công nghệ biến đổi điện năng thành quang năng bằng diode. Nên lựa chọn', opts: ['đèn sợi đốt.', 'đèn LED.', 'động cơ điện.', 'relay.'], ans: 1, exp: 'Đèn LED sử dụng diode bán dẫn biến đổi trực tiếp điện năng thành quang năng.' },
+      { id: 79, l: 'van_dung', q: 'Một thiết bị gia dụng cần tạo ra chuyển động quay để làm quay cánh quạt. Công nghệ phù hợp là', opts: ['điện – quang.', 'điện – cơ dạng quay.', 'điện – cơ dạng tịnh tiến.', 'truyền thông không dây.'], ans: 1, exp: 'Tạo chuyển động quay cho cánh quạt thuộc nhóm công nghệ điện – cơ dạng quay.' },
+      { id: 80, l: 'van_dung', q: 'Một hệ thống cần tạo chuyển động tịnh tiến để đóng/mở van bằng tín hiệu điện. Công nghệ phù hợp thuộc nhóm', opts: ['điện – cơ dạng quay.', 'điện – cơ dạng tịnh tiến.', 'điện – quang.', 'luyện kim màu.'], ans: 1, exp: 'Đóng/mở van bằng chuyển động thẳng/tịnh tiến thuộc công nghệ điện – cơ dạng tịnh tiến.' },
+      { id: 81, l: 'van_dung', q: 'Một dây chuyền lắp ráp ô tô sử dụng robot thực hiện nhiều thao tác thay cho công nhân. Dây chuyền này thể hiện rõ nhất ứng dụng của', opts: ['công nghệ điều khiển và tự động hóa.', 'công nghệ luyện kim.', 'công nghệ truyền thông không dây.', 'công nghệ điện – quang.'], ans: 0, exp: 'Robot thay thế con người trong dây chuyền sản xuất là ứng dụng tiêu biểu của điều khiển và tự động hóa.' },
+      { id: 82, l: 'van_dung', q: 'Một nhà máy muốn giảm số lượng thao tác thủ công, tăng năng suất và giảm thời gian sản xuất. Giải pháp phù hợp nhất là', opts: ['tăng thêm lao động thủ công.', 'áp dụng công nghệ điều khiển và tự động hóa.', 'thay toàn bộ máy móc bằng dụng cụ cầm tay.', 'sử dụng công nghệ luyện kim màu.'], ans: 1, exp: 'Áp dụng công nghệ điều khiển và tự động hóa giúp giảm thao tác thủ công, tăng năng suất và giảm thời gian.' },
+      { id: 83, l: 'van_dung', q: 'Một học sinh dùng điện thoại kết nối Internet tại nhà mà không cắm dây mạng. Công nghệ được sử dụng trực tiếp để truyền dữ liệu là', opts: ['Bluetooth.', 'Wi-Fi.', 'luyện kim.', 'đúc.'], ans: 1, exp: 'Kết nối Internet không dây tại nhà bằng điện thoại sử dụng phổ biến công nghệ Wi-Fi.' },
+      { id: 84, l: 'van_dung', q: 'Một học sinh muốn truyền dữ liệu giữa hai thiết bị điện tử ở khoảng cách gần mà không sử dụng dây dẫn. Công nghệ phù hợp trong các công nghệ được nêu trong bài là', opts: ['Bluetooth.', 'luyện kim đen.', 'cán kim loại.', 'đúc khuôn cát.'], ans: 0, exp: 'Bluetooth là công nghệ không dây thích hợp để truyền dữ liệu ở khoảng cách gần.' },
+      { id: 85, l: 'van_dung', q: 'Một doanh nghiệp cần truyền thông tin đến thiết bị của người dùng thông qua hệ thống thông tin di động. Công nghệ phù hợp thuộc', opts: ['công nghệ mạng di động.', 'công nghệ đúc.', 'công nghệ hàn.', 'công nghệ điện – quang.'], ans: 0, exp: 'Truyền thông tin qua hệ thống thông tin di động thuộc công nghệ mạng di động.' },
+      { id: 86, l: 'van_dung', q: 'Một cơ sở cơ khí cần tạo phôi bằng cách làm cho kim loại biến dạng theo hình dáng yêu cầu dưới tác dụng của ngoại lực. Nhóm công nghệ cần lựa chọn là', opts: ['gia công áp lực.', 'gia công cắt gọt.', 'truyền thông không dây.', 'điện – quang.'], ans: 0, exp: 'Làm kim loại biến dạng theo hình dáng mong muốn dưới tác dụng ngoại lực là gia công áp lực.' },
+      { id: 87, l: 'van_dung', q: 'Một sản phẩm sau khi đúc chưa đạt độ chính xác kích thước và độ bóng bề mặt theo yêu cầu. Giải pháp phù hợp theo nội dung bài học là', opts: ['bỏ sản phẩm vì đúc không thể gia công thêm.', 'đưa phôi đúc qua gia công cơ khí.', 'chuyển sang công nghệ truyền thông không dây.', 'biến đổi phôi thành điện năng.'], ans: 1, exp: 'Phôi đúc chưa đạt độ chính xác và độ bóng cần được đưa qua gia công cơ khí (cắt gọt) để hoàn thiện.' },
+      { id: 88, l: 'van_dung', q: 'Một nhà máy cần tạo ra chi tiết có độ chính xác và độ nhẵn bề mặt cao từ phôi kim loại. Trong các lựa chọn sau, công nghệ phù hợp nhất là', opts: ['gia công cắt gọt.', 'luyện kim.', 'hàn áp lực.', 'sản xuất điện năng.'], ans: 0, exp: 'Gia công cắt gọt là phương pháp đạt độ chính xác và độ nhẵn bề mặt cao nhất cho chi tiết kim loại.' },
+      { id: 89, l: 'van_dung', q: 'Một doanh nghiệp muốn xây dựng dây chuyền trong đó robot thay thế con người thực hiện các thao tác lặp lại trong sản xuất. Mục tiêu phù hợp nhất của việc áp dụng công nghệ này là', opts: ['tăng năng suất lao động và giảm nhân công, thời gian, chi phí.', 'tăng số lượng thao tác thủ công.', 'tạo ra kim loại từ quặng.', 'biến điện năng thành quang năng.'], ans: 0, exp: 'Mục tiêu chính của tự động hóa bằng robot là tăng năng suất, giảm nhân công, thời gian và chi phí.' },
+      { id: 90, l: 'van_dung', q: 'Một gia đình có nhiều thiết bị như điện thoại, máy tính, tivi thông minh và muốn các thiết bị có thể kết nối, trao đổi dữ liệu mà không cần dây dẫn. Nhóm công nghệ phù hợp nhất là', opts: ['công nghệ truyền thông không dây.', 'công nghệ luyện kim.', 'công nghệ gia công áp lực.', 'công nghệ đúc.'], ans: 0, exp: 'Kết nối và trao đổi dữ liệu không dây giữa các thiết bị thông minh dùng công nghệ truyền thông không dây.' },
+      { id: 91, l: 'van_dung', q: 'Một xưởng cần sản xuất hàng loạt thân máy có nhiều hốc và hình dạng phức tạp. Lựa chọn hợp lí nhất để tạo phôi ban đầu là', opts: ['đúc.', 'tiện toàn bộ từ một thanh đặc.', 'truyền thông không dây.', 'hàn từng lớp kim loại.'], ans: 0, exp: 'Đúc là lựa chọn tối ưu để tạo phôi ban đầu cho thân máy nhiều hốc và hình dạng phức tạp.' },
+      { id: 92, l: 'van_dung', q: 'Một trục cần đạt kích thước chính xác và bề mặt nhẵn sau khi tạo phôi. Công nghệ nên ưu tiên ở công đoạn hoàn thiện là', opts: ['gia công cắt gọt.', 'truyền thông không dây.', 'luyện kim.', 'hàn áp lực.'], ans: 0, exp: 'Gia công cắt gọt (như tiện) được ưu tiên ở khâu hoàn thiện trục để đảm bảo độ chính xác và độ nhẵn.' },
+      { id: 93, l: 'van_dung', q: 'Một cơ sở cần tạo dây kim loại có tiết diện nhỏ và chiều dài lớn. Công nghệ phù hợp nhất là', opts: ['kéo kim loại.', 'đúc khuôn cát.', 'tiện.', 'hàn.'], ans: 0, exp: 'Kéo kim loại qua lỗ khuôn là phương pháp tối ưu để tạo dây kim loại tiết diện nhỏ và chiều dài lớn.' },
+      { id: 94, l: 'van_dung', q: 'Một nhà máy muốn giảm chiều dày của tấm kim loại bằng cách cho tấm đi qua hai trục quay. Phương pháp phù hợp là', opts: ['cán.', 'kéo.', 'tiện.', 'đúc.'], ans: 0, exp: 'Cho tấm kim loại đi qua hai trục quay để giảm chiều dày là phương pháp cán.' },
+      { id: 95, l: 'van_dung', q: 'Hai chi tiết kim loại cần liên kết cố định tại một vị trí. Nếu cần tạo mối nối bằng cách nung nóng vùng nối, nên chọn', opts: ['hàn.', 'cán.', 'kéo.', 'luyện kim.'], ans: 0, exp: 'Nung nóng vùng nối để tạo liên kết cố định không tháo rời là công nghệ hàn.' },
+      { id: 96, l: 'van_dung', q: 'Một trang trại có hệ thống cần tự động bật/tắt thiết bị theo tín hiệu cảm biến. Lĩnh vực công nghệ phù hợp nhất là', opts: ['điều khiển và tự động hóa.', 'luyện kim đen.', 'đúc.', 'gia công áp lực.'], ans: 0, exp: 'Tự động bật/tắt thiết bị theo cảm biến thuộc lĩnh vực điều khiển và tự động hóa.' },
+      { id: 97, l: 'van_dung', q: 'Một phòng học muốn kết nối máy tính với mạng Internet mà không cần kéo dây mạng đến từng máy. Công nghệ phù hợp là', opts: ['Wi-Fi.', 'hàn.', 'cán.', 'đúc.'], ans: 0, exp: 'Wi-Fi cho phép các máy tính trong phòng học kết nối Internet không cần kéo dây mạng.' },
+      { id: 98, l: 'van_dung', q: 'Một học sinh muốn gửi ảnh từ điện thoại sang một thiết bị ở gần mà không cần dây. Trong các công nghệ được học, lựa chọn phù hợp là', opts: ['Bluetooth.', 'luyện kim màu.', 'gia công cắt gọt.', 'đúc.'], ans: 0, exp: 'Bluetooth phù hợp để truyền ảnh/tệp giữa hai thiết bị ở khoảng cách gần không dùng dây.' },
+      { id: 99, l: 'van_dung', q: 'Một hệ thống cần biến điện năng thành chuyển động quay để kéo một cơ cấu. Công nghệ cần lựa chọn là', opts: ['điện – cơ dạng quay.', 'điện – quang.', 'truyền thông không dây.', 'luyện kim.'], ans: 0, exp: 'Biến điện năng thành chuyển động quay để kéo cơ cấu thuộc công nghệ điện – cơ dạng quay.' },
+      { id: 100, l: 'van_dung', q: 'Một hệ thống chiếu sáng cần biến đổi điện năng thành ánh sáng với thiết bị sử dụng diode phát quang. Lựa chọn phù hợp là', opts: ['đèn LED thuộc công nghệ điện – quang.', 'động cơ điện thuộc điện – cơ.', 'máy cán thuộc gia công áp lực.', 'khuôn đúc thuộc công nghệ đúc.'], ans: 0, exp: 'Đèn LED sử dụng diode phát quang thuộc công nghệ điện – quang.' }
+    ];
+
     // Array shuffler (Fisher-Yates)
     function shuffle(arr) {
       const a = [...arr];
@@ -1515,7 +2178,43 @@
     // =========================================================================
     // 3. EXAM GENERATORS
     // =========================================================================
-    // Sinh Đề 1 (9 câu chuẩn ma trận: 3 biết, 3 hiểu, 2 vận dụng + 1 câu Đúng/Sai)
+    // Sinh Đề 1 (Test nhanh Bài 3 - 10 câu từ bộ 100 câu: 4 biết, 3 hiểu, 3 vận dụng, 10 phút)
+    function buildBai3Exam() {
+      const nb = shuffle(BAI3_100_BANK.filter(q => q.l === 'nhan_biet')).slice(0, 4);
+      const th = shuffle(BAI3_100_BANK.filter(q => q.l === 'thong_hieu')).slice(0, 3);
+      const vd = shuffle(BAI3_100_BANK.filter(q => q.l === 'van_dung')).slice(0, 3);
+
+      const raw10 = shuffle([...nb, ...th, ...vd]);
+      const examQuestions = raw10.map((item, idx) => {
+        const idxOrder = shuffle([0, 1, 2, 3]);
+        const shuffledOpts = idxOrder.map(i => item.opts[i]);
+        const correctIndex = idxOrder.indexOf(item.ans);
+        const lvlName = item.l === 'nhan_biet' ? 'Nhận biết' : item.l === 'thong_hieu' ? 'Thông hiểu' : 'Vận dụng';
+
+        return {
+          id: idx + 1,
+          type: 'mc',
+          level: lvlName,
+          pts: 1.0,
+          question: `Câu ${idx + 1} (1.0 điểm): ${item.q}`,
+          options: shuffledOpts,
+          correct: correctIndex,
+          exp: item.exp
+        };
+      });
+
+      return {
+        type: 'bai3_10',
+        title: 'Test Nhanh Bài 3: Công nghệ phổ biến (10 câu)',
+        subject: 'Test nhanh bài 3 (10 câu)',
+        durationSec: 10 * 60,
+        totalPoints: 10.0,
+        passScore: 5.0,
+        questions: examQuestions
+      };
+    }
+
+    // Sinh Đề 2 (9 câu chuẩn ma trận: 3 biết, 3 hiểu, 2 vận dụng + 1 câu Đúng/Sai)
     function buildExam1() {
       const nb = shuffle(RAW_MC_BANK.filter(q => q.l === 'nhan_biet')).slice(0, 3);
       const th = shuffle(RAW_MC_BANK.filter(q => q.l === 'thong_hieu')).slice(0, 3);
@@ -1563,7 +2262,7 @@
       };
     }
 
-    // Sinh Đề 2 (Test nhanh 5 câu: 2 biết, 2 hiểu, 1 vận dụng)
+    // Sinh Đề 3 (Test nhanh 5 câu: 2 biết, 2 hiểu, 1 vận dụng)
     function buildExam2() {
       const nb = shuffle(QUICK_BANK_QUESTIONS.filter(q => q.l === 'nhan_biet')).slice(0, 2);
       const th = shuffle(QUICK_BANK_QUESTIONS.filter(q => q.l === 'thong_hieu')).slice(0, 2);
@@ -1603,10 +2302,10 @@
     // 4. ROOM STATUS MANAGEMENT (TẮT / MỞ RIÊNG TỪNG ĐỀ)
     // =========================================================================
     const ROOM_STATUS_KEY = 'edusecure_room_status';
-    let roomStatus = { exam1Open: true, exam2Open: true };
+    let roomStatus = { examB3Open: true, exam1Open: true, exam2Open: true };
 
     function loadRoomStatus() {
-      roomStatus = { exam1Open: true, exam2Open: true };
+      roomStatus = { examB3Open: true, exam1Open: true, exam2Open: true };
       applyRoomStatusUI();
     }
 
@@ -1648,25 +2347,53 @@
       const indicator = document.getElementById('room-status-indicator');
       const text = document.getElementById('room-status-text');
 
-      if (!roomStatus.exam1Open && !roomStatus.exam2Open) {
+      const openList = [];
+      if (roomStatus.examB3Open) openList.push('Đề 1 (Test nhanh Bài 3 - 10đ)');
+      if (roomStatus.exam1Open) openList.push('Đề 2 (KTTX 9 câu - 10đ)');
+      if (roomStatus.exam2Open) openList.push('Đề 3 (Test nhanh 5 câu - 5đ)');
+
+      if (openList.length === 0) {
         banner.className = 'room-status-bar both-closed';
         indicator.style.background = '#f59e0b';
-        text.innerHTML = '<strong>Phòng thi đang đóng:</strong> Cả 2 bộ đề thi hiện đang ở trạng thái <span style="color:#b91c1c; font-weight:800;">Chưa được vào thi</span>. Vui lòng đợi giáo viên mở đề thi!';
-      } else if (roomStatus.exam1Open && roomStatus.exam2Open) {
+        text.innerHTML = '<strong>Phòng thi đang đóng:</strong> Cả 3 bộ đề thi hiện đang ở trạng thái <span style="color:#b91c1c; font-weight:800;">Chưa được vào thi</span>. Vui lòng đợi giáo viên mở đề thi!';
+      } else if (openList.length === 3) {
         banner.className = 'room-status-bar both-open';
         indicator.style.background = '#10b981';
-        text.innerHTML = '<strong>Cả 2 bộ đề đang mở:</strong> Giáo viên đã mở quyền vào thi cho cả 2 đề. Học sinh chọn 1 trong 2 bộ đề bên dưới để bắt đầu.';
-      } else if (roomStatus.exam1Open) {
-        banner.className = 'room-status-bar partial';
-        indicator.style.background = '#0284c7';
-        text.innerHTML = '<strong>Đang mở Bộ Đề Số 1:</strong> Giáo viên đã mở <span style="color:#0369a1; font-weight:800;">Đề 1 (9 câu - 10đ)</span>. Bộ đề số 2 (Test nhanh 5 câu) hiện đang đóng.';
+        text.innerHTML = '<strong>Cả 3 bộ đề đang mở:</strong> Giáo viên đã mở quyền vào thi cho cả 3 đề. Học sinh chọn 1 trong 3 bộ đề bên dưới để bắt đầu.';
       } else {
         banner.className = 'room-status-bar partial';
-        indicator.style.background = '#059669';
-        text.innerHTML = '<strong>Đang mở Bộ Đề Số 2:</strong> Giáo viên đã mở <span style="color:#059669; font-weight:800;">Đề 2 (Test nhanh 5 câu - 5đ)</span>. Bộ đề số 1 (9 câu) hiện đang đóng.';
+        indicator.style.background = '#0284c7';
+        text.innerHTML = `<strong>Đang mở ${openList.length}/3 bộ đề:</strong> <span style="color:#0369a1; font-weight:800;">${openList.join(', ')}</span>.`;
       }
 
-      // 2. Exam 1 Card Button & Alert
+      // 2. Exam B3 (Bộ đề số 1) Card Button & Alert
+      const btnExamB3 = document.getElementById('btn-start-exam-b3');
+      const alertExamB3 = document.getElementById('exam-b3-closed-alert');
+      const badgeExamB3 = document.getElementById('exam-b3-badge-status');
+
+      if (btnExamB3 && alertExamB3 && badgeExamB3) {
+        if (roomStatus.examB3Open) {
+          btnExamB3.className = 'btn btn-indigo';
+          btnExamB3.disabled = false;
+          btnExamB3.textContent = '🎯 Vào Thi Đề 1 (Test Nhanh Bài 3)';
+          alertExamB3.classList.add('hidden');
+          badgeExamB3.textContent = 'Đang Mở';
+          badgeExamB3.style.background = '#dcfce7';
+          badgeExamB3.style.color = '#15803d';
+          badgeExamB3.style.borderColor = '#86efac';
+        } else {
+          btnExamB3.className = 'btn btn-disabled';
+          btnExamB3.disabled = true;
+          btnExamB3.textContent = '🔒 Chưa được vào thi';
+          alertExamB3.classList.remove('hidden');
+          badgeExamB3.textContent = 'Đang Khóa';
+          badgeExamB3.style.background = '#fee2e2';
+          badgeExamB3.style.color = '#b91c1c';
+          badgeExamB3.style.borderColor = '#fca5a5';
+        }
+      }
+
+      // 3. Exam 1 (Bộ đề số 2 - KTTX 9 câu) Card Button & Alert
       const btnExam1 = document.getElementById('btn-start-exam-1');
       const alertExam1 = document.getElementById('exam1-closed-alert');
       const badgeExam1 = document.getElementById('exam1-badge-status');
@@ -1674,7 +2401,7 @@
       if (roomStatus.exam1Open) {
         btnExam1.className = 'btn btn-primary';
         btnExam1.disabled = false;
-        btnExam1.textContent = '🚀 Vào Thi Đề 1 (9 Câu Ngẫu Nhiên)';
+        btnExam1.textContent = '🚀 Vào Thi Đề 2 (9 Câu Ngẫu Nhiên)';
         alertExam1.classList.add('hidden');
         badgeExam1.textContent = 'Đang Mở';
         badgeExam1.style.background = '#dcfce7';
@@ -1691,7 +2418,7 @@
         badgeExam1.style.borderColor = '#fca5a5';
       }
 
-      // 3. Exam 2 Card Button & Alert
+      // 4. Exam 2 (Bộ đề số 3 - Test nhanh 5 câu) Card Button & Alert
       const btnExam2 = document.getElementById('btn-start-exam-2');
       const alertExam2 = document.getElementById('exam2-closed-alert');
       const badgeExam2 = document.getElementById('exam2-badge-status');
@@ -1699,7 +2426,7 @@
       if (roomStatus.exam2Open) {
         btnExam2.className = 'btn btn-emerald';
         btnExam2.disabled = false;
-        btnExam2.textContent = '⚡ Vào Thi Đề 2 (Test Nhanh 5 Câu)';
+        btnExam2.textContent = '⚡ Vào Thi Đề 3 (Test Nhanh 5 Câu)';
         alertExam2.classList.add('hidden');
         badgeExam2.textContent = 'Đang Mở';
         badgeExam2.style.background = '#dcfce7';
@@ -1716,7 +2443,7 @@
         badgeExam2.style.borderColor = '#fca5a5';
       }
 
-      // 4. Update Teacher Modal Toggles
+      // 5. Update Teacher Modal Toggles
       updateTeacherPanelUI();
     }
 
@@ -1728,12 +2455,12 @@
           label1.innerHTML = '● Đang Mở Cho Học Sinh Thi';
           label1.style.color = '#15803d';
           btn1.className = 'btn btn-danger';
-          btn1.textContent = 'Tắt Đề 1 (Khóa)';
+          btn1.textContent = 'Tắt Đề 2 (Khóa)';
         } else {
           label1.innerHTML = '○ Đang Tắt (Học sinh thấy Chưa được vào thi)';
           label1.style.color = '#b91c1c';
           btn1.className = 'btn btn-primary';
-          btn1.textContent = 'Mở Đề 1 (Cho Thi)';
+          btn1.textContent = 'Mở Đề 2 (Cho Thi)';
         }
       }
 
@@ -1744,12 +2471,12 @@
           label2.innerHTML = '● Đang Mở Cho Học Sinh Thi';
           label2.style.color = '#15803d';
           btn2.className = 'btn btn-danger';
-          btn2.textContent = 'Tắt Đề 2 (Khóa)';
+          btn2.textContent = 'Tắt Đề 3 (Khóa)';
         } else {
           label2.innerHTML = '○ Đang Tắt (Học sinh thấy Chưa được vào thi)';
           label2.style.color = '#b91c1c';
           btn2.className = 'btn btn-emerald';
-          btn2.textContent = 'Mở Đề 2 (Cho Thi)';
+          btn2.textContent = 'Mở Đề 3 (Cho Thi)';
         }
       }
     }
@@ -1757,7 +2484,7 @@
     // =========================================================================
     // 5. GLOBAL APP STATE & REFS
     // =========================================================================
-    let CURRENT_EXAM = buildExam1();
+    let CURRENT_EXAM = buildBai3Exam();
     let QUESTIONS = CURRENT_EXAM.questions;
     let currentIdx = 0;
     let userAnswers = {};
@@ -1768,6 +2495,14 @@
     let student = { name: '', code: '', class: '10C05' };
     let lastViolation = 0;
     let isConfirmingSubmit = false;
+    let currentExamLoginTime = '';
+
+    function getTargetSheetName(examType) {
+      if (examType === 'bai3_10') return 'BỘ 1';
+      if (examType === 'exam1') return 'BỘ 2';
+      if (examType === 'quick5') return 'BỘ 3';
+      return 'BỘ 1';
+    }
 
     // Elements
     const viewLogin = document.getElementById('view-login');
@@ -1784,82 +2519,28 @@
     const STUDENT_STORAGE_KEY = 'edusecure_student_login';
 
     // =========================================================================
-    // 6. 4-CLASS ROSTER
+    // 6. 4-CLASS ROSTER (ẨN TÊN THẬT: Lớp + mã số, LOẠI TRỪ HS CHUYỂN TRƯỜNG)
     // =========================================================================
-    const ROSTER = {
-      '10C05': [
-        {code:'1',name:'Lê Hồng Hải Anh'},{code:'2',name:'Nguyễn Ngọc Mỹ Anh'},{code:'3',name:'Nguyễn Bùi Thiên Ân'},
-        {code:'4',name:'Lê Gia Bảo'},{code:'5',name:'Nguyễn Gia Bảo'},{code:'6',name:'Hoàng Minh Cảnh'},
-        {code:'7',name:'Võ Ngọc Minh Châu'},{code:'8',name:'Nguyễn Ngọc Thùy Dương'},{code:'9',name:'Trần Tiến Đạt'},
-        {code:'10',name:'Bùi Hoàng Hải'},{code:'11',name:'Vòng Quân Hải'},{code:'12',name:'Phạm Lê Nhã Hân'},
-        {code:'13',name:'Đặng Kim Hiền'},{code:'14',name:'Lê Thị Cẩm Hiền'},{code:'15',name:'Đặng Nhựt Huy'},
-        {code:'16',name:'Trần Nguyễn Mai Ka'},{code:'17',name:'Lê Uyên Khanh'},{code:'18',name:'Trần Ngọc Ngân Khánh'},
-        {code:'19',name:'Nguyễn Đăng Khoa'},{code:'20',name:'Trần Quốc Kiệt'},{code:'21',name:'Dương Ngọc Linh'},
-        {code:'22',name:'Nguyễn Đỗ Phương Linh'},{code:'23',name:'Nguyễn Hoàng Khánh Linh'},{code:'24',name:'Võ Ngọc Yến Linh'},
-        {code:'25',name:'Lê Thành Nam'},{code:'26',name:'Lê Kim Ngân'},{code:'27',name:'Lê Trọng Nghĩa'},
-        {code:'28',name:'Mai Thị Kim Ngọc'},{code:'29',name:'Huỳnh Nguyễn Minh Nguyên'},{code:'30',name:'Nguyễn An Nhi'},
-        {code:'31',name:'Nguyễn Lê Yến Nhi'},{code:'32',name:'Lê Hoàng Phúc'},{code:'33',name:'Lôi Bảo Phúc'},
-        {code:'34',name:'Nguyễn Phương Quỳnh'},{code:'35',name:'Nguyễn Minh Sang'},{code:'36',name:'Giang Minh Thiện'},
-        {code:'37',name:'Huỳnh Lê Phúc Thịnh'},{code:'38',name:'Trần Anh Thư'},{code:'39',name:'Trần Thùy Tiên'},
-        {code:'40',name:'Trịnh Nguyễn Bảo Tiên'},{code:'41',name:'Nguyễn Thị Huyền Trang'},{code:'42',name:'Nguyễn Ngọc Trâm'},
-        {code:'43',name:'Trần Thị Bảo Trân'},{code:'44',name:'Mai Thị Phương Trinh'},{code:'45',name:'Nguyễn Hoàng Nhật Vi'},
-        {code:'46',name:'Trần Nguyễn Khánh Vy'}
-      ],
-      '10C06': [
-        {code:'1',name:'Đỗ Đăng An'},{code:'2',name:'Nguyễn Thuận An'},{code:'3',name:'Hoàng Lê Tú Anh'},
-        {code:'4',name:'Phạm Vũ Thùy Anh'},{code:'5',name:'Trần Hải Anh'},{code:'6',name:'Trần Lê Nam Anh'},
-        {code:'7',name:'Vũ Đình Hải Anh'},{code:'8',name:'Nguyễn Đức Bảo'},{code:'9',name:'Lê Nguyễn Băng Châu'},
-        {code:'10',name:'Phan Nguyễn Bảo Chi'},{code:'11',name:'Lê Thụy Ánh Dương'},{code:'12',name:'Trần Anh Hào'},
-        {code:'13',name:'Nguyễn Ngọc Bảo Hân'},{code:'14',name:'Nguyễn Văn Hoàng'},{code:'15',name:'Mai Trần Minh Huy'},
-        {code:'16',name:'Hoàng Quốc An Khang'},{code:'17',name:'Nguyễn Tuấn Khang'},{code:'18',name:'Phạm Hoàng Khang'},
-        {code:'19',name:'Lê Anh Khôi'},{code:'20',name:'Đường Hà Khuê'},{code:'21',name:'Lê Hoàng Thiên Kim'},
-        {code:'22',name:'Nguyễn Ngọc Thảo Ly'},{code:'23',name:'Nguyễn Hoàn Kim Ngân'},{code:'24',name:'Phạm Thị Kim Ngân'},
-        {code:'25',name:'Phạm Thị Ngọc Ngân'},{code:'26',name:'Phạm Nguyễn Bảo Ngọc'},{code:'27',name:'Phạm Trần Bảo Ngọc'},
-        {code:'28',name:'Lê Văn Nhất'},{code:'29',name:'Cao Khả Nhi'},{code:'30',name:'Trương Ngọc Tường Như'},
-        {code:'31',name:'Lê Tiến Phát'},{code:'32',name:'Nguyễn Tấn Phát'},{code:'33',name:'Lý Gia Phú'},
-        {code:'34',name:'Đỗ Xuân Phúc'},{code:'35',name:'Nguyễn Khánh Phương'},{code:'36',name:'Ngô Trần Lệ Quyên'},
-        {code:'37',name:'Nguyễn Tấn Tài'},{code:'38',name:'Lê Nguyễn Thanh Tâm'},{code:'39',name:'Lê Nguyễn Minh Thiện'},
-        {code:'40',name:'Phạm Phương Thùy'},{code:'41',name:'Nguyễn Anh Thư'},{code:'42',name:'Đào Bảo Trân'},
-        {code:'43',name:'Nguyễn Ngọc Bảo Trân'},{code:'44',name:'Võ Huỳnh Bảo Trân'},{code:'45',name:'Trần Tấn Minh Trí'},
-        {code:'46',name:'Lê Thanh Tú'},{code:'47',name:'Văn Gia Tuấn'},{code:'48',name:'Nguyễn Hoàng Lê Vy'}
-      ],
-      '10C07': [
-        {code:'1',name:'Đinh Hoàng Thảo Anh'},{code:'2',name:'Mai Trần Huyền Anh'},{code:'3',name:'Nguyễn Quỳnh Anh'},
-        {code:'4',name:'Nguyễn Trần Phương Anh'},{code:'5',name:'Nguyễn Trần Tuấn Anh'},{code:'6',name:'Trần Ngọc Mai Anh'},
-        {code:'7',name:'Lê Ngọc Minh Châu'},{code:'8',name:'Bùi Thị Hồng Diễm'},{code:'9',name:'Trần Quốc Đạt'},
-        {code:'10',name:'Vương Gia Hào'},{code:'11',name:'Lê Nguyễn Bảo Hân'},{code:'12',name:'Nguyễn Hoàng Gia Hân'},
-        {code:'13',name:'Phạm Hà Ngọc Hân'},{code:'14',name:'Trần Nguyễn Gia Hân'},{code:'15',name:'Nguyễn Khắc Huy'},
-        {code:'16',name:'Huỳnh Lê Phúc Khang'},{code:'17',name:'Nguyễn Bảo Khang'},{code:'18',name:'Nguyễn Anh Khoa'},
-        {code:'19',name:'Vũ Đăng Khoa'},{code:'20',name:'Lê Nguyễn Ngọc Lam'},{code:'21',name:'Nguyễn Thùy Linh'},
-        {code:'22',name:'Ôn Ngọc Yến Linh'},{code:'23',name:'Chu Bảo Long'},{code:'24',name:'Nguyễn Chí Long'},
-        {code:'25',name:'Trần Xuân Mai'},{code:'26',name:'Ngô Nhật Mẫn'},{code:'27',name:'Vương Hoàng My'},
-        {code:'28',name:'Trần Kim Ngân'},{code:'29',name:'Nguyễn Bảo Ngọc'},{code:'30',name:'Đinh Vũ Thảo Nguyên'},
-        {code:'31',name:'Nguyễn Bùi Thảo Nguyên'},{code:'32',name:'Phạm Cao Nguyên'},{code:'33',name:'Trần Khôi Nguyên'},
-        {code:'34',name:'Bùi Võ Yến Nhi'},{code:'35',name:'Nguyễn Thái Tuệ Nhi'},{code:'36',name:'Trần Lê Yến Nhi'},
-        {code:'37',name:'Đặng Tố Hoàng Phúc'},{code:'38',name:'Võ Trần An Phúc'},{code:'39',name:'Hoàng Minh Anh Phương'},
-        {code:'40',name:'Trần Đức Thắng'},{code:'41',name:'Nguyễn Thụy Mai Thy'},{code:'42',name:'Trần Phạm Khánh Thy'},
-        {code:'43',name:'Huỳnh Ngọc Bảo Trâm'},{code:'44',name:'Nguyễn Thanh Tuấn'},{code:'45',name:'Ngô Nguyễn Tường Vy'},
-        {code:'46',name:'Nguyễn Hoàng Thảo Vy'},{code:'47',name:'Đỗ Như Ý'},{code:'48',name:'Nguyễn Như Ý'}
-      ],
-      '10C08': [
-        {code:'1',name:'Đinh Vũ Bảo Anh'},{code:'2',name:'Lềnh Trâm Anh'},{code:'3',name:'Mai Nhật Tường Anh'},
-        {code:'4',name:'Nguyễn Ngọc Trâm Anh'},{code:'5',name:'Trần Thị Tú Anh'},{code:'6',name:'Lê Hoàng Gia Bảo'},
-        {code:'7',name:'Trần An Bình'},{code:'8',name:'Mai Tiến Đạt'},{code:'9',name:'Đoàn Tâm Đoan'},
-        {code:'10',name:'Đoàn Minh Đức'},{code:'11',name:'Lê Ngân Giang'},{code:'12',name:'Tôn Nữ Bảo Hân'},
-        {code:'13',name:'Đồng Văn Hậu'},{code:'14',name:'Nguyễn Kim Hoàng'},{code:'15',name:'Nguyễn Trường Huy'},
-        {code:'16',name:'Liu Ní Khang'},{code:'17',name:'Nguyễn Minh Thiên Kim'},{code:'18',name:'Đặng Lê Hoàng Lâm'},
-        {code:'19',name:'Cổ Hồ Phương Linh'},{code:'20',name:'Quy Khánh Linh'},{code:'21',name:'Đỗ Phú Lộc'},
-        {code:'22',name:'Nguyễn Huỳnh Xuân Mai'},{code:'23',name:'Đỗ Quang Minh'},{code:'24',name:'Nguyễn Thanh Ánh Minh'},
-        {code:'25',name:'Nguyễn Thị Bình Minh'},{code:'26',name:'Ngô Hàm Nghi'},{code:'27',name:'Nguyễn Thị Minh Ngọc'},
-        {code:'28',name:'Lưu Ngọc Nhi'},{code:'29',name:'Chu Anh Quốc'},{code:'30',name:'Đỗ Tú Quyên'},
-        {code:'31',name:'Nguyễn Lê Bảo Quyên'},{code:'32',name:'Đoàn Lê Minh Sang'},{code:'33',name:'Huỳnh Ngô Trường Sơn'},
-        {code:'34',name:'Nguyễn Anh Thư'},{code:'35',name:'Lê An Thy'},{code:'36',name:'Nguyễn Phạm Thùy Tiên'},
-        {code:'37',name:'Bùi Thị Hương Trà'},{code:'38',name:'Lê Ngọc Hương Trà'},{code:'39',name:'Nguyễn Thiên Trang'},
-        {code:'40',name:'Trần Nguyễn Thuỳ Trang'},{code:'41',name:'Ngô Thanh Tùng'},{code:'42',name:'Huỳnh Thị Ngọc Tuyết'},
-        {code:'43',name:'Nguyễn Thị Ngọc Tỷ'},{code:'44',name:'Trương Thanh Ngọc Thuỳ Vân'},{code:'45',name:'Nguyễn Vũ Phúc Vinh'},
-        {code:'46',name:'Đỗ Hoàng Lê Vy'},{code:'47',name:'Thái Hải Yến'}
-      ]
+    const CLASS_CONFIG = {
+      '10C05': { total: 46, transferred: [21] },
+      '10C06': { total: 48, transferred: [40] },
+      '10C07': { total: 48, transferred: [18, 38] },
+      '10C08': { total: 47, transferred: [31, 32] }
     };
+
+    function formatStudentName(cls, code) {
+      return `Lớp ${cls} -${String(code).padStart(2, '0')}`;
+    }
+
+    const ROSTER = {};
+    Object.keys(CLASS_CONFIG).forEach(cls => {
+      const { total, transferred } = CLASS_CONFIG[cls];
+      ROSTER[cls] = [];
+      for (let i = 1; i <= total; i++) {
+        if (transferred.includes(i)) continue;
+        ROSTER[cls].push({ code: String(i), name: formatStudentName(cls, i) });
+      }
+    });
 
     function updateStudentSelect() {
       const cls = document.getElementById('select-class').value;
@@ -1869,7 +2550,7 @@
       list.forEach(item => {
         const opt = document.createElement('option');
         opt.value = item.code;
-        opt.textContent = `STT ${item.code} — ${item.name}`;
+        opt.textContent = item.name;
         codeSelect.appendChild(opt);
       });
       syncFromNumberInput();
@@ -1878,6 +2559,7 @@
     function syncFromNumberInput() {
       const cls = document.getElementById('select-class').value;
       const list = ROSTER[cls] || [];
+      const cfg = CLASS_CONFIG[cls] || { total: 0, transferred: [] };
       const numInput = document.getElementById('input-code-num');
       const rawVal = numInput ? numInput.value.trim() : '';
       const statusSpan = document.getElementById('name-status');
@@ -1888,19 +2570,28 @@
         return;
       }
       const numVal = parseInt(rawVal, 10);
+      if (cfg.transferred.includes(numVal)) {
+        document.getElementById('input-name').value = '';
+        document.getElementById('select-code').value = '';
+        if (statusSpan) {
+          statusSpan.textContent = `Mã số ${numVal} (Lớp ${cls}) đã chuyển trường.`;
+          statusSpan.style.color = '#dc2626';
+        }
+        return;
+      }
       const match = list.find(s => parseInt(s.code, 10) === numVal);
       if (match) {
         document.getElementById('input-name').value = match.name;
         document.getElementById('select-code').value = match.code;
         if (statusSpan) {
-          statusSpan.textContent = `✓ Khớp danh sách: ${match.name} (STT ${match.code} - Lớp ${cls})`;
+          statusSpan.textContent = `✓ Khớp danh sách: ${match.name}`;
           statusSpan.style.color = '#16a34a';
         }
       } else {
         document.getElementById('input-name').value = '';
         document.getElementById('select-code').value = '';
         if (statusSpan) {
-          statusSpan.textContent = `Lớp ${cls} có STT từ 1 đến ${list.length}. Chưa tìm thấy số ${rawVal}`;
+          statusSpan.textContent = `Lớp ${cls} có STT từ 1 đến ${cfg.total}. Chưa tìm thấy số ${rawVal}`;
           statusSpan.style.color = '#dc2626';
         }
       }
@@ -1918,7 +2609,7 @@
         document.getElementById('input-name').value = match.name;
         const statusSpan = document.getElementById('name-status');
         if (statusSpan) {
-          statusSpan.textContent = `✓ Khớp danh sách: ${match.name} (STT ${match.code} - Lớp ${cls})`;
+          statusSpan.textContent = `✓ Khớp danh sách: ${match.name}`;
           statusSpan.style.color = '#16a34a';
         }
       }
@@ -1985,24 +2676,6 @@
           localStorage.setItem(STUDENT_STORAGE_KEY, JSON.stringify(currentStudent));
         } catch (e) {}
       }
-
-      // Auto notify Google Sheets LOGIN event
-      try {
-        fetch('https://script.google.com/macros/s/AKfycbwqvh3UB8Th7DOuEpFXzlN7VY8XAYtkqm0zMqENGTqktCVqtqgT-CEanj1_nWf1pSaocA/exec', {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'LOGIN',
-            sheetId: '1DTIBxYMavsb2tF56hJLPeT4n3n7YTBKB6ckpjDzSrOs',
-            fullName: name,
-            studentCode: code,
-            className: cls,
-            testType: 'Đăng nhập vào sảnh thi',
-            loginTime: new Date().toLocaleString('vi-VN')
-          })
-        }).catch(() => {});
-      } catch (e) {}
 
       showLobbyView(currentStudent);
     }
@@ -2108,15 +2781,19 @@
 
 
     // =========================================================================
-    // 8. START EXAMS LOGIC (ĐỀ 1 & ĐỀ 2)
+    // 8. START EXAMS LOGIC (ĐỀ 1, ĐỀ 2 & ĐỀ 3)
     // =========================================================================
     function startExamFlow(examType) {
+      if (examType === 'bai3_10' && !roomStatus.examB3Open) {
+        alert('Giáo viên hiện đang tạm khóa Đề số 1 (Test nhanh Bài 3). Vui lòng chờ giáo viên mở phòng thi!');
+        return;
+      }
       if (examType === 'exam1' && !roomStatus.exam1Open) {
-        alert('Giáo viên hiện đang tạm khóa Đề số 1. Vui lòng chờ giáo viên mở phòng thi!');
+        alert('Giáo viên hiện đang tạm khóa Đề số 2 (KTTX Bài 3 & 4). Vui lòng chờ giáo viên mở phòng thi!');
         return;
       }
       if (examType === 'quick5' && !roomStatus.exam2Open) {
-        alert('Giáo viên hiện đang tạm khóa Đề số 2 (Test nhanh). Vui lòng chờ giáo viên mở phòng thi!');
+        alert('Giáo viên hiện đang tạm khóa Đề số 3 (Test nhanh 5 câu). Vui lòng chờ giáo viên mở phòng thi!');
         return;
       }
 
@@ -2127,29 +2804,45 @@
       }
 
       // Generate the selected exam
-      CURRENT_EXAM = (examType === 'quick5') ? buildExam2() : buildExam1();
+      if (examType === 'bai3_10') {
+        CURRENT_EXAM = buildBai3Exam();
+      } else if (examType === 'quick5') {
+        CURRENT_EXAM = buildExam2();
+      } else {
+        CURRENT_EXAM = buildExam1();
+      }
       QUESTIONS = CURRENT_EXAM.questions;
 
       document.getElementById('badge-name').textContent = `${student.name} (${student.class} - #${student.code})`;
       document.getElementById('student-badge').classList.remove('hidden');
 
       // Update exam badge
-      document.getElementById('exam-badge-type').textContent = (examType === 'quick5') ? 'TEST NHANH 5 CÂU (5 PHÚT)' : 'KTTX BÀI 3 & 4 (9 CÂU - 10 PHÚT)';
+      document.getElementById('exam-badge-type').textContent =
+        examType === 'bai3_10'
+          ? 'TEST NHANH BÀI 3 (10 CÂU - 10 PHÚT)'
+          : examType === 'quick5'
+          ? 'TEST NHANH 5 CÂU (5 PHÚT)'
+          : 'KTTX BÀI 3 & 4 (9 CÂU - 10 PHÚT)';
 
-      // Auto notify Google Sheets START EXAM event
+      // Record exam login timestamp & target sheet (BỘ 1, BỘ 2, BỘ 3...)
+      currentExamLoginTime = new Date().toLocaleString('vi-VN');
+      const targetSheet = getTargetSheetName(examType);
+
+      // Auto notify Google Sheets EXAM_START event into corresponding sheet BỘ 1 / BỘ 2 / BỘ 3
       try {
-        fetch('https://script.google.com/macros/s/AKfycbwqvh3UB8Th7DOuEpFXzlN7VY8XAYtkqm0zMqENGTqktCVqtqgT-CEanj1_nWf1pSaocA/exec', {
+        fetch('https://script.google.com/macros/s/AKfycby-TIPIW_We8tf4RXD4ZEgKpUjUH_q0PE0FonO_UrKVGKlaWhfDdDn4RospO4Y_LE-klw/exec', {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'LOGIN',
+            action: 'EXAM_START',
             sheetId: '1DTIBxYMavsb2tF56hJLPeT4n3n7YTBKB6ckpjDzSrOs',
+            targetSheet: targetSheet,
             fullName: student.name,
             studentCode: student.code,
             className: student.class,
             testType: CURRENT_EXAM.subject,
-            loginTime: new Date().toLocaleString('vi-VN')
+            loginTime: currentExamLoginTime
           })
         }).catch(() => {});
       } catch (e) {}
@@ -2184,6 +2877,8 @@
       startTimer();
     }
 
+    const btnStartExamB3 = document.getElementById('btn-start-exam-b3');
+    if (btnStartExamB3) btnStartExamB3.onclick = () => startExamFlow('bai3_10');
     document.getElementById('btn-start-exam-1').onclick = () => startExamFlow('exam1');
 
     function promptExam2Password() {
@@ -2356,6 +3051,7 @@
     // Simulation buttons
     const btnToggleSim = document.getElementById('btn-toggle-sim');
     const simDockBody = document.getElementById('sim-dock-body');
+    const simDockHeader = document.getElementById('sim-dock-header');
     if (btnToggleSim && simDockBody) {
       btnToggleSim.onclick = (e) => {
         e.stopPropagation();
@@ -2363,10 +3059,12 @@
         if (isCollapsed) {
           simDockBody.style.display = 'flex';
           simDock.classList.remove('sim-dock-minimized');
+          if (simDockHeader) simDockHeader.style.marginBottom = '6px';
           btnToggleSim.textContent = '−';
         } else {
           simDockBody.style.display = 'none';
           simDock.classList.add('sim-dock-minimized');
+          if (simDockHeader) simDockHeader.style.marginBottom = '0';
           btnToggleSim.textContent = '+';
         }
       };
@@ -2465,8 +3163,9 @@
       document.getElementById('m-btn-prev').disabled = (currentIdx === 0);
 
       // Nút nộp bài CHỈ HIỂN THỊ Ở CÂU CUỐI CÙNG TRONG NHÓM:
-      // - Với bộ đề 9 câu (Đề 1): hiển thị ở Câu 9 (currentIdx === 8)
-      // - Với bộ đề 5 câu (Đề 2): hiển thị ở Câu 5 (currentIdx === 4)
+      // - Với bộ đề 10 câu (Đề 1 - Test Nhanh Bài 3): hiển thị ở Câu 10 (currentIdx === 9)
+      // - Với bộ đề 9 câu (Đề 2 - KTTX): hiển thị ở Câu 9 (currentIdx === 8)
+      // - Với bộ đề 5 câu (Đề 3 - Test Nhanh 5 câu): hiển thị ở Câu 5 (currentIdx === 4)
       const isLastQuestion = (currentIdx === QUESTIONS.length - 1);
       const btnSubmit = document.getElementById('btn-submit-desktop');
       const mBtnSubmit = document.getElementById('m-btn-submit');
@@ -2655,7 +3354,12 @@
       simDock.classList.add('hidden');
       viewResult.classList.remove('hidden');
 
-      const examNameLabel = CURRENT_EXAM.type === 'quick5' ? 'Đề 2 (Test Nhanh 5 Câu)' : 'Đề 1 (KTTX 9 Câu)';
+      const examNameLabel =
+        CURRENT_EXAM.type === 'bai3_10'
+          ? 'Đề 1 (Test Nhanh Bài 3 - 10 Câu)'
+          : CURRENT_EXAM.type === 'quick5'
+          ? 'Đề 3 (Test Nhanh 5 Câu)'
+          : 'Đề 2 (KTTX 9 Câu)';
       document.getElementById('result-name').textContent = student.name;
       document.getElementById('result-meta').textContent = `SBD: ${student.code} • Lớp: ${student.class} • ${examNameLabel}`;
       document.getElementById('result-score-box').textContent = `${finalScore.toFixed(1)}/${maxScore.toFixed(0)}`;
@@ -2766,7 +3470,8 @@
       // Prepare Copy Row for Google Sheets (14 columns)
       const nowStr = new Date().toLocaleString('vi-VN');
       const timeSpentFormatted = remaining <= 0 ? 'Hết giờ' : `${CURRENT_EXAM.durationSec - remaining} giây`;
-      const examCode = (CURRENT_EXAM.type === 'quick5' ? 'TN-' : 'CN-') + Math.floor(100 + Math.random() * 899);
+      const examCode = (CURRENT_EXAM.type === 'bai3_10' ? 'B3-' : CURRENT_EXAM.type === 'quick5' ? 'TN-' : 'CN-') + Math.floor(100 + Math.random() * 899);
+      const isMcOnly = CURRENT_EXAM.type === 'quick5' || CURRENT_EXAM.type === 'bai3_10';
 
       const sheetRow = [
         nowStr,
@@ -2782,7 +3487,7 @@
         correctNB,
         correctTH,
         correctVD,
-        CURRENT_EXAM.type === 'quick5' ? 'Không có phần Đ/S' : tfSummary
+        isMcOnly ? 'Không có phần Đ/S' : tfSummary
       ].join('\t');
 
       const copyBtn = document.getElementById('btn-copy-sheet-row');
@@ -2796,18 +3501,30 @@
         };
       }
 
+      const targetSheet = getTargetSheetName(CURRENT_EXAM.type);
+      const sheetTitleEl = document.getElementById('result-sheet-title');
+      const sheetDescEl = document.getElementById('result-sheet-desc');
+      if (sheetTitleEl) {
+        sheetTitleEl.textContent = `📊 Bảng Điểm Sheet ${targetSheet} & KET QUA KIEM TRA TX`;
+      }
+      if (sheetDescEl) {
+        sheetDescEl.innerHTML = `Kết quả bài thi tự động gửi về sheet <strong>${targetSheet}</strong> (cập nhật từ cột C theo STT & Lớp) và <strong>KET QUA KIEM TRA TX</strong>.`;
+      }
+
       // Auto Push to Google Sheets via Webhook
       try {
-        fetch('https://script.google.com/macros/s/AKfycbwqvh3UB8Th7DOuEpFXzlN7VY8XAYtkqm0zMqENGTqktCVqtqgT-CEanj1_nWf1pSaocA/exec', {
+        fetch('https://script.google.com/macros/s/AKfycby-TIPIW_We8tf4RXD4ZEgKpUjUH_q0PE0FonO_UrKVGKlaWhfDdDn4RospO4Y_LE-klw/exec', {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'SUBMISSION',
             sheetId: '1DTIBxYMavsb2tF56hJLPeT4n3n7YTBKB6ckpjDzSrOs',
+            targetSheet: targetSheet,
             fullName: student.name,
             studentCode: student.code,
             className: student.class,
+            loginTime: currentExamLoginTime || nowStr,
             finishTime: nowStr,
             testName: CURRENT_EXAM.subject,
             examCode: examCode,
@@ -2818,7 +3535,7 @@
             correctNhanBiet: correctNB,
             correctThongHieu: correctTH,
             correctVanDung: correctVD,
-            tfResultText: CURRENT_EXAM.type === 'quick5' ? 'Không có' : tfSummary
+            tfResultText: isMcOnly ? 'Không có' : tfSummary
           })
         }).catch(() => {});
       } catch (e) {}
@@ -2826,7 +3543,9 @@
 
     // Retake Exam Button
     document.getElementById('btn-retake').onclick = () => {
-      if (CURRENT_EXAM.type === 'quick5') {
+      if (CURRENT_EXAM.type === 'bai3_10') {
+        startExamFlow('bai3_10');
+      } else if (CURRENT_EXAM.type === 'quick5') {
         promptExam2Password();
       } else {
         startExamFlow('exam1');
@@ -2861,43 +3580,126 @@
  * MÃ GOOGLE APPS SCRIPT KẾT NỐI VỚI GOOGLE SHEETS
  * Tác giả: GV Mai Hằng
  * =========================================================================
+ *
+ * CẤU TRÚC SHEET:
+ * - Các sheet "BỘ 1", "BỘ 2", "BỘ 3"...: dò đúng STT & Lớp, ghi từ cột C trở đi:
+ *   C: Họ và tên | D: Thời gian đăng nhập | E: Hoàn thành bài thi lần 1 | F: Điểm thi lần 1
+ * - Sheet "KET QUA KIEM TRA TX": giữ nguyên 14 cột chuẩn như cũ.
  */
 
+function normalizeStt_(val) {
+  var s = String(val === null || val === undefined ? "" : val).trim();
+  var digits = s.replace(/\\D/g, "");
+  return digits ? String(parseInt(digits, 10)) : s.toLowerCase();
+}
+
+function normalizeClass_(val) {
+  var s = String(val === null || val === undefined ? "" : val).trim().toUpperCase();
+  return s.replace(/^LỚP\\s*/i, "").replace(/\\s+/g, "");
+}
+
+function updateExamSetSheet_(ss, targetSheetName, data, isSubmission) {
+  var sheetName = String(targetSheetName || "BỘ 1").trim();
+  var sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetName);
+    sheet.appendRow([
+      "STT",
+      "Lớp",
+      "Họ và tên",
+      "Thời gian đăng nhập",
+      "Hoàn thành bài thi lần 1",
+      "Điểm thi lần 1"
+    ]);
+    sheet.getRange(1, 1, 1, 6).setFontWeight("bold").setBackground("#e0f2fe");
+  }
+
+  var targetStt = normalizeStt_(data.studentCode);
+  var targetClass = normalizeClass_(data.className);
+  var fullName = data.fullName || "";
+  var loginTime = data.loginTime || new Date().toLocaleString("vi-VN");
+  var finishTime = data.finishTime || new Date().toLocaleString("vi-VN");
+  var score = data.score !== undefined ? data.score : "";
+
+  var lastRow = sheet.getLastRow();
+  var matchedRow = -1;
+
+  if (lastRow >= 2 && targetStt && targetClass) {
+    var abValues = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
+    for (var i = 0; i < abValues.length; i++) {
+      var aStt = normalizeStt_(abValues[i][0]);
+      var bCls = normalizeClass_(abValues[i][1]);
+      var aCls = normalizeClass_(abValues[i][0]);
+      var bStt = normalizeStt_(abValues[i][1]);
+
+      if ((aStt === targetStt && bCls === targetClass) || (aCls === targetClass && bStt === targetStt)) {
+        matchedRow = i + 2;
+        break;
+      }
+    }
+  }
+
+  if (matchedRow !== -1) {
+    var existing = sheet.getRange(matchedRow, 3, 1, 4).getValues()[0];
+    // C: Họ và tên
+    if (fullName !== "") {
+      sheet.getRange(matchedRow, 3).setValue(fullName);
+    }
+    // D: Thời gian đăng nhập (giữ nguyên mốc đăng nhập đầu nếu đã có)
+    if (existing[1] === "" || existing[1] === null) {
+      sheet.getRange(matchedRow, 4).setValue(loginTime);
+    }
+    // E & F: Hoàn thành bài thi lần 1, Điểm thi lần 1 (chỉ ghi lần đầu nếu ô đang trống)
+    if (isSubmission) {
+      if (existing[2] === "" || existing[2] === null) {
+        sheet.getRange(matchedRow, 5).setValue(finishTime);
+      }
+      if (existing[3] === "" || existing[3] === null) {
+        sheet.getRange(matchedRow, 6).setValue(score);
+      }
+    }
+  } else {
+    // Nếu chưa có dòng khớp STT & Lớp trong sheet thì thêm dòng mới để không mất dữ liệu
+    sheet.appendRow([
+      data.studentCode || "",
+      data.className || "",
+      fullName,
+      loginTime,
+      isSubmission ? finishTime : "",
+      isSubmission ? score : ""
+    ]);
+  }
+}
+
 function doPost(e) {
+  var lock = LockService.getScriptLock();
   try {
+    lock.waitLock(10000);
     var rawData = e.postData.contents;
     var data = JSON.parse(rawData);
     var sheetId = data.sheetId || "1DTIBxYMavsb2tF56hJLPeT4n3n7YTBKB6ckpjDzSrOs";
     var ss = SpreadsheetApp.openById(sheetId);
 
-    // 1. GHI DANH SÁCH HỌC SINH ĐĂNG NHẬP
-    if (data.action === "LOGIN") {
-      var logSheet = ss.getSheetByName("DANH SACH HS");
-      if (!logSheet) {
-        logSheet = ss.insertSheet("DANH SACH HS");
-        logSheet.appendRow(["Thời Gian Đăng Nhập", "Mã / STT", "Họ Và Tên", "Lớp Học", "Loại Đề Thi"]);
-        logSheet.getRange(1, 1, 1, 5).setFontWeight("bold").setBackground("#e0f2fe");
-      }
-      logSheet.appendRow([
-        data.loginTime || new Date().toLocaleString("vi-VN"),
-        data.studentCode || "",
-        data.fullName || "",
-        data.className || "",
-        data.testType || ""
-      ]);
-      return ContentService.createTextOutput(JSON.stringify({ status: "success", action: "LOGIN" }))
+    // 1. KHI HỌC SINH BẮT ĐẦU THI -> CẬP NHẬT VÀO SHEET "BỘ 1", "BỘ 2", "BỘ 3"...
+    if (data.action === "EXAM_START") {
+      updateExamSetSheet_(ss, data.targetSheet, data, false);
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", action: "EXAM_START", sheet: data.targetSheet }))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
-    // 2. GHI KẾT QUẢ BÀI THI (14 CỘT CHUẨN)
+    // 2. KHI HỌC SINH NỘP BÀI -> GHI VÀO SHEET "BỘ 1"/"BỘ 2"/"BỘ 3"... VÀ GIỮ NGUYÊN "KET QUA KIEM TRA TX"
     if (data.action === "SUBMISSION") {
+      if (data.targetSheet) {
+        updateExamSetSheet_(ss, data.targetSheet, data, true);
+      }
+
       var resSheet = ss.getSheetByName("KET QUA KIEM TRA TX");
       if (!resSheet) {
         resSheet = ss.insertSheet("KET QUA KIEM TRA TX");
         resSheet.appendRow([
           "Thời Gian Nộp", "STT Thí Sinh", "Họ Và Tên Thí Sinh", "Lớp", "Tên Đề Thi", "Mã Đề",
           "Lần Thi", "Số Lần Vi Phạm", "Thời Gian Làm Bài", "Điểm Số", "Đúng Nhận Biết",
-          "Đúng Thông Hiểu", "Đúng Vận Dụng", "Kết QuẢ Đúng/Sai (4 ý)"
+          "Đúng Thông Hiểu", "Đúng Vận Dụng", "Kết Quả Đúng/Sai (4 ý)"
         ]);
         resSheet.getRange(1, 1, 1, 14).setFontWeight("bold").setBackground("#dcfce7");
       }
@@ -2917,7 +3719,7 @@ function doPost(e) {
         data.correctVanDung !== undefined ? data.correctVanDung : 0,
         data.tfResultText || ""
       ]);
-      return ContentService.createTextOutput(JSON.stringify({ status: "success", action: "SUBMISSION" }))
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", action: "SUBMISSION", sheet: data.targetSheet || "" }))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -2926,6 +3728,90 @@ function doPost(e) {
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
       .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    try {
+      lock.releaseLock();
+    } catch (e) {}
+  }
+}
+
+function normalizeSheetRowDate_(val) {
+  if (val instanceof Date) {
+    return Utilities.formatDate(val, "Asia/Ho_Chi_Minh", "dd/MM/yyyy HH:mm:ss");
+  }
+  return val === null || val === undefined ? "" : String(val);
+}
+
+// ĐỌC TOÀN BỘ ĐIỂM TỪ GOOGLE SHEETS TRẢ VỀ JSON CHO CỔNG GIÁO VIÊN
+function doGet(e) {
+  try {
+    var sheetId = (e && e.parameter && e.parameter.sheetId) || "1DTIBxYMavsb2tF56hJLPeT4n3n7YTBKB6ckpjDzSrOs";
+    var ss = SpreadsheetApp.openById(sheetId);
+
+    var txSheet = ss.getSheetByName("KET QUA KIEM TRA TX");
+    var txRows = [];
+    if (txSheet && txSheet.getLastRow() >= 2) {
+      var data = txSheet.getRange(2, 1, txSheet.getLastRow() - 1, 14).getValues();
+      for (var i = 0; i < data.length; i++) {
+        var r = data[i];
+        if (!r[1] && !r[2] && !r[3]) continue;
+        txRows.push({
+          source: "KET QUA KIEM TRA TX",
+          finishTime: normalizeSheetRowDate_(r[0]),
+          studentCode: String(r[1] || "").trim(),
+          fullName: String(r[2] || "").trim(),
+          className: String(r[3] || "").trim(),
+          testName: String(r[4] || "").trim(),
+          examCode: String(r[5] || "").trim(),
+          attemptLabel: String(r[6] || "").trim(),
+          violationsCount: Number(r[7]) || 0,
+          timeSpentFormatted: String(r[8] || "").trim(),
+          score: r[9] === "" || r[9] === null || r[9] === undefined ? null : Number(r[9]),
+          correctNhanBiet: Number(r[10]) || 0,
+          correctThongHieu: Number(r[11]) || 0,
+          correctVanDung: Number(r[12]) || 0,
+          tfResultText: String(r[13] || "").trim()
+        });
+      }
+    }
+
+    var boSheets = ["BỘ 1", "BỘ 2", "BỘ 3"];
+    var boData = {};
+    for (var s = 0; s < boSheets.length; s++) {
+      var name = boSheets[s];
+      var sh = ss.getSheetByName(name);
+      boData[name] = [];
+      if (sh && sh.getLastRow() >= 2) {
+        var vals = sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues();
+        for (var j = 0; j < vals.length; j++) {
+          var row = vals[j];
+          if (row[5] === "" || row[5] === null || row[5] === undefined) continue;
+          var sc = Number(row[5]);
+          if (isNaN(sc)) continue;
+          boData[name].push({
+            source: name,
+            studentCode: String(row[0] || "").trim(),
+            className: String(row[1] || "").trim(),
+            fullName: String(row[2] || "").trim(),
+            loginTime: normalizeSheetRowDate_(row[3]),
+            finishTime: normalizeSheetRowDate_(row[4]),
+            score: sc
+          });
+        }
+      }
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      updatedAt: new Date().toLocaleString("vi-VN"),
+      txRows: txRows,
+      boData: boData
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
   }
 }`;
 
@@ -2991,15 +3877,1051 @@ function doPost(e) {
       };
     }
 
+    // =========================================================================
+    // TEACHER PORTAL: SCORES VIEWER, FILTERS, GOOGLE SHEETS SYNC & STATISTICS
+    // =========================================================================
+    const GV_SHEETS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-TIPIW_We8tf4RXD4ZEgKpUjUH_q0PE0FonO_UrKVGKlaWhfDdDn4RospO4Y_LE-klw/exec';
+    const GV_SHEET_ID = '1DTIBxYMavsb2tF56hJLPeT4n3n7YTBKB6ckpjDzSrOs';
+    const GV_KNOWN_SETS = ['BỘ 1', 'BỘ 2', 'BỘ 3'];
+    const GV_KNOWN_CLASSES = ['10C05', '10C06', '10C07', '10C08'];
+
+    const gvScoreState = {
+      loaded: false,
+      loading: false,
+      sourceMode: '',
+      updatedAt: '',
+      txRows: [],
+      boData: { 'BỘ 1': [], 'BỘ 2': [], 'BỘ 3': [] },
+      sortKey: 'finishTime',
+      sortDir: 'desc'
+    };
+
+    const gvFilters = {
+      dataSource: 'tx',
+      examSet: 'ALL',
+      className: 'ALL',
+      scoreMode: 'ALL',
+      scoreOp: '>=',
+      scoreVal1: '',
+      scoreVal2: '',
+      search: ''
+    };
+
+    let gvCurrentTab = 'scores';
+
+    function escapeHtml(val) {
+      return String(val === null || val === undefined ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeGvClass(val) {
+      const s = String(val || '').trim().toUpperCase();
+      return s.replace(/^LỚP\s*/i, '').replace(/\s+/g, '');
+    }
+
+    function parseGvSttNum(val) {
+      const digits = String(val || '').replace(/\D/g, '');
+      return digits ? parseInt(digits, 10) : NaN;
+    }
+
+    function formatGvStt(val) {
+      const n = parseGvSttNum(val);
+      if (!isNaN(n)) return String(n).padStart(2, '0');
+      return String(val || '').trim();
+    }
+
+    function parseGvScore(val) {
+      if (val === null || val === undefined || val === '') return null;
+      if (typeof val === 'number') return isNaN(val) ? null : val;
+      const cleaned = String(val).trim().replace(',', '.');
+      if (cleaned === '') return null;
+      const num = Number(cleaned);
+      return isNaN(num) ? null : num;
+    }
+
+    function formatGvScore(val) {
+      if (val === null || val === undefined || isNaN(val)) return '—';
+      return Number(val.toFixed(2)).toString();
+    }
+
+    function classifyExamSet(examCode, testName, explicitSource) {
+      if (explicitSource && GV_KNOWN_SETS.includes(explicitSource)) return explicitSource;
+      const code = String(examCode || '').trim().toUpperCase();
+      if (code.startsWith('B3-')) return 'BỘ 1';
+      if (code.startsWith('CN-')) return 'BỘ 2';
+      if (code.startsWith('TN-')) return 'BỘ 3';
+      const name = String(testName || '').trim().toLowerCase();
+      if (name.includes('bộ đề số 1') || name.includes('bộ 1') || name.includes('bài 3 (10 câu)') || name.includes('10 câu')) return 'BỘ 1';
+      if (name.includes('bộ đề số 2') || name.includes('bộ 2') || name.includes('kttx') || name.includes('bài 3 & 4') || name.includes('bài 3&4')) return 'BỘ 2';
+      if (name.includes('bộ đề số 3') || name.includes('bộ 3') || name.includes('5 câu') || name.includes('bài 3.4')) return 'BỘ 3';
+      return 'KHÁC';
+    }
+
+    function parseGvizDateCell(cell) {
+      if (!cell) return '';
+      if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== '') {
+        return String(cell.f).trim();
+      }
+      const v = cell.v;
+      if (v === null || v === undefined) return '';
+      if (typeof v === 'string') {
+        const m = v.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)$/);
+        if (m) {
+          const pad = (n) => String(n).padStart(2, '0');
+          const d = pad(m[3]);
+          const mo = pad(Number(m[2]) + 1);
+          const y = m[1];
+          const hh = m[4] !== undefined ? pad(m[4]) : '00';
+          const mm = m[5] !== undefined ? pad(m[5]) : '00';
+          const ss = m[6] !== undefined ? pad(m[6]) : '00';
+          return `${d}/${mo}/${y} ${hh}:${mm}:${ss}`;
+        }
+        return v.trim();
+      }
+      return String(v).trim();
+    }
+
+    function parseGvizTextCell(cell) {
+      if (!cell) return '';
+      if (cell.v === null || cell.v === undefined) {
+        return cell.f !== undefined && cell.f !== null ? String(cell.f).trim() : '';
+      }
+      return String(cell.v).trim();
+    }
+
+    function parseGvizNumberCell(cell) {
+      if (!cell) return null;
+      if (typeof cell.v === 'number') return isNaN(cell.v) ? null : cell.v;
+      return parseGvScore(cell.f !== undefined ? cell.f : cell.v);
+    }
+
+    function setGvScoresStatus(text, type) {
+      const el = document.getElementById('gv-scores-status');
+      if (!el) return;
+      el.className = 'gv-status-box' + (type ? ' ' + type : '');
+      el.textContent = text;
+    }
+
+    function normalizeTxRecord(raw) {
+      const examSet = classifyExamSet(raw.examCode, raw.testName, '');
+      const cls = normalizeGvClass(raw.className);
+      const score = parseGvScore(raw.score);
+      return {
+        source: 'KET QUA KIEM TRA TX',
+        finishTime: String(raw.finishTime || '').trim(),
+        studentCode: String(raw.studentCode || '').trim(),
+        fullName: String(raw.fullName || '').trim(),
+        className: cls,
+        testName: String(raw.testName || '').trim(),
+        examCode: String(raw.examCode || '').trim(),
+        examSet,
+        attemptLabel: String(raw.attemptLabel || '').trim(),
+        violationsCount: Number(raw.violationsCount) || 0,
+        timeSpentFormatted: String(raw.timeSpentFormatted || '').trim(),
+        score,
+        correctNhanBiet: Number(raw.correctNhanBiet) || 0,
+        correctThongHieu: Number(raw.correctThongHieu) || 0,
+        correctVanDung: Number(raw.correctVanDung) || 0,
+        tfResultText: String(raw.tfResultText || '').trim(),
+        loginTime: ''
+      };
+    }
+
+    function normalizeBoRecord(raw, setName) {
+      const cls = normalizeGvClass(raw.className);
+      const score = parseGvScore(raw.score);
+      return {
+        source: setName,
+        finishTime: String(raw.finishTime || '').trim(),
+        studentCode: String(raw.studentCode || '').trim(),
+        fullName: String(raw.fullName || '').trim(),
+        className: cls,
+        testName: setName,
+        examCode: '',
+        examSet: setName,
+        attemptLabel: 'Lần 1',
+        violationsCount: null,
+        timeSpentFormatted: '',
+        score,
+        correctNhanBiet: null,
+        correctThongHieu: null,
+        correctVanDung: null,
+        tfResultText: '',
+        loginTime: String(raw.loginTime || '').trim()
+      };
+    }
+
+    async function fetchGvizSheet(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${GV_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      const match = txt.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?/);
+      if (!match) throw new Error('Phản hồi Google Sheets không hợp lệ (có thể chưa bật quyền xem).');
+      const json = JSON.parse(match[1]);
+      if (json.status === 'error') {
+        throw new Error((json.errors && json.errors[0] && json.errors[0].detailed_message) || 'Lỗi đọc sheet ' + sheetName);
+      }
+      return json.table || { cols: [], rows: [] };
+    }
+
+    async function fetchViaGvizFallback() {
+      const txRows = [];
+      const boData = { 'BỘ 1': [], 'BỘ 2': [], 'BỘ 3': [] };
+      let anyValidSheet = false;
+
+      try {
+        const txTable = await fetchGvizSheet('KET QUA KIEM TRA TX');
+        const colLabels = (txTable.cols || []).map(c => String(c.label || '').toLowerCase());
+        const looksLikeTx = (txTable.cols && txTable.cols.length >= 10) || colLabels.some(l => l.includes('điểm') || l.includes('mã đề'));
+        if (looksLikeTx) {
+          anyValidSheet = true;
+          (txTable.rows || []).forEach(r => {
+            const c = r.c || [];
+            const code = parseGvizTextCell(c[1]);
+            const name = parseGvizTextCell(c[2]);
+            const cls = parseGvizTextCell(c[3]);
+            const score = parseGvizNumberCell(c[9]);
+            if (!code && !name && !cls) return;
+            if (score === null && name.toLowerCase().includes('họ và tên')) return;
+            txRows.push(normalizeTxRecord({
+              finishTime: parseGvizDateCell(c[0]),
+              studentCode: code,
+              fullName: name,
+              className: cls,
+              testName: parseGvizTextCell(c[4]),
+              examCode: parseGvizTextCell(c[5]),
+              attemptLabel: parseGvizTextCell(c[6]),
+              violationsCount: parseGvizNumberCell(c[7]) || 0,
+              timeSpentFormatted: parseGvizTextCell(c[8]),
+              score,
+              correctNhanBiet: parseGvizNumberCell(c[10]) || 0,
+              correctThongHieu: parseGvizNumberCell(c[11]) || 0,
+              correctVanDung: parseGvizNumberCell(c[12]) || 0,
+              tfResultText: parseGvizTextCell(c[13])
+            }));
+          });
+        }
+      } catch (e) {}
+
+      for (const setName of GV_KNOWN_SETS) {
+        try {
+          const boTable = await fetchGvizSheet(setName);
+          const colLabels = (boTable.cols || []).map(c => String(c.label || '').toLowerCase());
+          const looksLikeTx = colLabels.some(l => l.includes('mã đề') || l.includes('vi phạm')) || (boTable.cols && boTable.cols.length >= 10);
+          if (looksLikeTx) continue;
+          if ((boTable.cols || []).length >= 6) {
+            anyValidSheet = true;
+            (boTable.rows || []).forEach(r => {
+              const c = r.c || [];
+              const sc = parseGvizNumberCell(c[5]);
+              if (sc === null) return;
+              boData[setName].push(normalizeBoRecord({
+                studentCode: parseGvizTextCell(c[0]),
+                className: parseGvizTextCell(c[1]),
+                fullName: parseGvizTextCell(c[2]),
+                loginTime: parseGvizDateCell(c[3]),
+                finishTime: parseGvizDateCell(c[4]),
+                score: sc
+              }, setName));
+            });
+          }
+        } catch (e) {}
+      }
+
+      if (!anyValidSheet) {
+        throw new Error('Không đọc được dữ liệu từ Google Sheets công khai.');
+      }
+
+      return {
+        txRows,
+        boData,
+        updatedAt: new Date().toLocaleString('vi-VN'),
+        sourceMode: 'Google Sheets (chế độ đọc trực tiếp)'
+      };
+    }
+
+    async function fetchGvScores() {
+      if (gvScoreState.loading) return;
+      gvScoreState.loading = true;
+      const btnRefresh = document.getElementById('btn-gv-refresh-scores');
+      const btnRefreshStats = document.getElementById('btn-gv-refresh-stats');
+      if (btnRefresh) { btnRefresh.disabled = true; btnRefresh.textContent = '⏳ Đang tải...'; }
+      if (btnRefreshStats) { btnRefreshStats.disabled = true; btnRefreshStats.textContent = '⏳ Đang tải...'; }
+      setGvScoresStatus('⏳ Đang tự động cập nhật điểm từ Google Sheets...', '');
+
+      try {
+        let fetched = null;
+        try {
+          const url = `${GV_SHEETS_SCRIPT_URL}?action=getScores&sheetId=${encodeURIComponent(GV_SHEET_ID)}&_t=${Date.now()}`;
+          const res = await fetch(url, { cache: 'no-store' });
+          if (res.ok) {
+            const text = await res.text();
+            const json = JSON.parse(text);
+            if (json && json.status === 'success' && Array.isArray(json.txRows)) {
+              const boData = { 'BỘ 1': [], 'BỘ 2': [], 'BỘ 3': [] };
+              GV_KNOWN_SETS.forEach(s => {
+                const arr = (json.boData && Array.isArray(json.boData[s])) ? json.boData[s] : [];
+                boData[s] = arr.map(r => normalizeBoRecord(r, s)).filter(r => r.score !== null);
+              });
+              fetched = {
+                txRows: json.txRows.map(normalizeTxRecord),
+                boData,
+                updatedAt: json.updatedAt || new Date().toLocaleString('vi-VN'),
+                sourceMode: 'Google Apps Script (doGet)'
+              };
+            }
+          }
+        } catch (e) {}
+
+        if (!fetched) {
+          fetched = await fetchViaGvizFallback();
+        }
+
+        gvScoreState.txRows = fetched.txRows;
+        gvScoreState.boData = fetched.boData;
+        gvScoreState.updatedAt = fetched.updatedAt;
+        gvScoreState.sourceMode = fetched.sourceMode;
+        gvScoreState.loaded = true;
+
+        const boTotal = GV_KNOWN_SETS.reduce((acc, s) => acc + (gvScoreState.boData[s] || []).length, 0);
+        setGvScoresStatus(
+          `✅ Đã cập nhật lúc ${gvScoreState.updatedAt} • Nguồn: ${gvScoreState.sourceMode} • TX: ${gvScoreState.txRows.length} bài | BỘ 1/2/3: ${boTotal} bài.`,
+          'success'
+        );
+        renderGvScoresTab();
+        renderGvStatsTab();
+      } catch (err) {
+        gvScoreState.loaded = false;
+        setGvScoresStatus(
+          '⚠️ Chưa tải được điểm từ Google Sheets. Vui lòng vào tab "Mã Google Apps Script" sao chép mã mới và Triển khai lại (Web app có hàm doGet), hoặc bật chia sẻ quyền Xem ("Bất kỳ ai có liên kết") cho Google Sheet.',
+          'warning'
+        );
+        renderGvScoresTab();
+        renderGvStatsTab();
+      } finally {
+        gvScoreState.loading = false;
+        if (btnRefresh) { btnRefresh.disabled = false; btnRefresh.textContent = '🔄 Cập nhật điểm'; }
+        if (btnRefreshStats) { btnRefreshStats.disabled = false; btnRefreshStats.textContent = '🔄 Cập nhật dữ liệu'; }
+      }
+    }
+
+    function getGvSourceRecords() {
+      if (gvFilters.dataSource === 'bo') {
+        const list = [];
+        GV_KNOWN_SETS.forEach(s => {
+          (gvScoreState.boData[s] || []).forEach(r => list.push(r));
+        });
+        return list;
+      }
+      return gvScoreState.txRows.slice();
+    }
+
+    function matchesGvScoreFilter(score) {
+      if (gvFilters.scoreMode === 'ALL') return true;
+      if (score === null || score === undefined || isNaN(score)) return false;
+      const eps = 1e-9;
+      if (gvFilters.scoreMode === 'GTE5') return score + eps >= 5;
+      if (gvFilters.scoreMode === 'GT5') return score > 5 + eps;
+      if (gvFilters.scoreMode === 'LT5') return score < 5 - eps;
+      if (gvFilters.scoreMode === 'CUSTOM') {
+        const v1 = parseGvScore(gvFilters.scoreVal1);
+        const v2 = parseGvScore(gvFilters.scoreVal2);
+        const op = gvFilters.scoreOp;
+        if (op === 'range') {
+          if (v1 === null && v2 === null) return true;
+          const lo = v1 === null ? -Infinity : (v2 === null ? v1 : Math.min(v1, v2));
+          const hi = v2 === null ? Infinity : (v1 === null ? v2 : Math.max(v1, v2));
+          return score + eps >= lo && score - eps <= hi;
+        }
+        if (v1 === null) return true;
+        if (op === '>=') return score + eps >= v1;
+        if (op === '>') return score > v1 + eps;
+        if (op === '<=') return score - eps <= v1;
+        if (op === '<') return score < v1 - eps;
+        if (op === '=') return Math.abs(score - v1) <= 0.01;
+      }
+      return true;
+    }
+
+    function getFilteredGvRecords(ignoreExam, ignoreClass) {
+      const q = gvFilters.search.trim().toLowerCase();
+      return getGvSourceRecords().filter(r => {
+        if (!ignoreExam && gvFilters.examSet !== 'ALL' && r.examSet !== gvFilters.examSet) return false;
+        if (!ignoreClass && gvFilters.className !== 'ALL' && r.className !== gvFilters.className) return false;
+        if (!matchesGvScoreFilter(r.score)) return false;
+        if (q) {
+          const hay = `${r.studentCode} ${r.className} ${r.fullName} ${r.examSet} ${r.examCode} ${r.testName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function parseGvFinishTimeMs(str) {
+      const s = String(str || '').trim();
+      if (!s) return 0;
+      const m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[\s,]+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+      if (m) {
+        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0)).getTime();
+      }
+      const d = Date.parse(s);
+      return isNaN(d) ? 0 : d;
+    }
+
+    function sortGvRecords(records) {
+      const key = gvScoreState.sortKey;
+      const mult = gvScoreState.sortDir === 'asc' ? 1 : -1;
+      return records.slice().sort((a, b) => {
+        if (key === 'stt') {
+          const na = parseGvSttNum(a.studentCode);
+          const nb = parseGvSttNum(b.studentCode);
+          if (!isNaN(na) && !isNaN(nb)) return (na - nb) * mult;
+          return String(a.studentCode).localeCompare(String(b.studentCode)) * mult;
+        }
+        if (key === 'score') {
+          const sa = a.score === null ? -Infinity : a.score;
+          const sb = b.score === null ? -Infinity : b.score;
+          return (sa - sb) * mult;
+        }
+        if (key === 'violationsCount') {
+          return ((a.violationsCount || 0) - (b.violationsCount || 0)) * mult;
+        }
+        if (key === 'finishTime') {
+          const ta = parseGvFinishTimeMs(a.finishTime);
+          const tb = parseGvFinishTimeMs(b.finishTime);
+          if (ta !== tb) return (ta - tb) * mult;
+          return String(a.finishTime).localeCompare(String(b.finishTime)) * mult;
+        }
+        return String(a[key] || '').localeCompare(String(b[key] || ''), 'vi') * mult;
+      });
+    }
+
+    function computeGvGroupStats(records) {
+      const scores = records.map(r => r.score).filter(s => s !== null && !isNaN(s)).sort((a, b) => a - b);
+      const count = scores.length;
+      if (count === 0) {
+        return {
+          count: 0, avg: null, median: null, max: null, min: null,
+          cntGood: 0, cntFair: 0, cntPassOnly: 0, cntPass: 0, cntFail: 0,
+          pctGood: 0, pctPass: 0, pctFail: 0
+        };
+      }
+      const sum = scores.reduce((a, b) => a + b, 0);
+      const avg = sum / count;
+      const mid = Math.floor(count / 2);
+      const median = count % 2 === 1 ? scores[mid] : (scores[mid - 1] + scores[mid]) / 2;
+      const max = scores[count - 1];
+      const min = scores[0];
+      const eps = 1e-9;
+      let cntGood = 0, cntFair = 0, cntPassOnly = 0, cntFail = 0;
+      scores.forEach(s => {
+        if (s + eps >= 8) cntGood++;
+        else if (s + eps >= 6.5) cntFair++;
+        else if (s + eps >= 5) cntPassOnly++;
+        else cntFail++;
+      });
+      const cntPass = cntGood + cntFair + cntPassOnly;
+      return {
+        count,
+        avg,
+        median,
+        max,
+        min,
+        cntGood,
+        cntFair,
+        cntPassOnly,
+        cntPass,
+        cntFail,
+        pctGood: (cntGood / count) * 100,
+        pctPass: (cntPass / count) * 100,
+        pctFail: (cntFail / count) * 100
+      };
+    }
+
+    function getScorePillClass(score) {
+      if (score === null || score === undefined || isNaN(score)) return '';
+      if (score >= 8) return 'excellent';
+      if (score >= 6.5) return 'good';
+      if (score >= 5) return 'pass';
+      return 'fail';
+    }
+
+    function getSetBadgeClass(setName) {
+      if (setName === 'BỘ 1') return 'bo1';
+      if (setName === 'BỘ 2') return 'bo2';
+      if (setName === 'BỘ 3') return 'bo3';
+      return 'other';
+    }
+
+    function getActiveFilterDescription() {
+      const parts = [];
+      parts.push(gvFilters.dataSource === 'tx' ? 'Nguồn: KET QUA KIEM TRA TX' : 'Nguồn: Sheet BỘ 1/2/3');
+      parts.push(gvFilters.examSet === 'ALL' ? 'Bộ đề: Tất cả' : `Bộ đề: ${gvFilters.examSet}`);
+      parts.push(gvFilters.className === 'ALL' ? 'Lớp: Tất cả' : `Lớp: ${gvFilters.className}`);
+      if (gvFilters.scoreMode === 'GTE5') parts.push('Điểm: ≥ 5');
+      else if (gvFilters.scoreMode === 'GT5') parts.push('Điểm: > 5');
+      else if (gvFilters.scoreMode === 'LT5') parts.push('Điểm: < 5');
+      else if (gvFilters.scoreMode === 'CUSTOM') {
+        if (gvFilters.scoreOp === 'range') {
+          parts.push(`Điểm: [${gvFilters.scoreVal1 || '0'} ; ${gvFilters.scoreVal2 || '10'}]`);
+        } else if (gvFilters.scoreVal1 !== '') {
+          parts.push(`Điểm: ${gvFilters.scoreOp} ${gvFilters.scoreVal1}`);
+        }
+      }
+      if (gvFilters.search.trim()) parts.push(`Tìm: "${gvFilters.search.trim()}"`);
+      return parts.join(' • ');
+    }
+
+    function syncFilterControlsUI() {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el && el.value !== v) el.value = v; };
+      setVal('gv-filter-source', gvFilters.dataSource);
+      setVal('gv-filter-exam', gvFilters.examSet);
+      setVal('gv-filter-class', gvFilters.className);
+      setVal('gv-filter-score-mode', gvFilters.scoreMode);
+      setVal('gv-filter-score-op', gvFilters.scoreOp);
+      setVal('gv-filter-score-val1', gvFilters.scoreVal1);
+      setVal('gv-filter-score-val2', gvFilters.scoreVal2);
+      setVal('gv-filter-search', gvFilters.search);
+      setVal('gv-stats-source-mirror', gvFilters.dataSource);
+      setVal('gv-stats-exam-mirror', gvFilters.examSet);
+      setVal('gv-stats-class-mirror', gvFilters.className);
+
+      const customWrap = document.getElementById('gv-custom-score-wrap');
+      const resetInline = document.getElementById('gv-reset-inline-wrap');
+      const sep = document.getElementById('gv-filter-score-sep');
+      const val2 = document.getElementById('gv-filter-score-val2');
+      const isCustom = gvFilters.scoreMode === 'CUSTOM';
+      if (customWrap) customWrap.classList.toggle('hidden', !isCustom);
+      if (resetInline) resetInline.classList.toggle('hidden', isCustom);
+      const isRange = isCustom && gvFilters.scoreOp === 'range';
+      if (sep) sep.classList.toggle('hidden', !isRange);
+      if (val2) val2.classList.toggle('hidden', !isRange);
+    }
+
+    function renderGvScoresTab() {
+      syncFilterControlsUI();
+      const sourceRecords = getGvSourceRecords();
+      const filtered = sortGvRecords(getFilteredGvRecords(false, false));
+      const stats = computeGvGroupStats(filtered);
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('gv-kpi-count', String(filtered.length));
+      setTxt('gv-kpi-count-sub', `Tổng nguồn đang chọn: ${sourceRecords.length}`);
+      setTxt('gv-kpi-avg', stats.avg !== null ? stats.avg.toFixed(2) : '—');
+      setTxt('gv-kpi-median', `Trung vị: ${stats.median !== null ? stats.median.toFixed(2) : '—'}`);
+      setTxt('gv-kpi-minmax', stats.count > 0 ? `${formatGvScore(stats.max)} / ${formatGvScore(stats.min)}` : '— / —');
+      setTxt('gv-kpi-range-sub', stats.count > 0 ? `Chênh lệch: ${(stats.max - stats.min).toFixed(2)}` : 'Chênh lệch: —');
+      setTxt('gv-kpi-pass', stats.count > 0 ? `${stats.pctPass.toFixed(1)}% (${stats.cntPass})` : '—');
+      setTxt('gv-kpi-fail-sub', stats.count > 0 ? `Dưới 5: ${stats.cntFail} (${stats.pctFail.toFixed(1)}%)` : 'Dưới 5: —');
+      setTxt('gv-table-summary-text', `Đang hiển thị ${filtered.length} / ${sourceRecords.length} bài thi (${getActiveFilterDescription()})`);
+
+      document.querySelectorAll('#tab-pane-scores thead th.sortable').forEach(th => {
+        const arrow = th.querySelector('.gv-sort-arrow');
+        if (!arrow) return;
+        if (th.getAttribute('data-sort') === gvScoreState.sortKey) {
+          arrow.textContent = gvScoreState.sortDir === 'asc' ? '▲' : '▼';
+        } else {
+          arrow.textContent = '';
+        }
+      });
+
+      const tbody = document.getElementById('gv-scores-table-body');
+      if (!tbody) return;
+      if (gvScoreState.loading && !gvScoreState.loaded) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:24px; color:#0369a1;">⏳ Đang tải điểm từ Google Sheets...</td></tr>';
+        return;
+      }
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:#64748b;">${gvScoreState.loaded ? 'Không có bài thi nào khớp với bộ lọc hiện tại.' : 'Chưa tải được dữ liệu điểm từ Google Sheets.'}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const sttStr = escapeHtml(formatGvStt(r.studentCode) || '—');
+        const clsStr = escapeHtml(r.className || '—');
+        const nameStr = escapeHtml(r.fullName || '—');
+        const setBadge = `<span class="gv-set-badge ${getSetBadgeClass(r.examSet)}">${escapeHtml(r.examSet)}</span>`;
+        const scoreCell = r.score !== null
+          ? `<span class="score-pill ${getScorePillClass(r.score)}">${escapeHtml(formatGvScore(r.score))}</span>`
+          : '—';
+        const finStr = escapeHtml(r.finishTime || '—');
+        const timeStr = escapeHtml(r.timeSpentFormatted || '—');
+        const violStr = r.violationsCount === null ? '—'
+          : (r.violationsCount > 0 ? `<span style="color:#be123c; font-weight:800;">${r.violationsCount}</span>` : '<span style="color:#047857;">0</span>');
+        let detailText = '';
+        if (gvFilters.dataSource === 'tx') {
+          const bits = [];
+          if (r.examCode) bits.push(`Mã: ${r.examCode}`);
+          bits.push(`NB:${r.correctNhanBiet} TH:${r.correctThongHieu} VD:${r.correctVanDung}`);
+          if (r.tfResultText) bits.push(`Đ/S: ${r.tfResultText}`);
+          detailText = bits.join(' | ');
+        } else {
+          detailText = r.loginTime ? `Đăng nhập: ${r.loginTime}` : 'Điểm lần 1';
+        }
+        return `<tr>
+          <td style="font-family:monospace; font-weight:700;">${sttStr}</td>
+          <td style="font-weight:700;">${clsStr}</td>
+          <td>${nameStr}</td>
+          <td>${setBadge}</td>
+          <td>${scoreCell}</td>
+          <td style="white-space:nowrap; font-size:11px; color:#475569;">${finStr}</td>
+          <td style="white-space:nowrap; font-size:11px; color:#475569;">${timeStr}</td>
+          <td style="text-align:center;">${violStr}</td>
+          <td style="font-size:11px; color:#475569; min-width:170px;">${escapeHtml(detailText)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function csvCell(val) {
+      let s = String(val === null || val === undefined ? '' : val);
+      if (/^[=+\-@\t\r]/.test(s) && isNaN(Number(s))) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function exportGvScoresCsv() {
+      const filtered = sortGvRecords(getFilteredGvRecords(false, false));
+      if (filtered.length === 0) {
+        alert('Không có dữ liệu điểm để xuất CSV.');
+        return;
+      }
+      const headers = ['STT', 'Lớp', 'Họ và tên', 'Bộ đề', 'Điểm', 'Thời gian nộp', 'Thời gian làm', 'Số lần vi phạm', 'Mã đề', 'Đúng Nhận biết', 'Đúng Thông hiểu', 'Đúng Vận dụng', 'Đúng/Sai'];
+      const lines = [headers.map(csvCell).join(',')];
+      filtered.forEach(r => {
+        lines.push([
+          formatGvStt(r.studentCode),
+          r.className,
+          r.fullName,
+          r.examSet,
+          r.score !== null ? formatGvScore(r.score) : '',
+          r.finishTime,
+          r.timeSpentFormatted,
+          r.violationsCount === null ? '' : r.violationsCount,
+          r.examCode,
+          r.correctNhanBiet === null ? '' : r.correctNhanBiet,
+          r.correctThongHieu === null ? '' : r.correctThongHieu,
+          r.correctVanDung === null ? '' : r.correctVanDung,
+          r.tfResultText
+        ].map(csvCell).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.download = `Diem_Hoc_Sinh_EduSecure_${stamp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function getStatsSelectedSeries(scale) {
+      const checked = Array.from(document.querySelectorAll(`.gv-cmp-chip[data-scale="${scale}"] input.gv-cmp-col:checked`)).map(el => el.value);
+      if (checked.length > 0) return checked;
+      if (scale === 'ratio') return ['pctGood', 'pctPass', 'pctFail'];
+      if (scale === 'count') return ['count', 'cntPass', 'cntFail'];
+      return ['avg', 'max', 'min'];
+    }
+
+    function buildChartSpec() {
+      const modeEl = document.getElementById('gv-stats-chart-mode');
+      const scaleEl = document.getElementById('gv-stats-scale');
+      const mode = modeEl ? modeEl.value : 'dist_10';
+      const scale = scaleEl ? scaleEl.value : 'score';
+      const filtered = getFilteredGvRecords(false, false);
+
+      const SERIES_META = {
+        avg: { label: 'Điểm TB', color: '#0284c7', unit: '' },
+        median: { label: 'Trung vị', color: '#7c3aed', unit: '' },
+        max: { label: 'Cao nhất', color: '#059669', unit: '' },
+        min: { label: 'Thấp nhất', color: '#e11d48', unit: '' },
+        pctGood: { label: 'Giỏi ≥ 8 (%)', color: '#059669', unit: '%' },
+        pctPass: { label: 'Đạt ≥ 5 (%)', color: '#0284c7', unit: '%' },
+        pctFail: { label: 'Dưới 5 (%)', color: '#e11d48', unit: '%' },
+        count: { label: 'Tổng số bài', color: '#475569', unit: '' },
+        cntPass: { label: 'Số bài ≥ 5', color: '#059669', unit: '' },
+        cntFail: { label: 'Số bài < 5', color: '#e11d48', unit: '' }
+      };
+
+      if (mode === 'dist_10') {
+        const bins = [];
+        const labels = [];
+        for (let b = 0; b <= 9; b++) {
+          bins.push(0);
+          labels.push(b === 9 ? '9–10' : `${b}–${b + 0.9}`);
+        }
+        filtered.forEach(r => {
+          if (r.score === null || isNaN(r.score)) return;
+          const idx = r.score >= 10 ? 9 : Math.max(0, Math.min(9, Math.floor(r.score)));
+          bins[idx]++;
+        });
+        return {
+          title: 'PHỔ ĐIỂM HỌC SINH (THANG 0 → 10)',
+          labels,
+          series: [{ label: 'Số bài thi', color: '#0284c7', values: bins }],
+          yMax: Math.max(4, Math.ceil(Math.max(...bins, 0) * 1.2)),
+          yUnit: ' bài',
+          summaryRows: [{ name: 'Đang lọc', stats: computeGvGroupStats(filtered) }]
+        };
+      }
+
+      if (mode === 'dist_tier') {
+        const st = computeGvGroupStats(filtered);
+        const vals = [st.cntGood, st.cntFair, st.cntPassOnly, st.cntFail];
+        return {
+          title: 'PHÂN BỐ XẾP LOẠI ĐIỂM SỐ',
+          labels: ['Giỏi (≥ 8)', 'Khá (6.5–7.9)', 'Đạt (5–6.4)', 'Dưới 5 (< 5)'],
+          series: [{
+            label: 'Số bài thi',
+            colors: ['#059669', '#0284c7', '#d97706', '#e11d48'],
+            values: vals
+          }],
+          yMax: Math.max(4, Math.ceil(Math.max(...vals, 0) * 1.2)),
+          yUnit: ' bài',
+          summaryRows: [{ name: 'Đang lọc', stats: st }]
+        };
+      }
+
+      if (mode === 'cmp_metrics') {
+        const st = computeGvGroupStats(filtered);
+        const labels = ['Điểm TB', 'Trung vị', 'Cao nhất', 'Thấp nhất'];
+        const values = st.count > 0 ? [Number(st.avg.toFixed(2)), Number(st.median.toFixed(2)), Number(st.max.toFixed(2)), Number(st.min.toFixed(2))] : [0, 0, 0, 0];
+        return {
+          title: 'SO SÁNH CÁC CỘT THỐNG KÊ ĐIỂM (THANG 10)',
+          labels,
+          series: [{
+            label: 'Điểm số',
+            colors: ['#0284c7', '#7c3aed', '#059669', '#e11d48'],
+            values
+          }],
+          yMax: 10,
+          yUnit: '',
+          isFloat: true,
+          summaryRows: [{ name: 'Đang lọc', stats: st }]
+        };
+      }
+
+      // cmp_sets or cmp_classes
+      const isSets = mode === 'cmp_sets';
+      const baseRecords = isSets ? getFilteredGvRecords(true, false) : getFilteredGvRecords(false, true);
+      const groups = isSets ? GV_KNOWN_SETS.slice() : GV_KNOWN_CLASSES.slice();
+      if (isSets && baseRecords.some(r => r.examSet === 'KHÁC')) groups.push('KHÁC');
+      if (!isSets) {
+        baseRecords.forEach(r => {
+          if (r.className && !groups.includes(r.className)) groups.push(r.className);
+        });
+      }
+
+      const summaryRows = groups.map(g => {
+        const sub = baseRecords.filter(r => (isSets ? r.examSet : r.className) === g);
+        return { name: isSets ? g : `Lớp ${g}`, stats: computeGvGroupStats(sub) };
+      });
+
+      const activeKeys = getStatsSelectedSeries(scale);
+      const series = activeKeys.map(k => ({
+        label: SERIES_META[k].label,
+        color: SERIES_META[k].color,
+        values: summaryRows.map(row => {
+          const val = row.stats[k];
+          if (val === null || val === undefined || isNaN(val)) return 0;
+          return (scale === 'count') ? val : Number(val.toFixed(2));
+        })
+      }));
+
+      let yMax = 10;
+      let yUnit = '';
+      if (scale === 'ratio') { yMax = 100; yUnit = '%'; }
+      else if (scale === 'count') {
+        const maxVal = Math.max(0, ...series.flatMap(s => s.values));
+        yMax = Math.max(4, Math.ceil(maxVal * 1.2));
+        yUnit = ' bài';
+      }
+
+      return {
+        title: isSets ? 'SO SÁNH CÁC CỘT ĐIỂM THEO BỘ ĐỀ' : 'SO SÁNH CÁC CỘT ĐIỂM THEO LỚP',
+        labels: summaryRows.map(r => r.name),
+        series,
+        yMax,
+        yUnit,
+        isFloat: scale !== 'count',
+        summaryRows
+      };
+    }
+
+    function drawGvChart(spec) {
+      const canvas = document.getElementById('gv-stats-canvas');
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const parentW = canvas.parentElement ? canvas.parentElement.clientWidth - 24 : 920;
+      const cssW = Math.max(320, parentW);
+      const cssH = cssW < 560 ? 310 : 370;
+      canvas.style.width = cssW + 'px';
+      canvas.style.height = cssH + 'px';
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // White crisp background for both screen and PNG export
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      // Header title & subtitle
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(spec.title, cssW / 2, 26);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const subText = getActiveFilterDescription().slice(0, 110);
+      ctx.fillText(subText, cssW / 2, 44);
+
+      const totalCount = spec.summaryRows.reduce((a, r) => a + r.stats.count, 0);
+      if (totalCount === 0) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(gvScoreState.loaded ? 'Không có dữ liệu phù hợp bộ lọc để vẽ biểu đồ.' : 'Chưa tải dữ liệu điểm từ Google Sheets.', cssW / 2, cssH / 2 + 8);
+        return;
+      }
+
+      // Legend if multiple series
+      const hasMultiLegend = spec.series.length > 1;
+      const topPad = hasMultiLegend ? 84 : 64;
+      const bottomPad = 48;
+      const leftPad = 52;
+      const rightPad = 20;
+      const plotW = cssW - leftPad - rightPad;
+      const plotH = cssH - topPad - bottomPad;
+
+      if (hasMultiLegend) {
+        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        const items = spec.series.map(s => ({ label: s.label, color: s.color, w: ctx.measureText(s.label).width + 26 }));
+        const totalLW = items.reduce((a, it) => a + it.w, 0);
+        let lx = Math.max(16, (cssW - totalLW) / 2);
+        const ly = 64;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        items.forEach(it => {
+          ctx.fillStyle = it.color;
+          ctx.fillRect(lx, ly - 5, 11, 11);
+          ctx.fillStyle = '#334155';
+          ctx.fillText(it.label, lx + 16, ly + 0.5);
+          lx += it.w;
+        });
+        ctx.textBaseline = 'alphabetic';
+      }
+
+      // Y-axis gridlines
+      const yMax = spec.yMax > 0 ? spec.yMax : 10;
+      const ticks = 5;
+      ctx.font = '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let t = 0; t <= ticks; t++) {
+        const val = (yMax * t) / ticks;
+        const y = topPad + plotH - (plotH * t) / ticks;
+        ctx.strokeStyle = t === 0 ? '#94a3b8' : '#e2e8f0';
+        ctx.lineWidth = t === 0 ? 1.2 : 1;
+        ctx.beginPath();
+        ctx.moveTo(leftPad, y);
+        ctx.lineTo(cssW - rightPad, y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        const tickLbl = Number.isInteger(val) ? String(val) : val.toFixed(1);
+        ctx.fillText(tickLbl + (spec.yUnit === '%' ? '%' : ''), leftPad - 8, y);
+      }
+
+      // Bars
+      const groupCount = spec.labels.length;
+      const seriesCount = spec.series.length;
+      const groupSlot = plotW / Math.max(1, groupCount);
+      const innerGroupW = groupSlot * (seriesCount > 1 ? 0.72 : 0.56);
+      const gap = seriesCount > 1 ? 4 : 0;
+      const barW = Math.max(8, Math.min(54, (innerGroupW - gap * (seriesCount - 1)) / seriesCount));
+
+      ctx.textBaseline = 'alphabetic';
+      for (let g = 0; g < groupCount; g++) {
+        const groupCenter = leftPad + groupSlot * g + groupSlot / 2;
+        const totalBarsW = barW * seriesCount + gap * (seriesCount - 1);
+        let bx = groupCenter - totalBarsW / 2;
+
+        for (let s = 0; s < seriesCount; s++) {
+          const ser = spec.series[s];
+          const val = ser.values[g] || 0;
+          const barH = Math.max(0, (val / yMax) * plotH);
+          const by = topPad + plotH - barH;
+          const barColor = (ser.colors && ser.colors[g]) || ser.color || '#0284c7';
+
+          ctx.fillStyle = barColor;
+          ctx.fillRect(bx, by, barW, barH);
+
+          // Value label above bar
+          if (val > 0 || seriesCount === 1) {
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'center';
+            ctx.font = `700 ${seriesCount > 2 || groupCount > 7 ? 9 : 10}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+            const lbl = spec.isFloat ? (Number.isInteger(val) ? String(val) : val.toFixed(1)) + (spec.yUnit === '%' ? '%' : '') : String(val);
+            ctx.fillText(lbl, bx + barW / 2, Math.max(topPad + 10, by - 5));
+          }
+          bx += barW + gap;
+        }
+
+        // X-axis label
+        ctx.fillStyle = '#334155';
+        ctx.textAlign = 'center';
+        ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(spec.labels[g], groupCenter, topPad + plotH + 18);
+      }
+
+      // Subtle footer stamp
+      ctx.fillStyle = '#94a3b8';
+      ctx.textAlign = 'right';
+      ctx.font = '600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`EduSecure • Công nghệ 10 • Xuất lúc ${new Date().toLocaleString('vi-VN')}`, cssW - rightPad, cssH - 10);
+    }
+
+    function renderGvStatsTab() {
+      syncFilterControlsUI();
+      const modeEl = document.getElementById('gv-stats-chart-mode');
+      const scaleEl = document.getElementById('gv-stats-scale');
+      const mode = modeEl ? modeEl.value : 'dist_10';
+      const scale = scaleEl ? scaleEl.value : 'score';
+      const isCmp = mode === 'cmp_sets' || mode === 'cmp_classes';
+
+      const scaleField = document.getElementById('gv-stats-scale-field');
+      const cmpWrap = document.getElementById('gv-cmp-cols-wrap');
+      if (scaleField) scaleField.classList.toggle('hidden', !isCmp);
+      if (cmpWrap) cmpWrap.classList.toggle('hidden', !isCmp);
+
+      document.querySelectorAll('#gv-cmp-cols-wrap .gv-cmp-chip').forEach(chip => {
+        chip.classList.toggle('hidden', chip.getAttribute('data-scale') !== scale);
+      });
+
+      const activeDesc = document.getElementById('gv-stats-active-filter');
+      if (activeDesc) activeDesc.textContent = getActiveFilterDescription();
+
+      const spec = buildChartSpec();
+      drawGvChart(spec);
+
+      const tbody = document.getElementById('gv-stats-summary-body');
+      if (!tbody) return;
+      tbody.innerHTML = spec.summaryRows.map(row => {
+        const st = row.stats;
+        return `<tr>
+          <td style="font-weight:800; color:#0369a1;">${escapeHtml(row.name)}</td>
+          <td>${st.count}</td>
+          <td style="font-weight:700;">${st.avg !== null ? st.avg.toFixed(2) : '—'}</td>
+          <td>${st.median !== null ? st.median.toFixed(2) : '—'}</td>
+          <td style="color:#059669; font-weight:700;">${st.max !== null ? formatGvScore(st.max) : '—'}</td>
+          <td style="color:#e11d48; font-weight:700;">${st.min !== null ? formatGvScore(st.min) : '—'}</td>
+          <td style="color:#047857; font-weight:700;">${st.count > 0 ? `${st.cntPass} (${st.pctPass.toFixed(1)}%)` : '—'}</td>
+          <td style="color:#be123c; font-weight:700;">${st.count > 0 ? `${st.cntFail} (${st.pctFail.toFixed(1)}%)` : '—'}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function downloadGvChartPng() {
+      const canvas = document.getElementById('gv-stats-canvas');
+      if (!canvas) return;
+      // Redraw right before download so resolution is crisp
+      drawGvChart(buildChartSpec());
+      const modeEl = document.getElementById('gv-stats-chart-mode');
+      const mode = modeEl ? modeEl.value : 'chart';
+      const stamp = new Date().toISOString().slice(0, 10);
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `Bieu_Do_Diem_${mode}_${stamp}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function bindGvScoreEvents() {
+      const onChangeFilter = (fn) => {
+        fn();
+        renderGvScoresTab();
+        renderGvStatsTab();
+      };
+
+      const bind = (id, ev, handler) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(ev, handler);
+      };
+
+      bind('btn-gv-refresh-scores', 'click', fetchGvScores);
+      bind('btn-gv-refresh-stats', 'click', fetchGvScores);
+      bind('btn-gv-export-csv', 'click', exportGvScoresCsv);
+      bind('btn-gv-download-chart', 'click', downloadGvChartPng);
+
+      bind('gv-filter-source', 'change', (e) => onChangeFilter(() => { gvFilters.dataSource = e.target.value; }));
+      bind('gv-stats-source-mirror', 'change', (e) => onChangeFilter(() => { gvFilters.dataSource = e.target.value; }));
+      bind('gv-filter-exam', 'change', (e) => onChangeFilter(() => { gvFilters.examSet = e.target.value; }));
+      bind('gv-stats-exam-mirror', 'change', (e) => onChangeFilter(() => { gvFilters.examSet = e.target.value; }));
+      bind('gv-filter-class', 'change', (e) => onChangeFilter(() => { gvFilters.className = e.target.value; }));
+      bind('gv-stats-class-mirror', 'change', (e) => onChangeFilter(() => { gvFilters.className = e.target.value; }));
+      bind('gv-filter-score-mode', 'change', (e) => onChangeFilter(() => { gvFilters.scoreMode = e.target.value; }));
+      bind('gv-filter-score-op', 'change', (e) => onChangeFilter(() => { gvFilters.scoreOp = e.target.value; }));
+      bind('gv-filter-score-val1', 'input', (e) => onChangeFilter(() => { gvFilters.scoreVal1 = e.target.value; }));
+      bind('gv-filter-score-val2', 'input', (e) => onChangeFilter(() => { gvFilters.scoreVal2 = e.target.value; }));
+      bind('gv-filter-search', 'input', (e) => onChangeFilter(() => { gvFilters.search = e.target.value; }));
+
+      const resetFilters = () => onChangeFilter(() => {
+        gvFilters.examSet = 'ALL';
+        gvFilters.className = 'ALL';
+        gvFilters.scoreMode = 'ALL';
+        gvFilters.scoreOp = '>=';
+        gvFilters.scoreVal1 = '';
+        gvFilters.scoreVal2 = '';
+        gvFilters.search = '';
+      });
+      bind('btn-gv-reset-filters', 'click', resetFilters);
+      bind('btn-gv-reset-filters-inline', 'click', resetFilters);
+
+      bind('gv-stats-chart-mode', 'change', renderGvStatsTab);
+      bind('gv-stats-scale', 'change', renderGvStatsTab);
+      document.querySelectorAll('#gv-cmp-cols-wrap input.gv-cmp-col').forEach(cb => {
+        cb.addEventListener('change', renderGvStatsTab);
+      });
+
+      document.querySelectorAll('#tab-pane-scores thead th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.getAttribute('data-sort');
+          if (gvScoreState.sortKey === key) {
+            gvScoreState.sortDir = gvScoreState.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            gvScoreState.sortKey = key;
+            gvScoreState.sortDir = (key === 'score' || key === 'finishTime' || key === 'violationsCount') ? 'desc' : 'asc';
+          }
+          renderGvScoresTab();
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        if (isGvAuthenticated && gvCurrentTab === 'stats' && gvPortalModal && !gvPortalModal.classList.contains('hidden')) {
+          renderGvStatsTab();
+        }
+      });
+    }
+    bindGvScoreEvents();
+
     // Tabs switching
     function initGvPanel() {
-      switchGvTab('apps');
       const appsCodeEl = document.getElementById('gv-apps-script-code');
       if (appsCodeEl) appsCodeEl.textContent = APPS_SCRIPT_SOURCE;
+      switchGvTab('scores');
+      fetchGvScores();
     }
 
     function switchGvTab(tabName) {
-      const tabs = ['apps', 'html'];
+      gvCurrentTab = tabName;
+      const tabs = ['scores', 'stats', 'apps', 'html'];
       tabs.forEach(t => {
         const btn = document.getElementById(`tab-btn-${t}`);
         const pane = document.getElementById(`tab-pane-${t}`);
@@ -3011,8 +4933,14 @@ function doPost(e) {
           if (pane) pane.classList.add('hidden');
         }
       });
+      if (tabName === 'scores') renderGvScoresTab();
+      if (tabName === 'stats') requestAnimationFrame(renderGvStatsTab);
     }
 
+    const tabBtnScores = document.getElementById('tab-btn-scores');
+    if (tabBtnScores) tabBtnScores.onclick = () => switchGvTab('scores');
+    const tabBtnStats = document.getElementById('tab-btn-stats');
+    if (tabBtnStats) tabBtnStats.onclick = () => switchGvTab('stats');
     const tabBtnApps = document.getElementById('tab-btn-apps');
     if (tabBtnApps) tabBtnApps.onclick = () => switchGvTab('apps');
     const tabBtnHtml = document.getElementById('tab-btn-html');
