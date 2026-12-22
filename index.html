@@ -933,6 +933,197 @@
       #gv-stats-canvas { height: 300px; }
     }
 
+    /* Manual vs Direct Origin Distinction */
+    .gv-origin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .gv-origin-badge.direct {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+    .gv-origin-badge.manual {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px dashed #fb923c;
+    }
+    .gv-set-badge.manual {
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px dashed #f97316;
+    }
+    .gv-row-manual {
+      background: #fffcf5;
+    }
+    .gv-row-manual:hover {
+      background: #fff7ed !important;
+    }
+    .gv-row-manual td:first-child {
+      border-left: 3px solid #f59e0b;
+    }
+    .gv-origin-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+    }
+    .gv-manual-banner {
+      background: #fff7ed;
+      border: 1.5px dashed #fb923c;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      color: #9a3412;
+      line-height: 1.5;
+    }
+    .gv-manual-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .gv-submode-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .gv-set-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 4px 9px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .gv-set-chip input {
+      margin: 0;
+    }
+    .gv-set-chip.direct {
+      background: #f0f9ff;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+    .gv-set-chip.direct input {
+      accent-color: #0284c7;
+    }
+    .gv-set-chip.manual {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px dashed #fb923c;
+    }
+    .gv-set-chip.manual input {
+      accent-color: #ea580c;
+    }
+    .gv-set-chip.cls {
+      background: #f5f3ff;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+    }
+    .gv-set-chip.cls input {
+      accent-color: #7c3aed;
+    }
+    .gv-delta-box {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .gv-delta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: monospace;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+    .gv-delta-badge.up {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .gv-delta-badge.down {
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+    .gv-delta-badge.flat {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .gv-delta-th-manual {
+      background: #fff7ed !important;
+      color: #9a3412 !important;
+      border-bottom: 2px dashed #fb923c !important;
+    }
+    .gv-delta-avg-row td {
+      background: #f8fafc;
+      border-top: 2px solid #cbd5e1;
+      font-weight: 800;
+    }
+    .gv-mini-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+    .gv-mini-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .gv-mini-btn.danger {
+      color: #be123c;
+      border-color: #fecdd3;
+      background: #fff1f2;
+    }
+    .gv-mini-btn.danger:hover {
+      background: #ffe4e6;
+    }
+    .gv-inline-score-inp {
+      width: 66px;
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      color: #0f172a;
+    }
+    .gv-inline-score-inp:focus {
+      outline: none;
+      border-color: #ea580c;
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.15);
+    }
+
     /* Print styling */
     @media print {
       header, .mobile-bar, .sim-dock, .btn, .header-actions {
@@ -1518,6 +1709,9 @@
           <button id="tab-btn-scores" class="btn btn-primary" style="width:auto; padding:8px 14px; font-size:12px; white-space:nowrap;">
             📋 Điểm Học Sinh
           </button>
+          <button id="tab-btn-manual" class="btn btn-secondary" style="width:auto; padding:8px 14px; font-size:12px; white-space:nowrap;">
+            ✍️ Nhập Điểm Tay
+          </button>
           <button id="tab-btn-stats" class="btn btn-secondary" style="width:auto; padding:8px 14px; font-size:12px; white-space:nowrap;">
             📈 Thống Kê Điểm
           </button>
@@ -1553,17 +1747,18 @@
               <div class="gv-filter-field">
                 <label for="gv-filter-source">Nguồn dữ liệu</label>
                 <select id="gv-filter-source" class="input-control">
-                  <option value="tx">KET QUA KIEM TRA TX (chi tiết)</option>
-                  <option value="bo">Sheet BỘ 1 / BỘ 2 / BỘ 3 (lần 1)</option>
+                  <option value="bo">⚡ HS trực tiếp — Sheet BỘ 1 / BỘ 2 / BỘ 3</option>
+                  <option value="manual">✍️ GV nhập tay (chỉ lưu cục bộ)</option>
+                  <option value="all_bo">Kết hợp: BỘ 1/2/3 trực tiếp + Nhập tay</option>
                 </select>
               </div>
               <div class="gv-filter-field">
-                <label for="gv-filter-exam">Bộ đề</label>
+                <label for="gv-filter-exam">Bộ đề / Cột điểm</label>
                 <select id="gv-filter-exam" class="input-control">
                   <option value="ALL">Tất cả bộ đề</option>
-                  <option value="BỘ 1">BỘ 1 — Bài 3 (10 câu)</option>
-                  <option value="BỘ 2">BỘ 2 — KTTX Bài 3 & 4</option>
-                  <option value="BỘ 3">BỘ 3 — Test nhanh 5 câu</option>
+                  <option value="direct:BỘ 1">⚡ BỘ 1 — Bài 3 (10 câu)</option>
+                  <option value="direct:BỘ 2">⚡ BỘ 2 — KTTX Bài 3 & 4</option>
+                  <option value="direct:BỘ 3">⚡ BỘ 3 — Test nhanh 5 câu</option>
                 </select>
               </div>
               <div class="gv-filter-field">
@@ -1640,6 +1835,15 @@
             </div>
           </div>
 
+          <!-- ORIGIN LEGEND -->
+          <div class="gv-origin-legend">
+            <span class="gv-origin-badge direct">⚡ HS trực tiếp</span>
+            <span>Bài thi gửi từ Google Sheets</span>
+            <span class="gv-origin-badge manual">✍️ Nhập tay</span>
+            <span>GV nhập cục bộ (<strong>không gửi về hệ thống</strong>)</span>
+            <span id="gv-origin-breakdown" style="margin-left:auto; font-weight:700; color:#334155;"></span>
+          </div>
+
           <!-- SCORES TABLE -->
           <div class="gv-table-wrap">
             <table class="gv-table">
@@ -1648,9 +1852,9 @@
                   <th class="sortable" data-sort="stt">STT <span class="gv-sort-arrow"></span></th>
                   <th class="sortable" data-sort="className">Lớp <span class="gv-sort-arrow"></span></th>
                   <th class="sortable" data-sort="fullName">Họ và tên <span class="gv-sort-arrow"></span></th>
-                  <th class="sortable" data-sort="examSet">Bộ đề <span class="gv-sort-arrow"></span></th>
+                  <th class="sortable" data-sort="examSet">Bộ đề &amp; Hình thức <span class="gv-sort-arrow"></span></th>
                   <th class="sortable" data-sort="score">Điểm <span class="gv-sort-arrow"></span></th>
-                  <th class="sortable" data-sort="finishTime">Thời gian nộp <span class="gv-sort-arrow"></span></th>
+                  <th class="sortable" data-sort="finishTime">Thời gian nộp / lưu <span class="gv-sort-arrow"></span></th>
                   <th>Thời gian làm</th>
                   <th class="sortable" data-sort="violationsCount">Vi phạm <span class="gv-sort-arrow"></span></th>
                   <th>Chi tiết / Ghi chú</th>
@@ -1669,17 +1873,159 @@
           </div>
         </div>
 
-        <!-- TAB 2: THỐNG KÊ ĐIỂM -->
+        <!-- TAB 2: NHẬP ĐIỂM BẰNG TAY (CHỈ LƯU CỤC BỘ) -->
+        <div id="tab-pane-manual" class="hidden">
+          <div class="gv-manual-banner">
+            <strong>✍️ Khu Vực Nhập Điểm Bằng Tay — Chỉ Lưu Cục Bộ Trên Trình Duyệt Này</strong><br>
+            Điểm nhập tại đây <strong>KHÔNG gửi về Google Sheets</strong> và <strong>KHÔNG hiện về hệ thống của học sinh</strong>. Mọi bộ điểm nhập tay đều được gắn nhãn riêng <span class="gv-origin-badge manual">✍️ Nhập tay</span> để phân biệt rõ ràng với bộ <span class="gv-origin-badge direct">⚡ HS trực tiếp</span>.
+          </div>
+
+          <div class="gv-manual-card">
+            <div class="gv-filter-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+              <div class="gv-filter-field">
+                <label for="gv-manual-set-name">Tên bộ điểm nhập tay</label>
+                <input type="text" id="gv-manual-set-name" class="input-control" list="gv-manual-set-list" placeholder="Ví dụ: KTTX Giấy 1">
+                <datalist id="gv-manual-set-list">
+                  <option value="Nhập tay 1"></option>
+                  <option value="KTTX Giấy"></option>
+                  <option value="Điểm miệng"></option>
+                  <option value="Kiểm tra 15 phút"></option>
+                </datalist>
+              </div>
+              <div class="gv-filter-field">
+                <label for="gv-manual-class">Lớp</label>
+                <select id="gv-manual-class" class="input-control">
+                  <option value="10C05">Lớp 10C05</option>
+                  <option value="10C06">Lớp 10C06</option>
+                  <option value="10C07">Lớp 10C07</option>
+                  <option value="10C08">Lớp 10C08</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="gv-submode-bar">
+              <button id="btn-gv-manual-mode-single" type="button" class="btn btn-primary" style="width:auto; padding:6px 12px; font-size:11px;">
+                👤 Nhập từng học sinh
+              </button>
+              <button id="btn-gv-manual-mode-bulk" type="button" class="btn btn-secondary" style="width:auto; padding:6px 12px; font-size:11px;">
+                📋 Nhập nhanh hàng loạt
+              </button>
+            </div>
+
+            <!-- Single Student Entry -->
+            <div id="gv-manual-single-box">
+              <div class="gv-filter-grid" style="grid-template-columns: minmax(78px, 0.55fr) minmax(150px, 1.3fr) minmax(90px, 0.7fr) minmax(140px, 1.2fr);">
+                <div class="gv-filter-field">
+                  <label for="gv-manual-stt">STT</label>
+                  <input type="number" id="gv-manual-stt" class="input-control" min="1" max="60" placeholder="01">
+                </div>
+                <div class="gv-filter-field">
+                  <label for="gv-manual-name">Họ và tên (tự điền)</label>
+                  <input type="text" id="gv-manual-name" class="input-control" placeholder="Lớp 10C05 -01">
+                </div>
+                <div class="gv-filter-field">
+                  <label for="gv-manual-score">Điểm (0–10)</label>
+                  <input type="text" inputmode="decimal" id="gv-manual-score" class="input-control" placeholder="8.5">
+                </div>
+                <div class="gv-filter-field">
+                  <label for="gv-manual-note">Ghi chú (tùy chọn)</label>
+                  <input type="text" id="gv-manual-note" class="input-control" placeholder="Ghi chú...">
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                <span id="gv-manual-stt-hint" style="font-size:11px; color:#64748b;"></span>
+                <button id="btn-gv-manual-add-single" type="button" class="btn btn-emerald" style="width:auto; padding:7px 14px; font-size:12px;">
+                  ➕ Lưu Điểm Nhập Tay
+                </button>
+              </div>
+            </div>
+
+            <!-- Bulk Paste Entry -->
+            <div id="gv-manual-bulk-box" class="hidden">
+              <div style="font-size:11px; color:#475569; margin-bottom:6px; line-height:1.45;">
+                Dán mỗi học sinh 1 dòng theo 1 trong 2 cách:<br>
+                • <strong>STT + Điểm</strong> (có thể kèm ghi chú): <code>01 8.5</code> hoặc <code>02, 7,5</code> hoặc copy 2 cột từ Excel (<code>STT&#8677;Điểm</code>).<br>
+                • <strong>Chỉ Điểm</strong>: <code>8.5</code> (tự đánh STT lần lượt, tự bỏ qua học sinh đã chuyển trường của lớp đã chọn).
+              </div>
+              <textarea id="gv-manual-bulk-text" class="input-control" rows="6" placeholder="Ví dụ:&#10;01 8.5&#10;02 7,0&#10;03 9.5 bài làm tốt" style="font-family:monospace; font-size:12px; resize:vertical;"></textarea>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                <span id="gv-manual-bulk-preview" style="font-size:11px; font-weight:700; color:#475569;">Chưa có dữ liệu dán.</span>
+                <button id="btn-gv-manual-add-bulk" type="button" class="btn btn-emerald" style="width:auto; padding:7px 14px; font-size:12px;">
+                  📥 Thêm Hàng Loạt (Cục Bộ)
+                </button>
+              </div>
+            </div>
+
+            <div id="gv-manual-status" class="gv-status-box hidden" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- Saved Manual Scores Management -->
+          <div class="gv-toolbar" style="margin-bottom:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <select id="gv-manual-filter-set" class="input-control" style="width:auto; padding:6px 10px; font-size:12px;">
+                <option value="ALL">Tất cả bộ nhập tay</option>
+              </select>
+              <select id="gv-manual-filter-class" class="input-control" style="width:auto; padding:6px 10px; font-size:12px;">
+                <option value="ALL">Tất cả lớp</option>
+                <option value="10C05">Lớp 10C05</option>
+                <option value="10C06">Lớp 10C06</option>
+                <option value="10C07">Lớp 10C07</option>
+                <option value="10C08">Lớp 10C08</option>
+              </select>
+              <span id="gv-manual-count-badge" style="font-size:11px; font-weight:700; color:#9a3412;">0 mục đã lưu cục bộ</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <button id="btn-gv-manual-compare" type="button" class="btn btn-primary" style="width:auto; padding:6px 12px; font-size:11px;">
+                📈 So sánh ở Thống Kê
+              </button>
+              <button id="btn-gv-manual-export-csv" type="button" class="btn btn-secondary" style="width:auto; padding:6px 12px; font-size:11px;">
+                📥 Xuất CSV nhập tay
+              </button>
+              <button id="btn-gv-manual-clear-filtered" type="button" class="gv-mini-btn danger" style="padding:6px 10px; font-size:11px;">
+                🗑️ Xóa bộ đang lọc
+              </button>
+              <span id="gv-manual-clear-confirm" class="hidden" style="display:inline-flex; gap:4px; align-items:center;">
+                <button id="btn-gv-manual-clear-yes" type="button" class="gv-mini-btn danger" style="padding:5px 9px;">Xác nhận xóa</button>
+                <button id="btn-gv-manual-clear-no" type="button" class="gv-mini-btn" style="padding:5px 9px;">Hủy</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="gv-table-wrap" style="max-height:38vh;">
+            <table class="gv-table" style="min-width:680px;">
+              <thead>
+                <tr>
+                  <th>Bộ nhập tay</th>
+                  <th>Lớp</th>
+                  <th>STT</th>
+                  <th>Họ và tên</th>
+                  <th>Điểm (sửa trực tiếp)</th>
+                  <th>Ghi chú</th>
+                  <th>Lưu lúc</th>
+                  <th style="text-align:center;">Xóa</th>
+                </tr>
+              </thead>
+              <tbody id="gv-manual-table-body">
+                <tr>
+                  <td colspan="8" style="text-align:center; padding:22px; color:#64748b;">Chưa có điểm nhập tay nào được lưu trên trình duyệt này.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: THỐNG KÊ ĐIỂM -->
         <div id="tab-pane-stats" class="hidden">
           <div class="gv-filter-panel">
             <div class="gv-filter-grid">
               <div class="gv-filter-field">
                 <label for="gv-stats-chart-mode">Loại biểu đồ</label>
                 <select id="gv-stats-chart-mode" class="input-control">
+                  <option value="cmp_sets">So sánh theo Bộ đề / Cột điểm</option>
+                  <option value="cmp_classes">So sánh theo Lớp (đã chọn)</option>
+                  <option value="cmp_class_sets">So sánh các Lớp qua từng Bộ đánh giá</option>
                   <option value="dist_10">Phổ điểm (0 → 10)</option>
                   <option value="dist_tier">Xếp loại (Giỏi / Khá / Đạt / Dưới 5)</option>
-                  <option value="cmp_sets">So sánh theo Bộ đề (BỘ 1 / 2 / 3)</option>
-                  <option value="cmp_classes">So sánh theo Lớp (10C05–10C08)</option>
                   <option value="cmp_metrics">So sánh các cột thống kê điểm</option>
                 </select>
               </div>
@@ -1691,36 +2037,66 @@
                   <option value="count">Số lượng bài thi</option>
                 </select>
               </div>
+              <div class="gv-filter-field hidden" id="gv-stats-classset-metric-field">
+                <label for="gv-stats-classset-metric">Chỉ số so sánh theo lớp</label>
+                <select id="gv-stats-classset-metric" class="input-control">
+                  <option value="avg">Điểm trung bình (thang 10)</option>
+                  <option value="median">Trung vị (thang 10)</option>
+                  <option value="pctPass">Tỷ lệ đạt ≥ 5 (%)</option>
+                  <option value="pctGood">Tỷ lệ giỏi ≥ 8 (%)</option>
+                  <option value="pctFail">Tỷ lệ dưới 5 (%)</option>
+                  <option value="count">Số lượng bài thi</option>
+                </select>
+              </div>
               <div class="gv-filter-field">
-                <label for="gv-stats-source-mirror">Nguồn dữ liệu</label>
+                <label for="gv-stats-source-mirror">Nguồn bộ đề hiển thị</label>
                 <select id="gv-stats-source-mirror" class="input-control">
-                  <option value="tx">KET QUA KIEM TRA TX</option>
-                  <option value="bo">Sheet BỘ 1 / BỘ 2 / BỘ 3</option>
+                  <option value="all_bo" selected>Kết hợp: ⚡ BỘ 1/2/3 trực tiếp + ✍️ Nhập tay</option>
+                  <option value="bo">⚡ Chỉ HS trực tiếp — Sheet BỘ 1 / BỘ 2 / BỘ 3</option>
+                  <option value="manual">✍️ Chỉ GV nhập tay (chỉ lưu cục bộ)</option>
                 </select>
               </div>
               <div class="gv-filter-field">
-                <label for="gv-stats-exam-mirror">Bộ đề</label>
-                <select id="gv-stats-exam-mirror" class="input-control">
-                  <option value="ALL">Tất cả bộ đề</option>
-                  <option value="BỘ 1">BỘ 1</option>
-                  <option value="BỘ 2">BỘ 2</option>
-                  <option value="BỘ 3">BỘ 3</option>
-                </select>
-              </div>
-              <div class="gv-filter-field">
-                <label for="gv-stats-class-mirror">Lớp</label>
+                <label for="gv-stats-class-mirror">Lọc nhanh lớp</label>
                 <select id="gv-stats-class-mirror" class="input-control">
                   <option value="ALL">Tất cả lớp</option>
                   <option value="10C05">10C05</option>
                   <option value="10C06">10C06</option>
                   <option value="10C07">10C07</option>
                   <option value="10C08">10C08</option>
+                  <option value="MULTI">Nhiều lớp (chọn bên dưới)</option>
                 </select>
               </div>
             </div>
 
+            <!-- MULTI-SELECT EXAM SETS FOR COMPARISON -->
+            <div id="gv-stats-compare-sets-wrap" class="gv-cmp-checks">
+              <div style="width:100%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:2px;">
+                <strong style="font-size:11px; color:#0369a1;">Chọn bộ đề / cột điểm (trực tiếp &amp; nhập tay) để thống kê:</strong>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <button type="button" id="btn-gv-sets-all" class="gv-mini-btn">Chọn tất cả</button>
+                  <button type="button" id="btn-gv-sets-direct" class="gv-mini-btn">Chỉ ⚡ trực tiếp</button>
+                  <button type="button" id="btn-gv-sets-manual" class="gv-mini-btn">Chỉ ✍️ nhập tay</button>
+                  <button type="button" id="btn-gv-sets-none" class="gv-mini-btn">Bỏ chọn</button>
+                </div>
+              </div>
+              <div id="gv-stats-sets-list" style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;"></div>
+            </div>
+
+            <!-- MULTI-SELECT CLASSES FOR COMPARISON -->
+            <div id="gv-stats-compare-classes-wrap" class="gv-cmp-checks">
+              <div style="width:100%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:2px;">
+                <strong style="font-size:11px; color:#5b21b6;">Chọn đơn vị lớp để thống kê &amp; so sánh:</strong>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <button type="button" id="btn-gv-classes-all" class="gv-mini-btn">Tất cả lớp</button>
+                  <button type="button" id="btn-gv-classes-none" class="gv-mini-btn">Bỏ chọn</button>
+                </div>
+              </div>
+              <div id="gv-stats-classes-list" style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;"></div>
+            </div>
+
             <div id="gv-cmp-cols-wrap" class="gv-cmp-checks hidden">
-              <strong style="font-size:11px; color:#0369a1; margin-right:2px;">Cột điểm so sánh:</strong>
+              <strong style="font-size:11px; color:#0369a1; margin-right:2px;">Cột thống kê so sánh:</strong>
               <label class="gv-cmp-chip" data-scale="score"><input type="checkbox" class="gv-cmp-col" value="avg" checked> Điểm TB</label>
               <label class="gv-cmp-chip" data-scale="score"><input type="checkbox" class="gv-cmp-col" value="median"> Trung vị</label>
               <label class="gv-cmp-chip" data-scale="score"><input type="checkbox" class="gv-cmp-col" value="max" checked> Cao nhất</label>
@@ -1747,6 +2123,16 @@
           </div>
 
           <div class="gv-chart-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #e2e8f0;">
+              <div style="display:flex; align-items:center; gap:6px; flex:1 1 280px; min-width:0;">
+                <label for="gv-stats-custom-title" style="font-size:11px; font-weight:700; color:#334155; white-space:nowrap;">✏️ Tiêu đề đồ thị:</label>
+                <input type="text" id="gv-stats-custom-title" class="input-control" placeholder="Nhập tiêu đề riêng (để trống dùng tiêu đề mặc định)..." style="padding:5px 10px; font-size:12px; font-weight:600; flex:1 1 auto; min-width:160px;">
+                <button type="button" id="btn-gv-reset-chart-title" class="gv-mini-btn" title="Khôi phục tiêu đề mặc định" style="white-space:nowrap; padding:5px 8px;">↺ Mặc định</button>
+              </div>
+              <button type="button" id="btn-gv-download-chart-inline" class="btn btn-primary" style="width:auto; padding:6px 14px; font-size:11px; white-space:nowrap;">
+                🖼️ Tải hình (PNG)
+              </button>
+            </div>
             <canvas id="gv-stats-canvas" width="960" height="380"></canvas>
           </div>
 
@@ -1754,7 +2140,8 @@
             <table class="gv-table" id="gv-stats-summary-table">
               <thead id="gv-stats-summary-head">
                 <tr>
-                  <th>Nhóm</th>
+                  <th>Nhóm / Bộ đề</th>
+                  <th>Hình thức</th>
                   <th>Số bài</th>
                   <th>Điểm TB</th>
                   <th>Trung vị</th>
@@ -1765,9 +2152,22 @@
                 </tr>
               </thead>
               <tbody id="gv-stats-summary-body">
-                <tr><td colspan="8" style="text-align:center; padding:18px; color:#64748b;">Chưa có dữ liệu thống kê.</td></tr>
+                <tr><td colspan="9" style="text-align:center; padding:18px; color:#64748b;">Chưa có dữ liệu thống kê.</td></tr>
               </tbody>
             </table>
+          </div>
+
+          <!-- SIMPLE CLASS-BY-CLASS UP/DOWN TREND TABLE -->
+          <div id="gv-stats-delta-wrap" class="gv-delta-box hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              <strong style="font-size:12.5px; color:#0f172a;">📈 Bảng Điểm Trung Bình Lên / Xuống Của Từng Lớp So Với Bộ Trước Đó</strong>
+              <span style="font-size:10.5px; color:#64748b; font-weight:600;">
+                <span style="color:#166534; font-weight:800;">▲ Tăng</span> &nbsp;•&nbsp;
+                <span style="color:#9f1239; font-weight:800;">▼ Giảm</span> &nbsp;•&nbsp;
+                <span style="color:#475569; font-weight:800;">▬ Không đổi</span>
+              </span>
+            </div>
+            <div id="gv-stats-delta-content"></div>
           </div>
         </div>
 
@@ -3742,38 +4142,12 @@ function normalizeSheetRowDate_(val) {
   return val === null || val === undefined ? "" : String(val);
 }
 
-// ĐỌC TOÀN BỘ ĐIỂM TỪ GOOGLE SHEETS TRẢ VỀ JSON CHO CỔNG GIÁO VIÊN
+// ĐỌC ĐIỂM TỪ CÁC SHEET "BỘ 1", "BỘ 2", "BỘ 3" TRẢ VỀ JSON CHO CỔNG GIÁO VIÊN
+// (Không lấy dữ liệu từ sheet "KET QUA KIEM TRA TX" để cập nhật về giao diện giáo viên)
 function doGet(e) {
   try {
     var sheetId = (e && e.parameter && e.parameter.sheetId) || "1DTIBxYMavsb2tF56hJLPeT4n3n7YTBKB6ckpjDzSrOs";
     var ss = SpreadsheetApp.openById(sheetId);
-
-    var txSheet = ss.getSheetByName("KET QUA KIEM TRA TX");
-    var txRows = [];
-    if (txSheet && txSheet.getLastRow() >= 2) {
-      var data = txSheet.getRange(2, 1, txSheet.getLastRow() - 1, 14).getValues();
-      for (var i = 0; i < data.length; i++) {
-        var r = data[i];
-        if (!r[1] && !r[2] && !r[3]) continue;
-        txRows.push({
-          source: "KET QUA KIEM TRA TX",
-          finishTime: normalizeSheetRowDate_(r[0]),
-          studentCode: String(r[1] || "").trim(),
-          fullName: String(r[2] || "").trim(),
-          className: String(r[3] || "").trim(),
-          testName: String(r[4] || "").trim(),
-          examCode: String(r[5] || "").trim(),
-          attemptLabel: String(r[6] || "").trim(),
-          violationsCount: Number(r[7]) || 0,
-          timeSpentFormatted: String(r[8] || "").trim(),
-          score: r[9] === "" || r[9] === null || r[9] === undefined ? null : Number(r[9]),
-          correctNhanBiet: Number(r[10]) || 0,
-          correctThongHieu: Number(r[11]) || 0,
-          correctVanDung: Number(r[12]) || 0,
-          tfResultText: String(r[13] || "").trim()
-        });
-      }
-    }
 
     var boSheets = ["BỘ 1", "BỘ 2", "BỘ 3"];
     var boData = {};
@@ -3804,7 +4178,6 @@ function doGet(e) {
     return ContentService.createTextOutput(JSON.stringify({
       status: "success",
       updatedAt: new Date().toLocaleString("vi-VN"),
-      txRows: txRows,
       boData: boData
     })).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
@@ -3884,21 +4257,21 @@ function doGet(e) {
     const GV_SHEET_ID = '1DTIBxYMavsb2tF56hJLPeT4n3n7YTBKB6ckpjDzSrOs';
     const GV_KNOWN_SETS = ['BỘ 1', 'BỘ 2', 'BỘ 3'];
     const GV_KNOWN_CLASSES = ['10C05', '10C06', '10C07', '10C08'];
+    const GV_MANUAL_STORAGE_KEY = 'edusecure_gv_manual_scores_v1';
 
     const gvScoreState = {
       loaded: false,
       loading: false,
       sourceMode: '',
       updatedAt: '',
-      txRows: [],
       boData: { 'BỘ 1': [], 'BỘ 2': [], 'BỘ 3': [] },
       sortKey: 'finishTime',
       sortDir: 'desc'
     };
 
     const gvFilters = {
-      dataSource: 'tx',
-      examSet: 'ALL',
+      dataSource: 'bo', // 'bo' | 'manual' | 'all_bo'
+      examSet: 'ALL',   // 'ALL' | 'direct:BỘ 1' | 'manual:<name>' ...
       className: 'ALL',
       scoreMode: 'ALL',
       scoreOp: '>=',
@@ -3907,7 +4280,40 @@ function doGet(e) {
       search: ''
     };
 
+    // Multi-set & multi-class selection for Statistics tab (defaults to BOTH direct & manual sets)
+    const gvStatsState = {
+      sourceMode: 'all_bo', // 'all_bo' | 'bo' | 'manual'
+      useCustomSets: false,
+      selectedSetKeys: new Set(),
+      useCustomClasses: false,
+      selectedClasses: new Set(),
+      customTitle: ''
+    };
+
+    let gvManualScores = [];
+    let gvManualMode = 'single'; // 'single' | 'bulk'
+    let gvManualNameAuto = true;
     let gvCurrentTab = 'scores';
+
+    function loadGvManualScores() {
+      try {
+        const raw = localStorage.getItem(GV_MANUAL_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(it => it && typeof it === 'object' && it.setName && it.score !== null && !isNaN(Number(it.score)));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveGvManualScores() {
+      try {
+        localStorage.setItem(GV_MANUAL_STORAGE_KEY, JSON.stringify(gvManualScores));
+      } catch (e) {}
+    }
+
+    gvManualScores = loadGvManualScores();
 
     function escapeHtml(val) {
       return String(val === null || val === undefined ? '' : val)
@@ -3946,6 +4352,17 @@ function doGet(e) {
     function formatGvScore(val) {
       if (val === null || val === undefined || isNaN(val)) return '—';
       return Number(val.toFixed(2)).toString();
+    }
+
+    function makeSetKey(originType, setName) {
+      return (originType === 'manual' ? 'manual:' : 'direct:') + String(setName || '').trim();
+    }
+
+    function parseSetKey(setKey) {
+      const s = String(setKey || '');
+      if (s.startsWith('manual:')) return { originType: 'manual', name: s.slice(7) };
+      if (s.startsWith('direct:')) return { originType: 'direct', name: s.slice(7) };
+      return { originType: 'direct', name: s };
     }
 
     function classifyExamSet(examCode, testName, explicitSource) {
@@ -4006,35 +4423,22 @@ function doGet(e) {
       el.textContent = text;
     }
 
-    function normalizeTxRecord(raw) {
-      const examSet = classifyExamSet(raw.examCode, raw.testName, '');
-      const cls = normalizeGvClass(raw.className);
-      const score = parseGvScore(raw.score);
-      return {
-        source: 'KET QUA KIEM TRA TX',
-        finishTime: String(raw.finishTime || '').trim(),
-        studentCode: String(raw.studentCode || '').trim(),
-        fullName: String(raw.fullName || '').trim(),
-        className: cls,
-        testName: String(raw.testName || '').trim(),
-        examCode: String(raw.examCode || '').trim(),
-        examSet,
-        attemptLabel: String(raw.attemptLabel || '').trim(),
-        violationsCount: Number(raw.violationsCount) || 0,
-        timeSpentFormatted: String(raw.timeSpentFormatted || '').trim(),
-        score,
-        correctNhanBiet: Number(raw.correctNhanBiet) || 0,
-        correctThongHieu: Number(raw.correctThongHieu) || 0,
-        correctVanDung: Number(raw.correctVanDung) || 0,
-        tfResultText: String(raw.tfResultText || '').trim(),
-        loginTime: ''
-      };
+    function setGvManualStatus(text, type) {
+      const el = document.getElementById('gv-manual-status');
+      if (!el) return;
+      if (!text) {
+        el.classList.add('hidden');
+        return;
+      }
+      el.className = 'gv-status-box' + (type ? ' ' + type : '');
+      el.textContent = text;
     }
 
     function normalizeBoRecord(raw, setName) {
       const cls = normalizeGvClass(raw.className);
       const score = parseGvScore(raw.score);
       return {
+        originType: 'direct',
         source: setName,
         finishTime: String(raw.finishTime || '').trim(),
         studentCode: String(raw.studentCode || '').trim(),
@@ -4043,6 +4447,7 @@ function doGet(e) {
         testName: setName,
         examCode: '',
         examSet: setName,
+        setKey: makeSetKey('direct', setName),
         attemptLabel: 'Lần 1',
         violationsCount: null,
         timeSpentFormatted: '',
@@ -4051,8 +4456,47 @@ function doGet(e) {
         correctThongHieu: null,
         correctVanDung: null,
         tfResultText: '',
+        note: '',
         loginTime: String(raw.loginTime || '').trim()
       };
+    }
+
+    function normalizeManualRecord(raw) {
+      const setName = String(raw.setName || 'Nhập tay').trim();
+      const cls = normalizeGvClass(raw.className);
+      const score = parseGvScore(raw.score);
+      return {
+        id: raw.id,
+        originType: 'manual',
+        source: 'GV nhập tay (cục bộ)',
+        finishTime: String(raw.enteredAt || '').trim(),
+        studentCode: formatGvStt(raw.studentCode),
+        fullName: String(raw.fullName || '').trim(),
+        className: cls,
+        testName: setName,
+        examCode: '',
+        examSet: setName,
+        setKey: makeSetKey('manual', setName),
+        attemptLabel: 'Nhập tay',
+        violationsCount: null,
+        timeSpentFormatted: '',
+        score,
+        correctNhanBiet: null,
+        correctThongHieu: null,
+        correctVanDung: null,
+        tfResultText: '',
+        note: String(raw.note || '').trim(),
+        loginTime: ''
+      };
+    }
+
+    function getUniqueManualSetNames() {
+      const names = [];
+      gvManualScores.forEach(m => {
+        const n = String(m.setName || '').trim();
+        if (n && !names.includes(n)) names.push(n);
+      });
+      return names;
     }
 
     async function fetchGvizSheet(sheetName) {
@@ -4070,43 +4514,8 @@ function doGet(e) {
     }
 
     async function fetchViaGvizFallback() {
-      const txRows = [];
       const boData = { 'BỘ 1': [], 'BỘ 2': [], 'BỘ 3': [] };
       let anyValidSheet = false;
-
-      try {
-        const txTable = await fetchGvizSheet('KET QUA KIEM TRA TX');
-        const colLabels = (txTable.cols || []).map(c => String(c.label || '').toLowerCase());
-        const looksLikeTx = (txTable.cols && txTable.cols.length >= 10) || colLabels.some(l => l.includes('điểm') || l.includes('mã đề'));
-        if (looksLikeTx) {
-          anyValidSheet = true;
-          (txTable.rows || []).forEach(r => {
-            const c = r.c || [];
-            const code = parseGvizTextCell(c[1]);
-            const name = parseGvizTextCell(c[2]);
-            const cls = parseGvizTextCell(c[3]);
-            const score = parseGvizNumberCell(c[9]);
-            if (!code && !name && !cls) return;
-            if (score === null && name.toLowerCase().includes('họ và tên')) return;
-            txRows.push(normalizeTxRecord({
-              finishTime: parseGvizDateCell(c[0]),
-              studentCode: code,
-              fullName: name,
-              className: cls,
-              testName: parseGvizTextCell(c[4]),
-              examCode: parseGvizTextCell(c[5]),
-              attemptLabel: parseGvizTextCell(c[6]),
-              violationsCount: parseGvizNumberCell(c[7]) || 0,
-              timeSpentFormatted: parseGvizTextCell(c[8]),
-              score,
-              correctNhanBiet: parseGvizNumberCell(c[10]) || 0,
-              correctThongHieu: parseGvizNumberCell(c[11]) || 0,
-              correctVanDung: parseGvizNumberCell(c[12]) || 0,
-              tfResultText: parseGvizTextCell(c[13])
-            }));
-          });
-        }
-      } catch (e) {}
 
       for (const setName of GV_KNOWN_SETS) {
         try {
@@ -4134,11 +4543,10 @@ function doGet(e) {
       }
 
       if (!anyValidSheet) {
-        throw new Error('Không đọc được dữ liệu từ Google Sheets công khai.');
+        throw new Error('Không đọc được dữ liệu từ các sheet BỘ 1 / BỘ 2 / BỘ 3.');
       }
 
       return {
-        txRows,
         boData,
         updatedAt: new Date().toLocaleString('vi-VN'),
         sourceMode: 'Google Sheets (chế độ đọc trực tiếp)'
@@ -4152,7 +4560,7 @@ function doGet(e) {
       const btnRefreshStats = document.getElementById('btn-gv-refresh-stats');
       if (btnRefresh) { btnRefresh.disabled = true; btnRefresh.textContent = '⏳ Đang tải...'; }
       if (btnRefreshStats) { btnRefreshStats.disabled = true; btnRefreshStats.textContent = '⏳ Đang tải...'; }
-      setGvScoresStatus('⏳ Đang tự động cập nhật điểm từ Google Sheets...', '');
+      setGvScoresStatus('⏳ Đang tự động cập nhật điểm từ các sheet BỘ 1 / BỘ 2 / BỘ 3...', '');
 
       try {
         let fetched = null;
@@ -4162,14 +4570,13 @@ function doGet(e) {
           if (res.ok) {
             const text = await res.text();
             const json = JSON.parse(text);
-            if (json && json.status === 'success' && Array.isArray(json.txRows)) {
+            if (json && json.status === 'success' && json.boData && typeof json.boData === 'object') {
               const boData = { 'BỘ 1': [], 'BỘ 2': [], 'BỘ 3': [] };
               GV_KNOWN_SETS.forEach(s => {
-                const arr = (json.boData && Array.isArray(json.boData[s])) ? json.boData[s] : [];
+                const arr = Array.isArray(json.boData[s]) ? json.boData[s] : [];
                 boData[s] = arr.map(r => normalizeBoRecord(r, s)).filter(r => r.score !== null);
               });
               fetched = {
-                txRows: json.txRows.map(normalizeTxRecord),
                 boData,
                 updatedAt: json.updatedAt || new Date().toLocaleString('vi-VN'),
                 sourceMode: 'Google Apps Script (doGet)'
@@ -4182,7 +4589,6 @@ function doGet(e) {
           fetched = await fetchViaGvizFallback();
         }
 
-        gvScoreState.txRows = fetched.txRows;
         gvScoreState.boData = fetched.boData;
         gvScoreState.updatedAt = fetched.updatedAt;
         gvScoreState.sourceMode = fetched.sourceMode;
@@ -4190,7 +4596,7 @@ function doGet(e) {
 
         const boTotal = GV_KNOWN_SETS.reduce((acc, s) => acc + (gvScoreState.boData[s] || []).length, 0);
         setGvScoresStatus(
-          `✅ Đã cập nhật lúc ${gvScoreState.updatedAt} • Nguồn: ${gvScoreState.sourceMode} • TX: ${gvScoreState.txRows.length} bài | BỘ 1/2/3: ${boTotal} bài.`,
+          `✅ Đã cập nhật lúc ${gvScoreState.updatedAt} • Nguồn: ${gvScoreState.sourceMode} • BỘ 1/2/3: ${boTotal} bài | Nhập tay cục bộ: ${gvManualScores.length} bài.`,
           'success'
         );
         renderGvScoresTab();
@@ -4198,7 +4604,7 @@ function doGet(e) {
       } catch (err) {
         gvScoreState.loaded = false;
         setGvScoresStatus(
-          '⚠️ Chưa tải được điểm từ Google Sheets. Vui lòng vào tab "Mã Google Apps Script" sao chép mã mới và Triển khai lại (Web app có hàm doGet), hoặc bật chia sẻ quyền Xem ("Bất kỳ ai có liên kết") cho Google Sheet.',
+          '⚠️ Chưa tải được điểm từ Google Sheets (BỘ 1 / BỘ 2 / BỘ 3). Vui lòng vào tab "Mã Google Apps Script" sao chép mã mới và Triển khai lại (Web app có hàm doGet), hoặc bật chia sẻ quyền Xem ("Bất kỳ ai có liên kết") cho Google Sheet. (Điểm nhập tay cục bộ vẫn sử dụng bình thường.)',
           'warning'
         );
         renderGvScoresTab();
@@ -4210,15 +4616,93 @@ function doGet(e) {
       }
     }
 
-    function getGvSourceRecords() {
-      if (gvFilters.dataSource === 'bo') {
+    function getGvSourceRecords(sourceOverride) {
+      const src = sourceOverride || gvFilters.dataSource;
+      const boList = () => {
         const list = [];
         GV_KNOWN_SETS.forEach(s => {
           (gvScoreState.boData[s] || []).forEach(r => list.push(r));
         });
         return list;
+      };
+      const manualList = () => gvManualScores.map(normalizeManualRecord);
+
+      if (src === 'manual') return manualList();
+      if (src === 'all_bo') return boList().concat(manualList());
+      return boList();
+    }
+
+    function getAvailableSetsForSource(sourceOverride) {
+      const src = sourceOverride || gvFilters.dataSource;
+      const includeDirect = src !== 'manual';
+      const includeManual = src === 'manual' || src === 'all_bo';
+      const records = getGvSourceRecords(src);
+      const list = [];
+      const seen = new Set();
+
+      if (includeDirect) {
+        GV_KNOWN_SETS.forEach(s => {
+          const key = makeSetKey('direct', s);
+          seen.add(key);
+          list.push({
+            key,
+            name: s,
+            originType: 'direct',
+            count: records.filter(r => r.setKey === key).length
+          });
+        });
+        records.forEach(r => {
+          if (r.originType === 'direct' && !seen.has(r.setKey)) {
+            seen.add(r.setKey);
+            list.push({
+              key: r.setKey,
+              name: r.examSet,
+              originType: 'direct',
+              count: records.filter(x => x.setKey === r.setKey).length
+            });
+          }
+        });
       }
-      return gvScoreState.txRows.slice();
+
+      if (includeManual) {
+        getUniqueManualSetNames().forEach(name => {
+          const key = makeSetKey('manual', name);
+          if (seen.has(key)) return;
+          seen.add(key);
+          list.push({
+            key,
+            name,
+            originType: 'manual',
+            count: records.filter(r => r.setKey === key).length
+          });
+        });
+      }
+
+      return list;
+    }
+
+    function getEffectiveStatsSetKeys(availableSets) {
+      const availKeys = availableSets.map(s => s.key);
+      if (!gvStatsState.useCustomSets) {
+        return availKeys;
+      }
+      return availKeys.filter(k => gvStatsState.selectedSetKeys.has(k));
+    }
+
+    function getAvailableClassesForStats() {
+      const classes = GV_KNOWN_CLASSES.slice();
+      getGvSourceRecords(gvStatsState.sourceMode).forEach(r => {
+        if (r.className && !classes.includes(r.className)) classes.push(r.className);
+      });
+      return classes;
+    }
+
+    function getEffectiveStatsClasses(availableClasses) {
+      const avail = availableClasses || getAvailableClassesForStats();
+      if (!gvStatsState.useCustomClasses) {
+        return avail;
+      }
+      return avail.filter(c => gvStatsState.selectedClasses.has(c));
     }
 
     function matchesGvScoreFilter(score) {
@@ -4248,14 +4732,26 @@ function doGet(e) {
       return true;
     }
 
-    function getFilteredGvRecords(ignoreExam, ignoreClass) {
+    function getFilteredGvRecords(ignoreExam, ignoreClass, allowedSetKeys, sourceOverride, allowedClasses) {
       const q = gvFilters.search.trim().toLowerCase();
-      return getGvSourceRecords().filter(r => {
-        if (!ignoreExam && gvFilters.examSet !== 'ALL' && r.examSet !== gvFilters.examSet) return false;
-        if (!ignoreClass && gvFilters.className !== 'ALL' && r.className !== gvFilters.className) return false;
+      return getGvSourceRecords(sourceOverride).filter(r => {
+        if (!ignoreExam) {
+          if (Array.isArray(allowedSetKeys)) {
+            if (!allowedSetKeys.includes(r.setKey)) return false;
+          } else if (gvFilters.examSet !== 'ALL' && r.setKey !== gvFilters.examSet) {
+            return false;
+          }
+        }
+        if (!ignoreClass) {
+          if (Array.isArray(allowedClasses)) {
+            if (!allowedClasses.includes(r.className)) return false;
+          } else if (gvFilters.className !== 'ALL' && r.className !== gvFilters.className) {
+            return false;
+          }
+        }
         if (!matchesGvScoreFilter(r.score)) return false;
         if (q) {
-          const hay = `${r.studentCode} ${r.className} ${r.fullName} ${r.examSet} ${r.examCode} ${r.testName}`.toLowerCase();
+          const hay = `${r.studentCode} ${r.className} ${r.fullName} ${r.examSet} ${r.examCode} ${r.testName} ${r.note || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -4351,18 +4847,41 @@ function doGet(e) {
       return 'fail';
     }
 
-    function getSetBadgeClass(setName) {
+    function getSetBadgeClass(setName, originType) {
+      if (originType === 'manual') return 'manual';
       if (setName === 'BỘ 1') return 'bo1';
       if (setName === 'BỘ 2') return 'bo2';
       if (setName === 'BỘ 3') return 'bo3';
       return 'other';
     }
 
-    function getActiveFilterDescription() {
+    function getSourceDisplayName(src) {
+      if (src === 'manual') return 'GV nhập tay (cục bộ)';
+      if (src === 'all_bo') return 'BỘ 1/2/3 trực tiếp + Nhập tay';
+      return 'HS trực tiếp (BỘ 1/2/3)';
+    }
+
+    function getActiveFilterDescription(forStats) {
       const parts = [];
-      parts.push(gvFilters.dataSource === 'tx' ? 'Nguồn: KET QUA KIEM TRA TX' : 'Nguồn: Sheet BỘ 1/2/3');
-      parts.push(gvFilters.examSet === 'ALL' ? 'Bộ đề: Tất cả' : `Bộ đề: ${gvFilters.examSet}`);
-      parts.push(gvFilters.className === 'ALL' ? 'Lớp: Tất cả' : `Lớp: ${gvFilters.className}`);
+      parts.push(`Nguồn: ${getSourceDisplayName(forStats ? gvStatsState.sourceMode : gvFilters.dataSource)}`);
+      if (!forStats) {
+        if (gvFilters.examSet === 'ALL') parts.push('Bộ đề: Tất cả');
+        else {
+          const parsed = parseSetKey(gvFilters.examSet);
+          parts.push(`Bộ đề: ${parsed.originType === 'manual' ? '✍️ ' : '⚡ '}${parsed.name}`);
+        }
+        parts.push(gvFilters.className === 'ALL' ? 'Lớp: Tất cả' : `Lớp: ${gvFilters.className}`);
+      } else {
+        const avail = getAvailableSetsForSource(gvStatsState.sourceMode);
+        const selected = getEffectiveStatsSetKeys(avail);
+        if (selected.length === avail.length && avail.length > 0) parts.push(`Bộ đề: Tất cả (${selected.length})`);
+        else parts.push(`Bộ đề: ${selected.length}/${avail.length} đã chọn`);
+        const availCls = getAvailableClassesForStats();
+        const selCls = getEffectiveStatsClasses(availCls);
+        if (selCls.length === availCls.length) parts.push(`Lớp: Tất cả (${selCls.length})`);
+        else if (selCls.length === 0) parts.push('Lớp: Chưa chọn');
+        else parts.push(`Lớp: ${selCls.join(', ')}`);
+      }
       if (gvFilters.scoreMode === 'GTE5') parts.push('Điểm: ≥ 5');
       else if (gvFilters.scoreMode === 'GT5') parts.push('Điểm: > 5');
       else if (gvFilters.scoreMode === 'LT5') parts.push('Điểm: < 5');
@@ -4377,7 +4896,33 @@ function doGet(e) {
       return parts.join(' • ');
     }
 
+    function populateExamFilterDropdown() {
+      const sel = document.getElementById('gv-filter-exam');
+      if (!sel) return;
+      const available = getAvailableSetsForSource();
+      const descMap = {
+        'BỘ 1': 'BỘ 1 — Bài 3 (10 câu)',
+        'BỘ 2': 'BỘ 2 — KTTX Bài 3 & 4',
+        'BỘ 3': 'BỘ 3 — Test nhanh 5 câu'
+      };
+      const prevVal = gvFilters.examSet;
+      let html = '<option value="ALL">Tất cả bộ đề / cột điểm</option>';
+      available.forEach(s => {
+        const label = s.originType === 'manual'
+          ? `✍️ [Nhập tay] ${s.name} (${s.count})`
+          : `⚡ [Trực tiếp] ${descMap[s.name] || s.name} (${s.count})`;
+        html += `<option value="${escapeHtml(s.key)}">${escapeHtml(label)}</option>`;
+      });
+      sel.innerHTML = html;
+      const validKeys = ['ALL'].concat(available.map(s => s.key));
+      if (!validKeys.includes(prevVal)) {
+        gvFilters.examSet = 'ALL';
+      }
+      sel.value = gvFilters.examSet;
+    }
+
     function syncFilterControlsUI() {
+      populateExamFilterDropdown();
       const setVal = (id, v) => { const el = document.getElementById(id); if (el && el.value !== v) el.value = v; };
       setVal('gv-filter-source', gvFilters.dataSource);
       setVal('gv-filter-exam', gvFilters.examSet);
@@ -4387,9 +4932,16 @@ function doGet(e) {
       setVal('gv-filter-score-val1', gvFilters.scoreVal1);
       setVal('gv-filter-score-val2', gvFilters.scoreVal2);
       setVal('gv-filter-search', gvFilters.search);
-      setVal('gv-stats-source-mirror', gvFilters.dataSource);
-      setVal('gv-stats-exam-mirror', gvFilters.examSet);
-      setVal('gv-stats-class-mirror', gvFilters.className);
+      setVal('gv-stats-source-mirror', gvStatsState.sourceMode);
+      const statsClsEl = document.getElementById('gv-stats-class-mirror');
+      if (statsClsEl) {
+        const availCls = getAvailableClassesForStats();
+        const selCls = getEffectiveStatsClasses(availCls);
+        let mirrorVal = 'MULTI';
+        if (selCls.length === availCls.length) mirrorVal = 'ALL';
+        else if (selCls.length === 1 && Array.from(statsClsEl.options).some(o => o.value === selCls[0])) mirrorVal = selCls[0];
+        if (statsClsEl.value !== mirrorVal) statsClsEl.value = mirrorVal;
+      }
 
       const customWrap = document.getElementById('gv-custom-score-wrap');
       const resetInline = document.getElementById('gv-reset-inline-wrap');
@@ -4408,17 +4960,20 @@ function doGet(e) {
       const sourceRecords = getGvSourceRecords();
       const filtered = sortGvRecords(getFilteredGvRecords(false, false));
       const stats = computeGvGroupStats(filtered);
+      const directCnt = filtered.filter(r => r.originType === 'direct').length;
+      const manualCnt = filtered.filter(r => r.originType === 'manual').length;
 
       const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
       setTxt('gv-kpi-count', String(filtered.length));
-      setTxt('gv-kpi-count-sub', `Tổng nguồn đang chọn: ${sourceRecords.length}`);
+      setTxt('gv-kpi-count-sub', `Trực tiếp: ${directCnt} • Nhập tay: ${manualCnt}`);
       setTxt('gv-kpi-avg', stats.avg !== null ? stats.avg.toFixed(2) : '—');
       setTxt('gv-kpi-median', `Trung vị: ${stats.median !== null ? stats.median.toFixed(2) : '—'}`);
       setTxt('gv-kpi-minmax', stats.count > 0 ? `${formatGvScore(stats.max)} / ${formatGvScore(stats.min)}` : '— / —');
       setTxt('gv-kpi-range-sub', stats.count > 0 ? `Chênh lệch: ${(stats.max - stats.min).toFixed(2)}` : 'Chênh lệch: —');
       setTxt('gv-kpi-pass', stats.count > 0 ? `${stats.pctPass.toFixed(1)}% (${stats.cntPass})` : '—');
       setTxt('gv-kpi-fail-sub', stats.count > 0 ? `Dưới 5: ${stats.cntFail} (${stats.pctFail.toFixed(1)}%)` : 'Dưới 5: —');
-      setTxt('gv-table-summary-text', `Đang hiển thị ${filtered.length} / ${sourceRecords.length} bài thi (${getActiveFilterDescription()})`);
+      setTxt('gv-origin-breakdown', `Đang xem: ⚡ ${directCnt} trực tiếp | ✍️ ${manualCnt} nhập tay`);
+      setTxt('gv-table-summary-text', `Đang hiển thị ${filtered.length} / ${sourceRecords.length} bài (${getActiveFilterDescription(false)})`);
 
       document.querySelectorAll('#tab-pane-scores thead th.sortable').forEach(th => {
         const arrow = th.querySelector('.gv-sort-arrow');
@@ -4432,38 +4987,44 @@ function doGet(e) {
 
       const tbody = document.getElementById('gv-scores-table-body');
       if (!tbody) return;
-      if (gvScoreState.loading && !gvScoreState.loaded) {
+      if (gvScoreState.loading && !gvScoreState.loaded && gvFilters.dataSource !== 'manual') {
         tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:24px; color:#0369a1;">⏳ Đang tải điểm từ Google Sheets...</td></tr>';
         return;
       }
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:#64748b;">${gvScoreState.loaded ? 'Không có bài thi nào khớp với bộ lọc hiện tại.' : 'Chưa tải được dữ liệu điểm từ Google Sheets.'}</td></tr>`;
+        const emptyMsg = gvFilters.dataSource === 'manual'
+          ? 'Chưa có điểm nhập tay nào khớp lọc. Vào tab <strong>✍️ Nhập Điểm Tay</strong> để thêm.'
+          : (gvScoreState.loaded ? 'Không có bài thi nào khớp với bộ lọc hiện tại.' : 'Chưa tải được dữ liệu điểm từ Google Sheets.');
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px; color:#64748b;">${emptyMsg}</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(r => {
+        const isManual = r.originType === 'manual';
         const sttStr = escapeHtml(formatGvStt(r.studentCode) || '—');
         const clsStr = escapeHtml(r.className || '—');
         const nameStr = escapeHtml(r.fullName || '—');
-        const setBadge = `<span class="gv-set-badge ${getSetBadgeClass(r.examSet)}">${escapeHtml(r.examSet)}</span>`;
+        const originBadge = isManual
+          ? '<span class="gv-origin-badge manual">✍️ Nhập tay</span>'
+          : '<span class="gv-origin-badge direct">⚡ Trực tiếp</span>';
+        const setBadge = `<div style="display:flex; flex-direction:column; gap:3px; align-items:flex-start;">
+          <span class="gv-set-badge ${getSetBadgeClass(r.examSet, r.originType)}">${escapeHtml(r.examSet)}</span>
+          ${originBadge}
+        </div>`;
         const scoreCell = r.score !== null
           ? `<span class="score-pill ${getScorePillClass(r.score)}">${escapeHtml(formatGvScore(r.score))}</span>`
           : '—';
         const finStr = escapeHtml(r.finishTime || '—');
-        const timeStr = escapeHtml(r.timeSpentFormatted || '—');
-        const violStr = r.violationsCount === null ? '—'
+        const timeStr = escapeHtml(isManual ? '—' : (r.timeSpentFormatted || '—'));
+        const violStr = (isManual || r.violationsCount === null) ? '—'
           : (r.violationsCount > 0 ? `<span style="color:#be123c; font-weight:800;">${r.violationsCount}</span>` : '<span style="color:#047857;">0</span>');
         let detailText = '';
-        if (gvFilters.dataSource === 'tx') {
-          const bits = [];
-          if (r.examCode) bits.push(`Mã: ${r.examCode}`);
-          bits.push(`NB:${r.correctNhanBiet} TH:${r.correctThongHieu} VD:${r.correctVanDung}`);
-          if (r.tfResultText) bits.push(`Đ/S: ${r.tfResultText}`);
-          detailText = bits.join(' | ');
+        if (isManual) {
+          detailText = r.note ? `Lưu cục bộ • ${r.note}` : 'Chỉ lưu cục bộ (không lên hệ thống)';
         } else {
           detailText = r.loginTime ? `Đăng nhập: ${r.loginTime}` : 'Điểm lần 1';
         }
-        return `<tr>
+        return `<tr class="${isManual ? 'gv-row-manual' : ''}">
           <td style="font-family:monospace; font-weight:700;">${sttStr}</td>
           <td style="font-weight:700;">${clsStr}</td>
           <td>${nameStr}</td>
@@ -4483,40 +5044,392 @@ function doGet(e) {
       return '"' + s.replace(/"/g, '""') + '"';
     }
 
-    function exportGvScoresCsv() {
-      const filtered = sortGvRecords(getFilteredGvRecords(false, false));
-      if (filtered.length === 0) {
-        alert('Không có dữ liệu điểm để xuất CSV.');
-        return;
-      }
-      const headers = ['STT', 'Lớp', 'Họ và tên', 'Bộ đề', 'Điểm', 'Thời gian nộp', 'Thời gian làm', 'Số lần vi phạm', 'Mã đề', 'Đúng Nhận biết', 'Đúng Thông hiểu', 'Đúng Vận dụng', 'Đúng/Sai'];
+    function exportCsvFile(filename, headers, rows) {
       const lines = [headers.map(csvCell).join(',')];
-      filtered.forEach(r => {
-        lines.push([
-          formatGvStt(r.studentCode),
-          r.className,
-          r.fullName,
-          r.examSet,
-          r.score !== null ? formatGvScore(r.score) : '',
-          r.finishTime,
-          r.timeSpentFormatted,
-          r.violationsCount === null ? '' : r.violationsCount,
-          r.examCode,
-          r.correctNhanBiet === null ? '' : r.correctNhanBiet,
-          r.correctThongHieu === null ? '' : r.correctThongHieu,
-          r.correctVanDung === null ? '' : r.correctVanDung,
-          r.tfResultText
-        ].map(csvCell).join(','));
-      });
+      rows.forEach(row => lines.push(row.map(csvCell).join(',')));
       const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      const stamp = new Date().toISOString().slice(0, 10);
-      a.download = `Diem_Hoc_Sinh_EduSecure_${stamp}.csv`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function exportGvScoresCsv() {
+      const filtered = sortGvRecords(getFilteredGvRecords(false, false));
+      if (filtered.length === 0) {
+        setGvScoresStatus('⚠️ Không có dữ liệu điểm phù hợp để xuất CSV.', 'warning');
+        return;
+      }
+      const headers = ['STT', 'Lớp', 'Họ và tên', 'Bộ đề / Cột điểm', 'Hình thức', 'Điểm', 'Thời gian nộp / lưu', 'Thời gian làm', 'Số lần vi phạm', 'Mã đề', 'Đúng Nhận biết', 'Đúng Thông hiểu', 'Đúng Vận dụng', 'Đúng/Sai / Ghi chú'];
+      const rows = filtered.map(r => [
+        formatGvStt(r.studentCode),
+        r.className,
+        r.fullName,
+        r.examSet,
+        r.originType === 'manual' ? 'GV nhập tay (cục bộ)' : 'HS làm trực tiếp',
+        r.score !== null ? formatGvScore(r.score) : '',
+        r.finishTime,
+        r.timeSpentFormatted,
+        r.violationsCount === null ? '' : r.violationsCount,
+        r.examCode,
+        r.correctNhanBiet === null ? '' : r.correctNhanBiet,
+        r.correctThongHieu === null ? '' : r.correctThongHieu,
+        r.correctVanDung === null ? '' : r.correctVanDung,
+        r.originType === 'manual' ? r.note : r.tfResultText
+      ]);
+      const stamp = new Date().toISOString().slice(0, 10);
+      exportCsvFile(`Diem_Hoc_Sinh_EduSecure_${stamp}.csv`, headers, rows);
+      setGvScoresStatus(`✅ Đã xuất CSV (${filtered.length} dòng, phân biệt rõ trực tiếp và nhập tay).`, 'success');
+    }
+
+    // =========================================================================
+    // MANUAL SCORE ENTRY (LOCAL STORAGE ONLY - NEVER SENT TO GOOGLE SHEETS)
+    // =========================================================================
+    function getValidManualAutoName(cls, sttNum) {
+      if (!cls || isNaN(sttNum) || sttNum < 1) return '';
+      return typeof formatStudentName === 'function'
+        ? formatStudentName(cls, sttNum)
+        : `Lớp ${cls} -${String(sttNum).padStart(2, '0')}`;
+    }
+
+    function updateManualSttHintAndName() {
+      const clsEl = document.getElementById('gv-manual-class');
+      const sttEl = document.getElementById('gv-manual-stt');
+      const nameEl = document.getElementById('gv-manual-name');
+      const hintEl = document.getElementById('gv-manual-stt-hint');
+      if (!clsEl || !sttEl || !nameEl) return;
+      const cls = clsEl.value;
+      const sttNum = parseInt(sttEl.value, 10);
+      if (!isNaN(sttNum) && sttNum >= 1) {
+        if (gvManualNameAuto || !nameEl.value.trim()) {
+          nameEl.value = getValidManualAutoName(cls, sttNum);
+          gvManualNameAuto = true;
+        }
+        const cfg = (typeof CLASS_CONFIG !== 'undefined' && CLASS_CONFIG[cls]) ? CLASS_CONFIG[cls] : null;
+        if (hintEl) {
+          if (cfg && Array.isArray(cfg.transferred) && cfg.transferred.includes(sttNum)) {
+            hintEl.style.color = '#c2410c';
+            hintEl.textContent = `⚠️ Lưu ý: STT ${formatGvStt(sttNum)} lớp ${cls} thuộc danh sách đã chuyển trường.`;
+          } else if (cfg && sttNum > cfg.total) {
+            hintEl.style.color = '#c2410c';
+            hintEl.textContent = `⚠️ Lưu ý: STT ${sttNum} vượt quá sĩ số cấu hình lớp ${cls} (${cfg.total}).`;
+          } else {
+            hintEl.style.color = '#047857';
+            hintEl.textContent = `Sẵn sàng lưu cục bộ (không gửi về hệ thống).`;
+          }
+        }
+      } else if (hintEl) {
+        hintEl.style.color = '#64748b';
+        hintEl.textContent = '';
+      }
+    }
+
+    function upsertManualScoreEntry(entry) {
+      const setName = String(entry.setName || '').trim();
+      const cls = normalizeGvClass(entry.className);
+      const stt = formatGvStt(entry.studentCode);
+      const existingIdx = gvManualScores.findIndex(m =>
+        m.setName === setName && m.className === cls && formatGvStt(m.studentCode) === stt
+      );
+      const nowStr = new Date().toLocaleString('vi-VN');
+      if (existingIdx !== -1) {
+        gvManualScores[existingIdx] = {
+          ...gvManualScores[existingIdx],
+          fullName: entry.fullName || gvManualScores[existingIdx].fullName,
+          score: entry.score,
+          note: entry.note !== undefined ? entry.note : gvManualScores[existingIdx].note,
+          enteredAt: nowStr
+        };
+        return 'updated';
+      }
+      gvManualScores.push({
+        id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        originType: 'manual',
+        setName,
+        studentCode: stt,
+        className: cls,
+        fullName: entry.fullName || getValidManualAutoName(cls, parseGvSttNum(stt)),
+        score: entry.score,
+        note: entry.note || '',
+        enteredAt: nowStr
+      });
+      return 'added';
+    }
+
+    function parseBulkManualLines(rawText, cls) {
+      const lines = String(rawText || '').split(/\r?\n/);
+      const cfg = (typeof CLASS_CONFIG !== 'undefined' && CLASS_CONFIG[cls]) ? CLASS_CONFIG[cls] : { total: 50, transferred: [] };
+      const transferred = Array.isArray(cfg.transferred) ? cfg.transferred : [];
+      const validStts = [];
+      for (let i = 1; i <= (cfg.total || 50); i++) {
+        if (!transferred.includes(i)) validStts.push(i);
+      }
+
+      let seqIdx = 0;
+      const entries = [];
+      const errors = [];
+
+      lines.forEach((line, idx) => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+
+        // Format A: single score only (e.g. "8.5" or "8,5")
+        const singleMatch = trimmed.match(/^(\d{1,2}(?:[.,]\d+)?)$/);
+        if (singleMatch) {
+          const sc = parseGvScore(singleMatch[1]);
+          if (sc === null || sc < 0 || sc > 10) {
+            errors.push(`Dòng ${idx + 1}: điểm "${trimmed}" không hợp lệ (0–10).`);
+            return;
+          }
+          const sttNum = validStts[seqIdx++] || (seqIdx);
+          entries.push({
+            studentCode: formatGvStt(sttNum),
+            className: cls,
+            fullName: getValidManualAutoName(cls, sttNum),
+            score: sc,
+            note: ''
+          });
+          return;
+        }
+
+        // Format B: STT + Score (+ optional note), separated by tab, comma+space, semicolon, or whitespace
+        const pairMatch = trimmed.match(/^(\d{1,2})[\t\s;|,]+(\d{1,2}(?:[.,]\d+)?)(?:[\t\s;|,]+(.*))?$/);
+        if (pairMatch) {
+          const sttNum = parseInt(pairMatch[1], 10);
+          const sc = parseGvScore(pairMatch[2]);
+          const note = (pairMatch[3] || '').trim();
+          if (isNaN(sttNum) || sttNum < 1) {
+            errors.push(`Dòng ${idx + 1}: STT không hợp lệ.`);
+            return;
+          }
+          if (sc === null || sc < 0 || sc > 10) {
+            errors.push(`Dòng ${idx + 1}: điểm "${pairMatch[2]}" ngoài khoảng 0–10.`);
+            return;
+          }
+          entries.push({
+            studentCode: formatGvStt(sttNum),
+            className: cls,
+            fullName: getValidManualAutoName(cls, sttNum),
+            score: sc,
+            note
+          });
+          return;
+        }
+
+        errors.push(`Dòng ${idx + 1}: không đọc được "${trimmed.slice(0, 30)}".`);
+      });
+
+      return { entries, errors };
+    }
+
+    function updateBulkPreview() {
+      const ta = document.getElementById('gv-manual-bulk-text');
+      const clsEl = document.getElementById('gv-manual-class');
+      const prevEl = document.getElementById('gv-manual-bulk-preview');
+      if (!ta || !clsEl || !prevEl) return;
+      if (!ta.value.trim()) {
+        prevEl.style.color = '#475569';
+        prevEl.textContent = 'Chưa có dữ liệu dán.';
+        return;
+      }
+      const { entries, errors } = parseBulkManualLines(ta.value, clsEl.value);
+      if (errors.length > 0) {
+        prevEl.style.color = '#c2410c';
+        prevEl.textContent = `Nhận diện ${entries.length} dòng hợp lệ, ${errors.length} dòng lỗi (${errors[0]})`;
+      } else {
+        prevEl.style.color = '#047857';
+        prevEl.textContent = `✅ Sẵn sàng thêm ${entries.length} học sinh vào lớp ${clsEl.value} (chỉ lưu cục bộ).`;
+      }
+    }
+
+    function getFilteredManualEntries() {
+      const setSel = document.getElementById('gv-manual-filter-set');
+      const clsSel = document.getElementById('gv-manual-filter-class');
+      const fSet = setSel ? setSel.value : 'ALL';
+      const fCls = clsSel ? clsSel.value : 'ALL';
+      return gvManualScores
+        .filter(m => (fSet === 'ALL' || m.setName === fSet) && (fCls === 'ALL' || m.className === fCls))
+        .sort((a, b) => {
+          const c = String(a.setName).localeCompare(String(b.setName), 'vi');
+          if (c !== 0) return c;
+          const cl = String(a.className).localeCompare(String(b.className), 'vi');
+          if (cl !== 0) return cl;
+          return (parseGvSttNum(a.studentCode) || 0) - (parseGvSttNum(b.studentCode) || 0);
+        });
+    }
+
+    function populateManualSetSuggestionsAndFilter() {
+      const names = getUniqueManualSetNames();
+      const datalist = document.getElementById('gv-manual-set-list');
+      if (datalist) {
+        const defaults = ['Nhập tay 1', 'KTTX Giấy', 'Điểm miệng', 'Kiểm tra 15 phút'];
+        const merged = [...new Set([...names, ...defaults])];
+        datalist.innerHTML = merged.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+      }
+      const filterSel = document.getElementById('gv-manual-filter-set');
+      if (filterSel) {
+        const prev = filterSel.value;
+        filterSel.innerHTML = '<option value="ALL">Tất cả bộ nhập tay</option>' +
+          names.map(n => `<option value="${escapeHtml(n)}">✍️ ${escapeHtml(n)}</option>`).join('');
+        filterSel.value = names.includes(prev) ? prev : 'ALL';
+      }
+    }
+
+    function renderGvManualTab() {
+      populateManualSetSuggestionsAndFilter();
+      const list = getFilteredManualEntries();
+      const badge = document.getElementById('gv-manual-count-badge');
+      if (badge) {
+        badge.textContent = `Hiển thị ${list.length} / ${gvManualScores.length} mục nhập tay (chỉ lưu cục bộ)`;
+      }
+      const tbody = document.getElementById('gv-manual-table-body');
+      if (!tbody) return;
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:22px; color:#64748b;">Chưa có điểm nhập tay nào khớp bộ lọc. Dữ liệu nhập tay chỉ lưu cục bộ trên trình duyệt này.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(m => `
+        <tr class="gv-row-manual">
+          <td>
+            <div style="display:flex; flex-direction:column; gap:2px; align-items:flex-start;">
+              <span class="gv-set-badge manual">${escapeHtml(m.setName)}</span>
+              <span class="gv-origin-badge manual">✍️ Nhập tay</span>
+            </div>
+          </td>
+          <td style="font-weight:700;">${escapeHtml(m.className)}</td>
+          <td style="font-family:monospace; font-weight:700;">${escapeHtml(formatGvStt(m.studentCode))}</td>
+          <td>${escapeHtml(m.fullName)}</td>
+          <td>
+            <input type="text" inputmode="decimal" class="gv-inline-score-inp" data-manual-id="${escapeHtml(m.id)}" value="${escapeHtml(formatGvScore(m.score))}" aria-label="Điểm nhập tay">
+          </td>
+          <td style="font-size:11px; color:#475569;">${escapeHtml(m.note || '—')}</td>
+          <td style="font-size:11px; color:#64748b; white-space:nowrap;">${escapeHtml(m.enteredAt || '')}</td>
+          <td style="text-align:center;">
+            <button type="button" class="gv-mini-btn danger gv-btn-del-manual" data-del-id="${escapeHtml(m.id)}">Xóa</button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.gv-inline-score-inp').forEach(inp => {
+        const saveEdit = () => {
+          const id = inp.getAttribute('data-manual-id');
+          const sc = parseGvScore(inp.value);
+          const item = gvManualScores.find(x => x.id === id);
+          if (!item) return;
+          if (sc === null || sc < 0 || sc > 10) {
+            inp.value = formatGvScore(item.score);
+            setGvManualStatus('⚠️ Điểm phải nằm trong khoảng từ 0 đến 10.', 'warning');
+            return;
+          }
+          if (Math.abs(item.score - sc) > 1e-6) {
+            item.score = sc;
+            item.enteredAt = new Date().toLocaleString('vi-VN');
+            saveGvManualScores();
+            inp.value = formatGvScore(sc);
+            setGvManualStatus(`✅ Đã cập nhật điểm cục bộ cho ${item.fullName} (${item.setName}: ${formatGvScore(sc)}). Không gửi về hệ thống.`, 'success');
+            renderGvScoresTab();
+            if (gvCurrentTab === 'stats') renderGvStatsTab();
+          }
+        };
+        inp.addEventListener('blur', saveEdit);
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+      });
+
+      tbody.querySelectorAll('.gv-btn-del-manual').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-id');
+          gvManualScores = gvManualScores.filter(x => x.id !== id);
+          saveGvManualScores();
+          setGvManualStatus('🗑️ Đã xóa 1 mục điểm nhập tay cục bộ.', '');
+          renderGvManualTab();
+          renderGvScoresTab();
+          if (gvCurrentTab === 'stats') renderGvStatsTab();
+        });
+      });
+    }
+
+    function setManualSubMode(mode) {
+      gvManualMode = mode;
+      const bSingle = document.getElementById('btn-gv-manual-mode-single');
+      const bBulk = document.getElementById('btn-gv-manual-mode-bulk');
+      const pSingle = document.getElementById('gv-manual-single-box');
+      const pBulk = document.getElementById('gv-manual-bulk-box');
+      if (bSingle) bSingle.className = mode === 'single' ? 'btn btn-primary' : 'btn btn-secondary';
+      if (bBulk) bBulk.className = mode === 'bulk' ? 'btn btn-primary' : 'btn btn-secondary';
+      if (pSingle) pSingle.classList.toggle('hidden', mode !== 'single');
+      if (pBulk) pBulk.classList.toggle('hidden', mode !== 'bulk');
+    }
+
+    function renderStatsSetCheckboxes() {
+      const container = document.getElementById('gv-stats-sets-list');
+      if (!container) return;
+      const available = getAvailableSetsForSource(gvStatsState.sourceMode);
+      if (available.length === 0) {
+        container.innerHTML = '<span style="font-size:11px; color:#64748b;">Chưa có bộ đề hoặc cột điểm nhập tay nào trong nguồn này.</span>';
+        return;
+      }
+      const effectiveKeys = new Set(getEffectiveStatsSetKeys(available));
+      const selectedClasses = getEffectiveStatsClasses(getAvailableClassesForStats());
+      const recordsInClasses = getGvSourceRecords(gvStatsState.sourceMode).filter(r =>
+        selectedClasses.includes(r.className) && matchesGvScoreFilter(r.score)
+      );
+      container.innerHTML = available.map(s => {
+        const checked = effectiveKeys.has(s.key) ? 'checked' : '';
+        const cls = s.originType === 'manual' ? 'manual' : 'direct';
+        const icon = s.originType === 'manual' ? '✍️' : '⚡';
+        const originTag = s.originType === 'manual' ? 'Nhập tay' : 'Trực tiếp';
+        const cntInCls = recordsInClasses.filter(r => r.setKey === s.key).length;
+        return `<label class="gv-set-chip ${cls}" title="${escapeHtml(originTag + ' • ' + cntInCls + '/' + s.count + ' bài trong các lớp đã chọn')}">
+          <input type="checkbox" class="gv-stats-set-cb" value="${escapeHtml(s.key)}" ${checked}>
+          <span>${icon} ${escapeHtml(s.name)} <span style="opacity:0.75; font-weight:600;">(${originTag} • ${cntInCls})</span></span>
+        </label>`;
+      }).join('');
+
+      container.querySelectorAll('input.gv-stats-set-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (!gvStatsState.useCustomSets) {
+            gvStatsState.useCustomSets = true;
+            gvStatsState.selectedSetKeys = new Set(available.map(s => s.key));
+          }
+          if (cb.checked) gvStatsState.selectedSetKeys.add(cb.value);
+          else gvStatsState.selectedSetKeys.delete(cb.value);
+          renderGvStatsTab();
+        });
+      });
+    }
+
+    function renderStatsClassCheckboxes() {
+      const container = document.getElementById('gv-stats-classes-list');
+      if (!container) return;
+      const availableClasses = getAvailableClassesForStats();
+      const effectiveClasses = new Set(getEffectiveStatsClasses(availableClasses));
+      const availableSets = getAvailableSetsForSource(gvStatsState.sourceMode);
+      const selectedSetKeys = getEffectiveStatsSetKeys(availableSets);
+      const recordsInSets = getFilteredGvRecords(false, true, selectedSetKeys, gvStatsState.sourceMode);
+
+      container.innerHTML = availableClasses.map(clsName => {
+        const checked = effectiveClasses.has(clsName) ? 'checked' : '';
+        const cnt = recordsInSets.filter(r => r.className === clsName).length;
+        return `<label class="gv-set-chip cls" title="Lớp ${escapeHtml(clsName)} • ${cnt} bài thuộc các bộ đã chọn">
+          <input type="checkbox" class="gv-stats-class-cb" value="${escapeHtml(clsName)}" ${checked}>
+          <span>${escapeHtml(clsName)} <span style="opacity:0.75; font-weight:600;">(${cnt})</span></span>
+        </label>`;
+      }).join('');
+
+      container.querySelectorAll('input.gv-stats-class-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (!gvStatsState.useCustomClasses) {
+            gvStatsState.useCustomClasses = true;
+            gvStatsState.selectedClasses = new Set(availableClasses);
+          }
+          if (cb.checked) gvStatsState.selectedClasses.add(cb.value);
+          else gvStatsState.selectedClasses.delete(cb.value);
+          renderGvStatsTab();
+        });
+      });
     }
 
     function getStatsSelectedSeries(scale) {
@@ -4530,9 +5443,17 @@ function doGet(e) {
     function buildChartSpec() {
       const modeEl = document.getElementById('gv-stats-chart-mode');
       const scaleEl = document.getElementById('gv-stats-scale');
-      const mode = modeEl ? modeEl.value : 'dist_10';
+      const classSetMetricEl = document.getElementById('gv-stats-classset-metric');
+      const mode = modeEl ? modeEl.value : 'cmp_sets';
       const scale = scaleEl ? scaleEl.value : 'score';
-      const filtered = getFilteredGvRecords(false, false);
+      const csMetric = classSetMetricEl ? classSetMetricEl.value : 'avg';
+      const srcMode = gvStatsState.sourceMode;
+      const availableSets = getAvailableSetsForSource(srcMode);
+      const selectedKeys = getEffectiveStatsSetKeys(availableSets);
+      const availableClasses = getAvailableClassesForStats();
+      const selectedClasses = getEffectiveStatsClasses(availableClasses);
+      const filtered = getFilteredGvRecords(false, false, selectedKeys, srcMode, selectedClasses);
+      const hasManualData = filtered.some(r => r.originType === 'manual');
 
       const SERIES_META = {
         avg: { label: 'Điểm TB', color: '#0284c7', unit: '' },
@@ -4547,6 +5468,96 @@ function doGet(e) {
         cntFail: { label: 'Số bài < 5', color: '#e11d48', unit: '' }
       };
 
+      const CLASS_COLOR_MAP = {
+        '10C05': '#60A5D8',
+        '10C06': '#9085DE',
+        '10C07': '#52BE9B',
+        '10C08': '#E89292'
+      };
+      const CLASS_COLORS_FALLBACK = ['#72C4C8', '#A99AE8', '#7AD19D', '#8AA8EA'];
+
+      if (mode === 'cmp_class_sets') {
+        const selectedMeta = availableSets.filter(s => selectedKeys.includes(s.key));
+        const METRIC_INFO = {
+          avg: { title: 'ĐIỂM TRUNG BÌNH', yMax: 10, yUnit: '', isFloat: true },
+          median: { title: 'TRUNG VỊ', yMax: 10, yUnit: '', isFloat: true },
+          pctPass: { title: 'TỶ LỆ ĐẠT ≥ 5 (%)', yMax: 100, yUnit: '%', isFloat: true },
+          pctGood: { title: 'TỶ LỆ GIỎI ≥ 8 (%)', yMax: 100, yUnit: '%', isFloat: true },
+          pctFail: { title: 'TỶ LỆ DƯỚI 5 (%)', yMax: 100, yUnit: '%', isFloat: true },
+          count: { title: 'SỐ LƯỢNG BÀI THI', yMax: 4, yUnit: ' bài', isFloat: false }
+        };
+        const mInfo = METRIC_INFO[csMetric] || METRIC_INFO.avg;
+        const summaryRows = [];
+        selectedMeta.forEach(meta => {
+          selectedClasses.forEach(clsName => {
+            const sub = filtered.filter(r => r.className === clsName && r.setKey === meta.key);
+            summaryRows.push({
+              name: `${meta.name} — Lớp ${clsName}`,
+              originType: meta.originType,
+              stats: computeGvGroupStats(sub)
+            });
+          });
+        });
+
+        let fbIdx = 0;
+        const series = selectedClasses.map(clsName => {
+          const color = CLASS_COLOR_MAP[clsName] || CLASS_COLORS_FALLBACK[fbIdx++ % CLASS_COLORS_FALLBACK.length];
+          return {
+            label: `Lớp ${clsName}`,
+            color,
+            isManualSeries: false,
+            values: selectedMeta.map(meta => {
+              const sub = filtered.filter(r => r.className === clsName && r.setKey === meta.key);
+              const st = computeGvGroupStats(sub);
+              const val = st[csMetric];
+              if (val === null || val === undefined || isNaN(val)) return 0;
+              return csMetric === 'count' ? val : Number(val.toFixed(2));
+            })
+          };
+        });
+
+        let yMax = mInfo.yMax;
+        if (csMetric === 'count') {
+          const maxVal = Math.max(0, ...series.flatMap(s => s.values));
+          yMax = Math.max(4, Math.ceil(maxVal * 1.2));
+        }
+
+        const xLabels = selectedMeta.map(meta => {
+          const shortName = meta.name.length > 18 ? meta.name.slice(0, 17) + '…' : meta.name;
+          return (meta.originType === 'manual' ? '✍️ ' : '⚡ ') + shortName;
+        });
+
+        const deltaMatrix = {
+          sets: selectedMeta.map(meta => ({
+            key: meta.key,
+            name: meta.name,
+            originType: meta.originType
+          })),
+          rows: selectedClasses.map(clsName => {
+            const avgs = selectedMeta.map(meta => {
+              const sub = filtered.filter(r => r.className === clsName && r.setKey === meta.key);
+              const st = computeGvGroupStats(sub);
+              return st.count > 0 ? st.avg : null;
+            });
+            return { className: clsName, avgs };
+          })
+        };
+
+        return {
+          title: `SO SÁNH ${mInfo.title} GIỮA CÁC LỚP QUA TỪNG BỘ ĐÁNH GIÁ`,
+          labels: xLabels,
+          groupIsManual: selectedMeta.map(meta => meta.originType === 'manual'),
+          series,
+          yMax,
+          yUnit: mInfo.yUnit,
+          isFloat: mInfo.isFloat,
+          emptyReason: selectedMeta.length === 0 ? 'sets' : (selectedClasses.length === 0 ? 'classes' : 'data'),
+          hasManualData: hasManualData || selectedMeta.some(m => m.originType === 'manual'),
+          summaryRows,
+          deltaMatrix
+        };
+      }
+
       if (mode === 'dist_10') {
         const bins = [];
         const labels = [];
@@ -4559,19 +5570,25 @@ function doGet(e) {
           const idx = r.score >= 10 ? 9 : Math.max(0, Math.min(9, Math.floor(r.score)));
           bins[idx]++;
         });
+        const hasDirect = filtered.some(r => r.originType === 'direct');
+        const originLabel = hasDirect && hasManualData ? 'mixed' : (hasManualData ? 'manual' : 'direct');
         return {
           title: 'PHỔ ĐIỂM HỌC SINH (THANG 0 → 10)',
           labels,
-          series: [{ label: 'Số bài thi', color: '#0284c7', values: bins }],
+          series: [{ label: 'Số bài thi', color: hasManualData && !hasDirect ? '#ea580c' : '#0284c7', values: bins }],
           yMax: Math.max(4, Math.ceil(Math.max(...bins, 0) * 1.2)),
           yUnit: ' bài',
-          summaryRows: [{ name: 'Đang lọc', stats: computeGvGroupStats(filtered) }]
+          emptyReason: selectedKeys.length === 0 ? 'sets' : (selectedClasses.length === 0 ? 'classes' : 'data'),
+          hasManualData,
+          summaryRows: [{ name: 'Các bộ & lớp đang chọn', originType: originLabel, stats: computeGvGroupStats(filtered) }]
         };
       }
 
       if (mode === 'dist_tier') {
         const st = computeGvGroupStats(filtered);
         const vals = [st.cntGood, st.cntFair, st.cntPassOnly, st.cntFail];
+        const hasDirect = filtered.some(r => r.originType === 'direct');
+        const originLabel = hasDirect && hasManualData ? 'mixed' : (hasManualData ? 'manual' : 'direct');
         return {
           title: 'PHÂN BỐ XẾP LOẠI ĐIỂM SỐ',
           labels: ['Giỏi (≥ 8)', 'Khá (6.5–7.9)', 'Đạt (5–6.4)', 'Dưới 5 (< 5)'],
@@ -4582,7 +5599,9 @@ function doGet(e) {
           }],
           yMax: Math.max(4, Math.ceil(Math.max(...vals, 0) * 1.2)),
           yUnit: ' bài',
-          summaryRows: [{ name: 'Đang lọc', stats: st }]
+          emptyReason: selectedKeys.length === 0 ? 'sets' : (selectedClasses.length === 0 ? 'classes' : 'data'),
+          hasManualData,
+          summaryRows: [{ name: 'Các bộ & lớp đang chọn', originType: originLabel, stats: st }]
         };
       }
 
@@ -4590,6 +5609,8 @@ function doGet(e) {
         const st = computeGvGroupStats(filtered);
         const labels = ['Điểm TB', 'Trung vị', 'Cao nhất', 'Thấp nhất'];
         const values = st.count > 0 ? [Number(st.avg.toFixed(2)), Number(st.median.toFixed(2)), Number(st.max.toFixed(2)), Number(st.min.toFixed(2))] : [0, 0, 0, 0];
+        const hasDirect = filtered.some(r => r.originType === 'direct');
+        const originLabel = hasDirect && hasManualData ? 'mixed' : (hasManualData ? 'manual' : 'direct');
         return {
           title: 'SO SÁNH CÁC CỘT THỐNG KÊ ĐIỂM (THANG 10)',
           labels,
@@ -4601,25 +5622,44 @@ function doGet(e) {
           yMax: 10,
           yUnit: '',
           isFloat: true,
-          summaryRows: [{ name: 'Đang lọc', stats: st }]
+          emptyReason: selectedKeys.length === 0 ? 'sets' : (selectedClasses.length === 0 ? 'classes' : 'data'),
+          hasManualData,
+          summaryRows: [{ name: 'Các bộ & lớp đang chọn', originType: originLabel, stats: st }]
         };
       }
 
       // cmp_sets or cmp_classes
       const isSets = mode === 'cmp_sets';
-      const baseRecords = isSets ? getFilteredGvRecords(true, false) : getFilteredGvRecords(false, true);
-      const groups = isSets ? GV_KNOWN_SETS.slice() : GV_KNOWN_CLASSES.slice();
-      if (isSets && baseRecords.some(r => r.examSet === 'KHÁC')) groups.push('KHÁC');
-      if (!isSets) {
-        baseRecords.forEach(r => {
-          if (r.className && !groups.includes(r.className)) groups.push(r.className);
-        });
-      }
+      let summaryRows = [];
+      let labelList = [];
 
-      const summaryRows = groups.map(g => {
-        const sub = baseRecords.filter(r => (isSets ? r.examSet : r.className) === g);
-        return { name: isSets ? g : `Lớp ${g}`, stats: computeGvGroupStats(sub) };
-      });
+      if (isSets) {
+        const selectedMeta = availableSets.filter(s => selectedKeys.includes(s.key));
+        summaryRows = selectedMeta.map(meta => {
+          const sub = filtered.filter(r => r.setKey === meta.key);
+          return {
+            name: meta.name,
+            originType: meta.originType,
+            stats: computeGvGroupStats(sub)
+          };
+        });
+        labelList = summaryRows.map(r => {
+          const shortName = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+          return (r.originType === 'manual' ? '✍️ ' : '⚡ ') + shortName;
+        });
+      } else {
+        summaryRows = selectedClasses.map(g => {
+          const sub = filtered.filter(r => r.className === g);
+          const hasD = sub.some(r => r.originType === 'direct');
+          const hasM = sub.some(r => r.originType === 'manual');
+          return {
+            name: `Lớp ${g}`,
+            originType: hasD && hasM ? 'mixed' : (hasM ? 'manual' : 'direct'),
+            stats: computeGvGroupStats(sub)
+          };
+        });
+        labelList = summaryRows.map(r => r.name);
+      }
 
       const activeKeys = getStatsSelectedSeries(scale);
       const series = activeKeys.map(k => ({
@@ -4642,12 +5682,15 @@ function doGet(e) {
       }
 
       return {
-        title: isSets ? 'SO SÁNH CÁC CỘT ĐIỂM THEO BỘ ĐỀ' : 'SO SÁNH CÁC CỘT ĐIỂM THEO LỚP',
-        labels: summaryRows.map(r => r.name),
+        title: isSets ? 'SO SÁNH CÁC BỘ ĐỀ / CỘT ĐIỂM ĐÃ CHỌN' : 'SO SÁNH CÁC CỘT ĐIỂM THEO LỚP ĐÃ CHỌN',
+        labels: labelList,
+        groupIsManual: summaryRows.map(r => r.originType === 'manual'),
         series,
         yMax,
         yUnit,
         isFloat: scale !== 'count',
+        emptyReason: selectedKeys.length === 0 ? 'sets' : (selectedClasses.length === 0 ? 'classes' : 'data'),
+        hasManualData: hasManualData || summaryRows.some(r => r.originType === 'manual' && r.stats.count > 0),
         summaryRows
       };
     }
@@ -4671,31 +5714,38 @@ function doGet(e) {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, cssW, cssH);
 
-      // Header title & subtitle
+      // Header title (customizable by teacher; source subtitle line intentionally removed)
+      const displayTitle = (gvStatsState.customTitle || '').trim() || spec.title;
       ctx.textAlign = 'center';
       ctx.fillStyle = '#0f172a';
       ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(spec.title, cssW / 2, 26);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      const subText = getActiveFilterDescription().slice(0, 110);
-      ctx.fillText(subText, cssW / 2, 44);
+      ctx.fillText(displayTitle, cssW / 2, 28, cssW - 36);
 
       const totalCount = spec.summaryRows.reduce((a, r) => a + r.stats.count, 0);
-      if (totalCount === 0) {
+      if (spec.labels.length === 0 || spec.series.length === 0 || totalCount === 0) {
         ctx.fillStyle = '#94a3b8';
         ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-        ctx.fillText(gvScoreState.loaded ? 'Không có dữ liệu phù hợp bộ lọc để vẽ biểu đồ.' : 'Chưa tải dữ liệu điểm từ Google Sheets.', cssW / 2, cssH / 2 + 8);
+        let msg = 'Không có dữ liệu phù hợp bộ lọc để vẽ biểu đồ.';
+        if (spec.emptyReason === 'sets') msg = 'Hãy tick chọn ít nhất 1 bộ đề / cột điểm ở phía trên để vẽ biểu đồ.';
+        else if (spec.emptyReason === 'classes') msg = 'Hãy tick chọn ít nhất 1 đơn vị lớp ở phía trên để vẽ biểu đồ.';
+        else if (!gvScoreState.loaded && gvStatsState.sourceMode !== 'manual') msg = 'Chưa tải dữ liệu điểm từ Google Sheets.';
+        ctx.fillText(msg, cssW / 2, cssH / 2 + 8);
         return;
       }
 
       // Legend if multiple series
       const hasMultiLegend = spec.series.length > 1;
-      const topPad = hasMultiLegend ? 84 : 64;
-      const bottomPad = 48;
+      const topPad = hasMultiLegend ? 72 : 48;
       const leftPad = 52;
       const rightPad = 20;
+      const footerLeftText = spec.hasManualData ? '✍️ Bao gồm điểm Nhập tay (chỉ lưu cục bộ — không gửi lên hệ thống)' : '';
+      const footerRightText = `EduSecure • Công nghệ 10 • Xuất lúc ${new Date().toLocaleString('vi-VN')}`;
+      ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const fLeftW = footerLeftText ? ctx.measureText(footerLeftText).width : 0;
+      ctx.font = '600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const fRightW = ctx.measureText(footerRightText).width;
+      const stackFooter = Boolean(footerLeftText) && (fLeftW + fRightW + 18 > cssW - leftPad - rightPad);
+      const bottomPad = stackFooter ? 60 : 50;
       const plotW = cssW - leftPad - rightPad;
       const plotH = cssH - topPad - bottomPad;
 
@@ -4704,7 +5754,7 @@ function doGet(e) {
         const items = spec.series.map(s => ({ label: s.label, color: s.color, w: ctx.measureText(s.label).width + 26 }));
         const totalLW = items.reduce((a, it) => a + it.w, 0);
         let lx = Math.max(16, (cssW - totalLW) / 2);
-        const ly = 64;
+        const ly = 51;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         items.forEach(it => {
@@ -4751,6 +5801,7 @@ function doGet(e) {
         const groupCenter = leftPad + groupSlot * g + groupSlot / 2;
         const totalBarsW = barW * seriesCount + gap * (seriesCount - 1);
         let bx = groupCenter - totalBarsW / 2;
+        const isManualGroup = Boolean(spec.groupIsManual && spec.groupIsManual[g]);
 
         for (let s = 0; s < seriesCount; s++) {
           const ser = spec.series[s];
@@ -4761,6 +5812,16 @@ function doGet(e) {
 
           ctx.fillStyle = barColor;
           ctx.fillRect(bx, by, barW, barH);
+
+          // Dashed warm outline on manual-set bars for instant visual distinction
+          if ((isManualGroup || ser.isManualSeries) && barH > 0) {
+            ctx.save();
+            ctx.strokeStyle = '#C25E28';
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([4, 2]);
+            ctx.strokeRect(bx + 0.8, by + 0.8, Math.max(0, barW - 1.6), Math.max(0, barH - 1.6));
+            ctx.restore();
+          }
 
           // Value label above bar
           if (val > 0 || seriesCount === 1) {
@@ -4774,48 +5835,84 @@ function doGet(e) {
         }
 
         // X-axis label
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = isManualGroup ? '#9a3412' : '#334155';
         ctx.textAlign = 'center';
         ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctx.fillText(spec.labels[g], groupCenter, topPad + plotH + 18);
       }
 
-      // Subtle footer stamp
-      ctx.fillStyle = '#94a3b8';
-      ctx.textAlign = 'right';
-      ctx.font = '600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(`EduSecure • Công nghệ 10 • Xuất lúc ${new Date().toLocaleString('vi-VN')}`, cssW - rightPad, cssH - 10);
+      // Footer notes (auto-stacks cleanly if narrow so texts never overlap)
+      if (stackFooter) {
+        ctx.fillStyle = '#c2410c';
+        ctx.textAlign = 'center';
+        ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(footerLeftText, cssW / 2, cssH - 21);
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'center';
+        ctx.font = '600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(footerRightText, cssW / 2, cssH - 7);
+      } else {
+        if (footerLeftText) {
+          ctx.fillStyle = '#c2410c';
+          ctx.textAlign = 'left';
+          ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillText(footerLeftText, leftPad, cssH - 10);
+        }
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'right';
+        ctx.font = '600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(footerRightText, cssW - rightPad, cssH - 10);
+      }
+    }
+
+    function renderOriginBadgeHtml(originType) {
+      if (originType === 'manual') return '<span class="gv-origin-badge manual">✍️ Nhập tay</span>';
+      if (originType === 'mixed') return '<span class="gv-origin-badge direct">⚡</span> <span class="gv-origin-badge manual">✍️ Kết hợp</span>';
+      return '<span class="gv-origin-badge direct">⚡ Trực tiếp</span>';
     }
 
     function renderGvStatsTab() {
       syncFilterControlsUI();
+      renderStatsSetCheckboxes();
+      renderStatsClassCheckboxes();
       const modeEl = document.getElementById('gv-stats-chart-mode');
       const scaleEl = document.getElementById('gv-stats-scale');
-      const mode = modeEl ? modeEl.value : 'dist_10';
+      const mode = modeEl ? modeEl.value : 'cmp_sets';
       const scale = scaleEl ? scaleEl.value : 'score';
       const isCmp = mode === 'cmp_sets' || mode === 'cmp_classes';
+      const isClassSets = mode === 'cmp_class_sets';
 
       const scaleField = document.getElementById('gv-stats-scale-field');
       const cmpWrap = document.getElementById('gv-cmp-cols-wrap');
+      const csMetricField = document.getElementById('gv-stats-classset-metric-field');
       if (scaleField) scaleField.classList.toggle('hidden', !isCmp);
       if (cmpWrap) cmpWrap.classList.toggle('hidden', !isCmp);
+      if (csMetricField) csMetricField.classList.toggle('hidden', !isClassSets);
 
       document.querySelectorAll('#gv-cmp-cols-wrap .gv-cmp-chip').forEach(chip => {
         chip.classList.toggle('hidden', chip.getAttribute('data-scale') !== scale);
       });
 
       const activeDesc = document.getElementById('gv-stats-active-filter');
-      if (activeDesc) activeDesc.textContent = getActiveFilterDescription();
+      if (activeDesc) activeDesc.textContent = getActiveFilterDescription(true);
 
       const spec = buildChartSpec();
       drawGvChart(spec);
 
       const tbody = document.getElementById('gv-stats-summary-body');
       if (!tbody) return;
+      if (spec.summaryRows.length === 0) {
+        const emptyMsg = spec.emptyReason === 'classes'
+          ? 'Chưa chọn đơn vị lớp nào để thống kê.'
+          : 'Chưa chọn bộ đề nào để so sánh.';
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:18px; color:#64748b;">${emptyMsg}</td></tr>`;
+        return;
+      }
       tbody.innerHTML = spec.summaryRows.map(row => {
         const st = row.stats;
-        return `<tr>
-          <td style="font-weight:800; color:#0369a1;">${escapeHtml(row.name)}</td>
+        return `<tr class="${row.originType === 'manual' ? 'gv-row-manual' : ''}">
+          <td style="font-weight:800; color:${row.originType === 'manual' ? '#9a3412' : '#0369a1'};">${escapeHtml(row.name)}</td>
+          <td>${renderOriginBadgeHtml(row.originType)}</td>
           <td>${st.count}</td>
           <td style="font-weight:700;">${st.avg !== null ? st.avg.toFixed(2) : '—'}</td>
           <td>${st.median !== null ? st.median.toFixed(2) : '—'}</td>
@@ -4825,19 +5922,138 @@ function doGet(e) {
           <td style="color:#be123c; font-weight:700;">${st.count > 0 ? `${st.cntFail} (${st.pctFail.toFixed(1)}%)` : '—'}</td>
         </tr>`;
       }).join('');
+
+      renderStatsDeltaTable(isClassSets ? spec.deltaMatrix : null);
+    }
+
+    function formatDeltaBadgeHtml(curr, prev) {
+      if (curr === null || prev === null || isNaN(curr) || isNaN(prev)) {
+        return '<div style="font-size:10px; color:#94a3b8; margin-top:2px;">—</div>';
+      }
+      const diff = curr - prev;
+      if (Math.abs(diff) < 0.005) {
+        return '<div class="gv-delta-badge flat">▬ 0.00</div>';
+      }
+      if (diff > 0) {
+        return `<div class="gv-delta-badge up">▲ +${diff.toFixed(2)}</div>`;
+      }
+      return `<div class="gv-delta-badge down">▼ ${diff.toFixed(2)}</div>`;
+    }
+
+    function renderStatsDeltaTable(deltaMatrix) {
+      const wrap = document.getElementById('gv-stats-delta-wrap');
+      const content = document.getElementById('gv-stats-delta-content');
+      if (!wrap || !content) return;
+      if (!deltaMatrix) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      const sets = deltaMatrix.sets || [];
+      const rows = deltaMatrix.rows || [];
+      if (rows.length === 0) {
+        content.innerHTML = '<div style="font-size:11.5px; color:#64748b; padding:6px 0;">Hãy tick chọn ít nhất 1 đơn vị lớp ở phía trên để xem bảng tăng/giảm điểm trung bình.</div>';
+        return;
+      }
+      if (sets.length < 2) {
+        content.innerHTML = '<div style="font-size:11.5px; color:#64748b; padding:6px 0;">Hãy chọn từ <strong>2 bộ đánh giá trở lên</strong> ở phía trên để tính mức tăng / giảm điểm trung bình so với bộ trước đó.</div>';
+        return;
+      }
+
+      const headCols = sets.map((s, idx) => {
+        const icon = s.originType === 'manual' ? '✍️ ' : '⚡ ';
+        const thCls = s.originType === 'manual' ? 'gv-delta-th-manual' : '';
+        const sub = idx === 0 ? 'Mốc đầu' : `so với ${sets[idx - 1].name}`;
+        return `<th class="${thCls}" style="text-align:center;">
+          <div>${icon}${escapeHtml(s.name)}</div>
+          <div style="font-size:9.5px; font-weight:600; opacity:0.8; margin-top:1px;">(${escapeHtml(sub)})</div>
+        </th>`;
+      }).join('');
+
+      const overallTh = `<th style="text-align:center; background:#f0f9ff; color:#0369a1;">
+        <div>Chung</div>
+        <div style="font-size:9.5px; font-weight:600; opacity:0.8; margin-top:1px;">(Đầu → Cuối)</div>
+      </th>`;
+
+      const bodyRows = rows.map(row => {
+        const cells = row.avgs.map((avg, idx) => {
+          const scoreStr = avg !== null ? avg.toFixed(2) : '—';
+          const badge = idx === 0
+            ? '<div style="font-size:9.5px; color:#64748b; margin-top:2px;">Mốc so sánh</div>'
+            : formatDeltaBadgeHtml(avg, row.avgs[idx - 1]);
+          return `<td style="text-align:center;">
+            <div style="font-weight:800; font-family:monospace; font-size:12.5px; color:#0f172a;">${scoreStr}</div>
+            ${badge}
+          </td>`;
+        }).join('');
+        const firstValid = row.avgs[0];
+        const lastValid = row.avgs[row.avgs.length - 1];
+        const overallCell = `<td style="text-align:center; background:#f8fafc;">${formatDeltaBadgeHtml(lastValid, firstValid)}</td>`;
+        return `<tr>
+          <td style="font-weight:800; color:#5b21b6; white-space:nowrap;">Lớp ${escapeHtml(row.className)}</td>
+          ${cells}
+          ${overallCell}
+        </tr>`;
+      }).join('');
+
+      // Overall mean row across the selected classes that have scores in each assessment
+      const classMeanAvgs = sets.map((_, idx) => {
+        const vals = rows.map(r => r.avgs[idx]).filter(v => v !== null && !isNaN(v));
+        if (vals.length === 0) return null;
+        return vals.reduce((a, b) => a + b, 0) / vals.length;
+      });
+      const meanCells = classMeanAvgs.map((avg, idx) => {
+        const scoreStr = avg !== null ? avg.toFixed(2) : '—';
+        const badge = idx === 0
+          ? '<div style="font-size:9.5px; color:#64748b; margin-top:2px;">Mốc so sánh</div>'
+          : formatDeltaBadgeHtml(avg, classMeanAvgs[idx - 1]);
+        return `<td style="text-align:center;">
+          <div style="font-weight:800; font-family:monospace; font-size:12.5px; color:#0f172a;">${scoreStr}</div>
+          ${badge}
+        </td>`;
+      }).join('');
+      const meanOverall = `<td style="text-align:center; background:#f0f9ff;">${formatDeltaBadgeHtml(classMeanAvgs[classMeanAvgs.length - 1], classMeanAvgs[0])}</td>`;
+
+      content.innerHTML = `<div class="gv-table-wrap" style="max-height:none;">
+        <table class="gv-table" id="gv-stats-delta-table">
+          <thead>
+            <tr>
+              <th style="min-width:100px;">Đơn vị lớp</th>
+              ${headCols}
+              ${overallTh}
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRows}
+            <tr class="gv-delta-avg-row">
+              <td style="color:#0f172a; white-space:nowrap;">TB các lớp</td>
+              ${meanCells}
+              ${meanOverall}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:10.5px; color:#64748b; margin-top:6px;">
+        Ghi chú: Điểm trong ô là <strong>Điểm trung bình</strong> của lớp; mũi tên bên dưới tính chênh lệch so với <strong>bộ liền trước</strong>. Dòng <strong>TB các lớp</strong> là trung bình cộng điểm TB của các lớp có dữ liệu trong từng bộ.
+      </div>`;
     }
 
     function downloadGvChartPng() {
       const canvas = document.getElementById('gv-stats-canvas');
       if (!canvas) return;
-      // Redraw right before download so resolution is crisp
       drawGvChart(buildChartSpec());
       const modeEl = document.getElementById('gv-stats-chart-mode');
       const mode = modeEl ? modeEl.value : 'chart';
+      const customRaw = (gvStatsState.customTitle || '').trim();
+      const safeCustom = customRaw
+        ? customRaw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+            .replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 50)
+        : '';
+      const baseName = safeCustom || `Bieu_Do_Diem_${mode}`;
       const stamp = new Date().toISOString().slice(0, 10);
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
-      a.download = `Bieu_Do_Diem_${mode}_${stamp}.png`;
+      a.download = `${baseName}_${stamp}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -4861,11 +6077,39 @@ function doGet(e) {
       bind('btn-gv-download-chart', 'click', downloadGvChartPng);
 
       bind('gv-filter-source', 'change', (e) => onChangeFilter(() => { gvFilters.dataSource = e.target.value; }));
-      bind('gv-stats-source-mirror', 'change', (e) => onChangeFilter(() => { gvFilters.dataSource = e.target.value; }));
-      bind('gv-filter-exam', 'change', (e) => onChangeFilter(() => { gvFilters.examSet = e.target.value; }));
-      bind('gv-stats-exam-mirror', 'change', (e) => onChangeFilter(() => { gvFilters.examSet = e.target.value; }));
-      bind('gv-filter-class', 'change', (e) => onChangeFilter(() => { gvFilters.className = e.target.value; }));
-      bind('gv-stats-class-mirror', 'change', (e) => onChangeFilter(() => { gvFilters.className = e.target.value; }));
+      bind('gv-stats-source-mirror', 'change', (e) => {
+        gvStatsState.sourceMode = e.target.value;
+        renderGvStatsTab();
+      });
+      bind('gv-filter-exam', 'change', (e) => onChangeFilter(() => {
+        gvFilters.examSet = e.target.value;
+        if (gvFilters.examSet === 'ALL') {
+          gvStatsState.useCustomSets = false;
+        } else {
+          gvStatsState.sourceMode = 'all_bo';
+          gvStatsState.useCustomSets = true;
+          gvStatsState.selectedSetKeys = new Set([gvFilters.examSet]);
+        }
+      }));
+      bind('gv-filter-class', 'change', (e) => onChangeFilter(() => {
+        gvFilters.className = e.target.value;
+        if (gvFilters.className === 'ALL') {
+          gvStatsState.useCustomClasses = false;
+        } else {
+          gvStatsState.useCustomClasses = true;
+          gvStatsState.selectedClasses = new Set([gvFilters.className]);
+        }
+      }));
+      bind('gv-stats-class-mirror', 'change', (e) => {
+        const val = e.target.value;
+        if (val === 'ALL') {
+          gvStatsState.useCustomClasses = false;
+        } else if (val !== 'MULTI') {
+          gvStatsState.useCustomClasses = true;
+          gvStatsState.selectedClasses = new Set([val]);
+        }
+        renderGvStatsTab();
+      });
       bind('gv-filter-score-mode', 'change', (e) => onChangeFilter(() => { gvFilters.scoreMode = e.target.value; }));
       bind('gv-filter-score-op', 'change', (e) => onChangeFilter(() => { gvFilters.scoreOp = e.target.value; }));
       bind('gv-filter-score-val1', 'input', (e) => onChangeFilter(() => { gvFilters.scoreVal1 = e.target.value; }));
@@ -4880,14 +6124,224 @@ function doGet(e) {
         gvFilters.scoreVal1 = '';
         gvFilters.scoreVal2 = '';
         gvFilters.search = '';
+        gvStatsState.sourceMode = 'all_bo';
+        gvStatsState.useCustomSets = false;
+        gvStatsState.useCustomClasses = false;
       });
       bind('btn-gv-reset-filters', 'click', resetFilters);
       bind('btn-gv-reset-filters-inline', 'click', resetFilters);
 
+      // Stats multi-set quick selection buttons
+      bind('btn-gv-sets-all', 'click', () => {
+        gvStatsState.useCustomSets = false;
+        renderGvStatsTab();
+      });
+      bind('btn-gv-sets-direct', 'click', () => {
+        const avail = getAvailableSetsForSource(gvStatsState.sourceMode).filter(s => s.originType === 'direct');
+        if (avail.length === 0) gvStatsState.sourceMode = 'all_bo';
+        const refreshed = getAvailableSetsForSource(gvStatsState.sourceMode).filter(s => s.originType === 'direct');
+        gvStatsState.useCustomSets = true;
+        gvStatsState.selectedSetKeys = new Set(refreshed.map(s => s.key));
+        renderGvStatsTab();
+      });
+      bind('btn-gv-sets-manual', 'click', () => {
+        const avail = getAvailableSetsForSource(gvStatsState.sourceMode).filter(s => s.originType === 'manual');
+        if (avail.length === 0 && gvManualScores.length > 0) {
+          gvStatsState.sourceMode = 'all_bo';
+        }
+        const refreshed = getAvailableSetsForSource(gvStatsState.sourceMode).filter(s => s.originType === 'manual');
+        gvStatsState.useCustomSets = true;
+        gvStatsState.selectedSetKeys = new Set(refreshed.map(s => s.key));
+        renderGvStatsTab();
+      });
+      bind('btn-gv-sets-none', 'click', () => {
+        gvStatsState.useCustomSets = true;
+        gvStatsState.selectedSetKeys = new Set();
+        renderGvStatsTab();
+      });
+
+      // Stats multi-class quick selection buttons
+      bind('btn-gv-classes-all', 'click', () => {
+        gvStatsState.useCustomClasses = false;
+        renderGvStatsTab();
+      });
+      bind('btn-gv-classes-none', 'click', () => {
+        gvStatsState.useCustomClasses = true;
+        gvStatsState.selectedClasses = new Set();
+        renderGvStatsTab();
+      });
+
       bind('gv-stats-chart-mode', 'change', renderGvStatsTab);
       bind('gv-stats-scale', 'change', renderGvStatsTab);
+      bind('gv-stats-classset-metric', 'change', renderGvStatsTab);
+      bind('btn-gv-download-chart-inline', 'click', downloadGvChartPng);
+      bind('gv-stats-custom-title', 'input', (e) => {
+        gvStatsState.customTitle = e.target.value;
+        drawGvChart(buildChartSpec());
+      });
+      bind('btn-gv-reset-chart-title', 'click', () => {
+        gvStatsState.customTitle = '';
+        const inp = document.getElementById('gv-stats-custom-title');
+        if (inp) inp.value = '';
+        drawGvChart(buildChartSpec());
+      });
       document.querySelectorAll('#gv-cmp-cols-wrap input.gv-cmp-col').forEach(cb => {
         cb.addEventListener('change', renderGvStatsTab);
+      });
+
+      // Manual Score Entry bindings
+      bind('btn-gv-manual-mode-single', 'click', () => setManualSubMode('single'));
+      bind('btn-gv-manual-mode-bulk', 'click', () => { setManualSubMode('bulk'); updateBulkPreview(); });
+      bind('gv-manual-class', 'change', () => {
+        gvManualNameAuto = true;
+        updateManualSttHintAndName();
+        updateBulkPreview();
+      });
+      bind('gv-manual-stt', 'input', updateManualSttHintAndName);
+      bind('gv-manual-name', 'input', () => { gvManualNameAuto = false; });
+      bind('gv-manual-bulk-text', 'input', updateBulkPreview);
+
+      const handleAddSingleManual = () => {
+        const setInp = document.getElementById('gv-manual-set-name');
+        const clsEl = document.getElementById('gv-manual-class');
+        const sttEl = document.getElementById('gv-manual-stt');
+        const nameEl = document.getElementById('gv-manual-name');
+        const scoreEl = document.getElementById('gv-manual-score');
+        const noteEl = document.getElementById('gv-manual-note');
+
+        const setName = setInp ? setInp.value.trim() : '';
+        if (!setName) {
+          setGvManualStatus('⚠️ Vui lòng nhập tên bộ điểm nhập tay (ví dụ: KTTX Giấy 1).', 'warning');
+          setInp?.focus();
+          return;
+        }
+        const sttNum = parseInt(sttEl ? sttEl.value : '', 10);
+        if (isNaN(sttNum) || sttNum < 1) {
+          setGvManualStatus('⚠️ Vui lòng nhập STT hợp lệ (số nguyên dương).', 'warning');
+          sttEl?.focus();
+          return;
+        }
+        const score = parseGvScore(scoreEl ? scoreEl.value : '');
+        if (score === null || score < 0 || score > 10) {
+          setGvManualStatus('⚠️ Vui lòng nhập điểm hợp lệ từ 0 đến 10.', 'warning');
+          scoreEl?.focus();
+          return;
+        }
+        const cls = clsEl ? clsEl.value : '10C05';
+        const fullName = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : getValidManualAutoName(cls, sttNum);
+        const note = noteEl ? noteEl.value.trim() : '';
+
+        const action = upsertManualScoreEntry({ setName, className: cls, studentCode: sttNum, fullName, score, note });
+        saveGvManualScores();
+        setGvManualStatus(
+          `✅ Đã ${action === 'updated' ? 'cập nhật' : 'lưu'} cục bộ: ${fullName} • Bộ ✍️ "${setName}" • ${formatGvScore(score)} điểm (không gửi về hệ thống).`,
+          'success'
+        );
+        if (scoreEl) scoreEl.value = '';
+        if (noteEl) noteEl.value = '';
+        if (sttEl) sttEl.value = '';
+        if (nameEl) nameEl.value = '';
+        gvManualNameAuto = true;
+        updateManualSttHintAndName();
+        renderGvManualTab();
+        renderGvScoresTab();
+      };
+      bind('btn-gv-manual-add-single', 'click', handleAddSingleManual);
+      bind('gv-manual-score', 'keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleAddSingleManual(); } });
+
+      bind('btn-gv-manual-add-bulk', 'click', () => {
+        const setInp = document.getElementById('gv-manual-set-name');
+        const clsEl = document.getElementById('gv-manual-class');
+        const ta = document.getElementById('gv-manual-bulk-text');
+        const setName = setInp ? setInp.value.trim() : '';
+        if (!setName) {
+          setGvManualStatus('⚠️ Vui lòng nhập tên bộ điểm nhập tay trước khi thêm hàng loạt.', 'warning');
+          setInp?.focus();
+          return;
+        }
+        const cls = clsEl ? clsEl.value : '10C05';
+        const { entries, errors } = parseBulkManualLines(ta ? ta.value : '', cls);
+        if (entries.length === 0) {
+          setGvManualStatus('⚠️ Không có dòng điểm hợp lệ nào để lưu.', 'warning');
+          return;
+        }
+        let added = 0, updated = 0;
+        entries.forEach(en => {
+          const act = upsertManualScoreEntry({ ...en, setName });
+          if (act === 'updated') updated++; else added++;
+        });
+        saveGvManualScores();
+        if (ta) ta.value = '';
+        updateBulkPreview();
+        const errNote = errors.length > 0 ? ` (Bỏ qua ${errors.length} dòng lỗi.)` : '';
+        setGvManualStatus(
+          `✅ Đã lưu cục bộ bộ ✍️ "${setName}" lớp ${cls}: thêm mới ${added}, cập nhật ${updated}.${errNote} Không gửi về hệ thống.`,
+          'success'
+        );
+        renderGvManualTab();
+        renderGvScoresTab();
+      });
+
+      bind('gv-manual-filter-set', 'change', renderGvManualTab);
+      bind('gv-manual-filter-class', 'change', renderGvManualTab);
+
+      bind('btn-gv-manual-export-csv', 'click', () => {
+        const list = getFilteredManualEntries();
+        if (list.length === 0) {
+          setGvManualStatus('⚠️ Không có điểm nhập tay để xuất CSV.', 'warning');
+          return;
+        }
+        const headers = ['Bộ điểm nhập tay', 'Hình thức', 'Lớp', 'STT', 'Họ và tên', 'Điểm', 'Ghi chú', 'Lưu lúc'];
+        const rows = list.map(m => [
+          m.setName,
+          'GV nhập tay (cục bộ - không lên hệ thống)',
+          m.className,
+          formatGvStt(m.studentCode),
+          m.fullName,
+          formatGvScore(m.score),
+          m.note || '',
+          m.enteredAt || ''
+        ]);
+        const stamp = new Date().toISOString().slice(0, 10);
+        exportCsvFile(`Diem_Nhap_Tay_Cuc_Bo_${stamp}.csv`, headers, rows);
+        setGvManualStatus(`✅ Đã xuất ${list.length} dòng điểm nhập tay ra tệp CSV.`, 'success');
+      });
+
+      bind('btn-gv-manual-compare', 'click', () => {
+        gvStatsState.sourceMode = 'all_bo';
+        gvStatsState.useCustomSets = false;
+        gvStatsState.useCustomClasses = false;
+        const modeEl = document.getElementById('gv-stats-chart-mode');
+        if (modeEl) modeEl.value = 'cmp_class_sets';
+        switchGvTab('stats');
+      });
+
+      const clearBtn = document.getElementById('btn-gv-manual-clear-filtered');
+      const clearConfirmWrap = document.getElementById('gv-manual-clear-confirm');
+      bind('btn-gv-manual-clear-filtered', 'click', () => {
+        const list = getFilteredManualEntries();
+        if (list.length === 0) {
+          setGvManualStatus('⚠️ Không có mục nhập tay nào để xóa.', 'warning');
+          return;
+        }
+        if (clearBtn) clearBtn.classList.add('hidden');
+        if (clearConfirmWrap) clearConfirmWrap.classList.remove('hidden');
+      });
+      bind('btn-gv-manual-clear-no', 'click', () => {
+        if (clearConfirmWrap) clearConfirmWrap.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      });
+      bind('btn-gv-manual-clear-yes', 'click', () => {
+        const toDelIds = new Set(getFilteredManualEntries().map(x => x.id));
+        const removed = toDelIds.size;
+        gvManualScores = gvManualScores.filter(x => !toDelIds.has(x.id));
+        saveGvManualScores();
+        if (clearConfirmWrap) clearConfirmWrap.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+        setGvManualStatus(`🗑️ Đã xóa ${removed} mục điểm nhập tay cục bộ.`, '');
+        renderGvManualTab();
+        renderGvScoresTab();
+        if (gvCurrentTab === 'stats') renderGvStatsTab();
       });
 
       document.querySelectorAll('#tab-pane-scores thead th.sortable').forEach(th => {
@@ -4915,13 +6369,14 @@ function doGet(e) {
     function initGvPanel() {
       const appsCodeEl = document.getElementById('gv-apps-script-code');
       if (appsCodeEl) appsCodeEl.textContent = APPS_SCRIPT_SOURCE;
+      renderGvManualTab();
       switchGvTab('scores');
       fetchGvScores();
     }
 
     function switchGvTab(tabName) {
       gvCurrentTab = tabName;
-      const tabs = ['scores', 'stats', 'apps', 'html'];
+      const tabs = ['scores', 'manual', 'stats', 'apps', 'html'];
       tabs.forEach(t => {
         const btn = document.getElementById(`tab-btn-${t}`);
         const pane = document.getElementById(`tab-pane-${t}`);
@@ -4934,11 +6389,14 @@ function doGet(e) {
         }
       });
       if (tabName === 'scores') renderGvScoresTab();
+      if (tabName === 'manual') renderGvManualTab();
       if (tabName === 'stats') requestAnimationFrame(renderGvStatsTab);
     }
 
     const tabBtnScores = document.getElementById('tab-btn-scores');
     if (tabBtnScores) tabBtnScores.onclick = () => switchGvTab('scores');
+    const tabBtnManual = document.getElementById('tab-btn-manual');
+    if (tabBtnManual) tabBtnManual.onclick = () => switchGvTab('manual');
     const tabBtnStats = document.getElementById('tab-btn-stats');
     if (tabBtnStats) tabBtnStats.onclick = () => switchGvTab('stats');
     const tabBtnApps = document.getElementById('tab-btn-apps');
